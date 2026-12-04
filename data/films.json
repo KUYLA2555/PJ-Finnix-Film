@@ -32,6 +32,12 @@
     }
   },
 
+  "_groupsReadme": "v10.9 ซีรีส์ = กลุ่มของรุ่นฟิล์ม (ผู้สั่งงานจัดกลุ่ม 4 ธ.ค. 2569) · ตัวที่อยู่ใน \"series\" ข้างล่างบนหน้าเว็บเรียกว่า \"รุ่น\" (ชื่อคีย์ series คงไว้ตามเดิม) · ลำดับใน models = ลำดับการ์ดที่ /films.html และเลขหน้ารุ่น · ทุกรุ่นต้องอยู่ในกลุ่มเดียว ไม่งั้น build ล้ม · รอซีรีส์ PRIME (CERAMIC BLACK · SHIELD) — ได้ข้อมูลแล้วเพิ่มรุ่นใน series + กลุ่มที่นี่",
+  "groups": [
+    { "id": "ceramic", "name": "CERAMIC", "models": ["extra-clear", "ceramic-plus", "ceramic", "uv-guard"] },
+    { "id": "titanium", "name": "TITANIUM", "models": ["titanium", "crystalize"] }
+  ],
+
   "series": [
     {
       "id": "titanium",

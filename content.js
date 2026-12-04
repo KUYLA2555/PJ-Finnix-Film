@@ -2,68 +2,82 @@
 window.FINNIX = {
  "series": [
   {
-   "id": "titanium",
-   "code": "SY",
-   "name": "TITANIUM",
-   "th": "ฟินนิกซ์ ไทเทเนี่ยม ฟิล์ม",
-   "tag": "สุดยอดฟิล์มชั้นนำ เทคโนโลยีระดับโลก",
-   "tech": "{{TECH_TITANIUM}}",
-   "metalFree": null,
-   "heat": "81–96%",
-   "heatMax": 96,
-   "vlt": "10–40%",
-   "vltMax": 40,
-   "uv": "99%",
+   "id": "extra-clear",
+   "group": "CERAMIC",
+   "code": "XT",
+   "name": "EXTRA CLEAR",
+   "th": "ฟินนิกซ์ เอ็กซ์ตร้า เคลียร์",
+   "tag": "ใส เคลียร์ ชัด",
+   "tech": "เซรามิค",
+   "metalFree": true,
+   "heat": "61–67%",
+   "heatMax": 67,
+   "vlt": "5–35%",
+   "vltMax": 35,
+   "uv": "100%",
    "variants": [
     {
-     "code": "SY40",
-     "darkness": null,
-     "heat": 81,
-     "vlt": 40
+     "code": "XT35",
+     "darkness": 40,
+     "heat": 61,
+     "vlt": 35
     },
     {
-     "code": "SY20",
-     "darkness": null,
-     "heat": 89,
-     "vlt": 20
+     "code": "XT15",
+     "darkness": 60,
+     "heat": 63,
+     "vlt": 15
     },
     {
-     "code": "SY10",
-     "darkness": null,
-     "heat": 96,
-     "vlt": 10
+     "code": "XT05",
+     "darkness": 80,
+     "heat": 67,
+     "vlt": 5
     }
    ],
-   "price": {
-    "pickup2": {
-     "front": 10600,
-     "full": 32000
+   "price": null,
+   "logo": "assets/series/logo-extra-clear.png"
+  },
+  {
+   "id": "ceramic-plus",
+   "group": "CERAMIC",
+   "code": "CM",
+   "name": "CERAMIC PLUS",
+   "th": "ฟินนิกซ์ เซรามิค พลัส ฟิล์ม",
+   "tag": null,
+   "tech": "{{TECH_CERAMIC_PLUS}}",
+   "metalFree": null,
+   "heat": null,
+   "heatMax": null,
+   "vlt": null,
+   "vltMax": null,
+   "uv": null,
+   "variants": [
+    {
+     "code": "CM35",
+     "darkness": null,
+     "heat": null,
+     "vlt": null
     },
-    "pickup4": {
-     "front": 10600,
-     "full": 33000
+    {
+     "code": "CM15",
+     "darkness": null,
+     "heat": null,
+     "vlt": null
     },
-    "sedan": {
-     "front": 10600,
-     "full": 33800
-    },
-    "suv": {
-     "front": 10600,
-     "full": 36000
-    },
-    "mpv": {
-     "front": 10600,
-     "full": 37800
-    },
-    "van": {
-     "front": 12000,
-     "full": 40600
+    {
+     "code": "CM05",
+     "darkness": null,
+     "heat": null,
+     "vlt": null
     }
-   },
-   "logo": "assets/series/logo-titanium.png"
+   ],
+   "price": null,
+   "logo": "assets/series/logo-ceramic-plus.png"
   },
   {
    "id": "ceramic",
+   "group": "CERAMIC",
    "code": "CM",
    "name": "CERAMIC",
    "th": "ฟินนิกซ์ เซรามิค ฟิล์ม",
@@ -124,115 +138,8 @@ window.FINNIX = {
    "logo": "assets/series/logo-ceramic.png"
   },
   {
-   "id": "ceramic-plus",
-   "code": "CM",
-   "name": "CERAMIC PLUS",
-   "th": "ฟินนิกซ์ เซรามิค พลัส ฟิล์ม",
-   "tag": null,
-   "tech": "{{TECH_CERAMIC_PLUS}}",
-   "metalFree": null,
-   "heat": null,
-   "heatMax": null,
-   "vlt": null,
-   "vltMax": null,
-   "uv": null,
-   "variants": [
-    {
-     "code": "CM35",
-     "darkness": null,
-     "heat": null,
-     "vlt": null
-    },
-    {
-     "code": "CM15",
-     "darkness": null,
-     "heat": null,
-     "vlt": null
-    },
-    {
-     "code": "CM05",
-     "darkness": null,
-     "heat": null,
-     "vlt": null
-    }
-   ],
-   "price": null,
-   "logo": "assets/series/logo-ceramic-plus.png"
-  },
-  {
-   "id": "crystalize",
-   "code": "CT",
-   "name": "CRYSTALIZE",
-   "th": "ฟินนิกซ์ คริสตัลไลซ์ ฟิล์ม",
-   "tag": "ฟิล์มกรองแสงใส แต่กันความร้อนได้สูง",
-   "tech": "เคลือบโลหะหลายชั้น (sputtering)",
-   "metalFree": false,
-   "heat": "55–85%",
-   "heatMax": 85,
-   "vlt": "22–70%",
-   "vltMax": 70,
-   "uv": "99%",
-   "variants": [
-    {
-     "code": "CT70",
-     "darkness": null,
-     "heat": 55,
-     "vlt": 70
-    },
-    {
-     "code": "CT40",
-     "darkness": 40,
-     "heat": 75,
-     "vlt": 35
-    },
-    {
-     "code": "CT20",
-     "darkness": 60,
-     "heat": 85,
-     "vlt": 22
-    }
-   ],
-   "price": null,
-   "logo": "assets/series/logo-crystalize.png"
-  },
-  {
-   "id": "extra-clear",
-   "code": "XT",
-   "name": "EXTRA CLEAR",
-   "th": "ฟินนิกซ์ เอ็กซ์ตร้า เคลียร์",
-   "tag": "ใส เคลียร์ ชัด",
-   "tech": "เซรามิค",
-   "metalFree": true,
-   "heat": "61–67%",
-   "heatMax": 67,
-   "vlt": "5–35%",
-   "vltMax": 35,
-   "uv": "100%",
-   "variants": [
-    {
-     "code": "XT35",
-     "darkness": 40,
-     "heat": 61,
-     "vlt": 35
-    },
-    {
-     "code": "XT15",
-     "darkness": 60,
-     "heat": 63,
-     "vlt": 15
-    },
-    {
-     "code": "XT05",
-     "darkness": 80,
-     "heat": 67,
-     "vlt": 5
-    }
-   ],
-   "price": null,
-   "logo": "assets/series/logo-extra-clear.png"
-  },
-  {
    "id": "uv-guard",
+   "group": "CERAMIC",
    "code": "SM",
    "name": "UV GUARD",
    "th": "ฟินนิกซ์ ยูวีการ์ด เซรามิค ฟิล์ม",
@@ -291,6 +198,105 @@ window.FINNIX = {
     }
    },
    "logo": "assets/series/logo-uv-guard.png"
+  },
+  {
+   "id": "titanium",
+   "group": "TITANIUM",
+   "code": "SY",
+   "name": "TITANIUM",
+   "th": "ฟินนิกซ์ ไทเทเนี่ยม ฟิล์ม",
+   "tag": "สุดยอดฟิล์มชั้นนำ เทคโนโลยีระดับโลก",
+   "tech": "{{TECH_TITANIUM}}",
+   "metalFree": null,
+   "heat": "81–96%",
+   "heatMax": 96,
+   "vlt": "10–40%",
+   "vltMax": 40,
+   "uv": "99%",
+   "variants": [
+    {
+     "code": "SY40",
+     "darkness": null,
+     "heat": 81,
+     "vlt": 40
+    },
+    {
+     "code": "SY20",
+     "darkness": null,
+     "heat": 89,
+     "vlt": 20
+    },
+    {
+     "code": "SY10",
+     "darkness": null,
+     "heat": 96,
+     "vlt": 10
+    }
+   ],
+   "price": {
+    "pickup2": {
+     "front": 10600,
+     "full": 32000
+    },
+    "pickup4": {
+     "front": 10600,
+     "full": 33000
+    },
+    "sedan": {
+     "front": 10600,
+     "full": 33800
+    },
+    "suv": {
+     "front": 10600,
+     "full": 36000
+    },
+    "mpv": {
+     "front": 10600,
+     "full": 37800
+    },
+    "van": {
+     "front": 12000,
+     "full": 40600
+    }
+   },
+   "logo": "assets/series/logo-titanium.png"
+  },
+  {
+   "id": "crystalize",
+   "group": "TITANIUM",
+   "code": "CT",
+   "name": "CRYSTALIZE",
+   "th": "ฟินนิกซ์ คริสตัลไลซ์ ฟิล์ม",
+   "tag": "ฟิล์มกรองแสงใส แต่กันความร้อนได้สูง",
+   "tech": "เคลือบโลหะหลายชั้น (sputtering)",
+   "metalFree": false,
+   "heat": "55–85%",
+   "heatMax": 85,
+   "vlt": "22–70%",
+   "vltMax": 70,
+   "uv": "99%",
+   "variants": [
+    {
+     "code": "CT70",
+     "darkness": null,
+     "heat": 55,
+     "vlt": 70
+    },
+    {
+     "code": "CT40",
+     "darkness": 40,
+     "heat": 75,
+     "vlt": 35
+    },
+    {
+     "code": "CT20",
+     "darkness": 60,
+     "heat": 85,
+     "vlt": 22
+    }
+   ],
+   "price": null,
+   "logo": "assets/series/logo-crystalize.png"
   }
  ],
  "dealers": [
@@ -418,8 +424,8 @@ window.FINNIX_JOURNEY = {
    "crystalize"
   ],
   "clarity": [
-   "titanium",
-   "uv-guard"
+   "uv-guard",
+   "titanium"
   ],
   "privacy": [
    "extra-clear",
@@ -427,7 +433,7 @@ window.FINNIX_JOURNEY = {
   ],
   "balance": [
    "ceramic",
-   "titanium"
+   "extra-clear"
   ]
  },
  "needMappingConfirmed": false,

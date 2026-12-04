@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>ฟิล์มทุกซีรีส์ | FINNIX FILM</title>
-  <meta name="description" content="หกซีรีส์ สิบแปดรหัสความเข้ม — เลือกฟิล์มฟินนิกซ์จากสิ่งที่สำคัญกับคุณ แล้วดูสเปกและราคาในหน้าของแต่ละซีรีส์">
+  <meta name="description" content="สองซีรีส์ หกรุ่น สิบแปดรหัสความเข้ม — เลือกฟิล์มฟินนิกซ์จากสิ่งที่สำคัญกับคุณ แล้วดูสเปกและราคาในหน้าของแต่ละรุ่น">
   <!-- @assets -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; frame-src https://maps.google.com https://www.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -66,79 +66,88 @@
   <section class="films-feature" id="film-hero">
     <img class="films-feature-photo" src="assets/Page/1.jpg" alt="ครอบครัวนั่งในรถยามแดดเย็น คนขับใส่แว่นกันแดด ลูกหลับสบายอยู่เบาะหลัง" fetchpriority="high">
     <div class="films-feature-copy">
-      <div class="eyebrow" id="film-eyebrow">FEATURED · CM SERIES</div>
+      <div class="eyebrow" id="film-eyebrow">FEATURED · CERAMIC SERIES</div>
       <h2>ดีในสิ่ง<br>ที่ควรดี</h2>
       <span class="red-line" aria-hidden="true"></span>
       <p class="films-feature-name" id="film-name">CERAMIC</p>
       <p class="films-feature-th"><span id="film-th">ฟินนิกซ์ เซรามิค ฟิล์ม</span><span id="film-tag"></span></p>
       <a class="pill" id="hero-film-link" href="films/ceramic.html">ดูรายละเอียด <span aria-hidden="true">→</span></a>
     </div>
-    <span class="films-feature-note">ภาพประกอบบรรยากาศ</span>
     <button class="films-motion" id="film-motion" type="button" aria-pressed="false" hidden><span aria-hidden="true">Ⅱ</span> <span class="films-motion-label">หยุดภาพ</span></button>
   </section>
 
-  <!-- 3. ซีรีส์ทั้งหมด — การ์ดภาพ 3 + 3 ใบ สร้างจาก data/films.json + SERIES_CARD ใน build.py · ชี้ภาพแล้วโลโก้ซีรีส์เฟดขึ้น (v9.2) -->
+  <!-- 3. ซีรีส์ทั้งหมด — v10.9 แยกตามซีรีส์ (films.json "groups": CERAMIC 4 รุ่น · TITANIUM 2 รุ่น) การ์ดภาพสร้างจาก data/films.json + SERIES_CARD ใน build.py · ชี้ภาพแล้วโลโก้รุ่นเฟดขึ้น (v9.2)
+       v10.9 ผู้สั่งงานสั่งเอาคำอธิบายใต้การ์ดออก ("ภาพประกอบบรรยากาศ … ต้องอ่านคู่กับมาตรฐานที่ใช้วัด {{TEST_STANDARD}} · ฟิล์มใสกันรอย {{PORTFOLIO_ITEMS_PPF}}") -->
   <section class="films-catalog" id="series">
     <div class="films-heading">
       <div>
         <div class="eyebrow"><span></span> ALL SERIES</div>
         <h2>ซีรีส์ทั้งหมด</h2>
       </div>
-      <p>เปรียบเทียบค่าหลักของทุกซีรีส์ แล้วกดดูสเปกหรือราคาได้ทันที</p>
+      <p>เปรียบเทียบค่าหลักของทุกรุ่น แล้วกดดูสเปกหรือราคาได้ทันที</p>
     </div>
     <!-- @gen:series-cards -->
-    <div class="series-grid">
-      <article class="series-card" data-id="titanium">
-        <a class="card-button" href="films/titanium.html">
-          <span class="card-photo"><img src="assets/series/card-titanium.jpg" style="object-position:center 75%" alt="" loading="lazy"><span class="card-logo" aria-hidden="true"><img src="assets/series/logo-titanium-white.png" alt="TITANIUM" width="800" height="266" loading="lazy"></span><span class="card-number">01</span></span>
-          <span class="card-line"><span><strong>TITANIUM</strong><small>ฟินนิกซ์ ไทเทเนี่ยม ฟิล์ม</small></span></span>
-        </a>
-        <p class="card-facts"><span class="nb">ลดความร้อน <b>81–96%</b></span> · <span class="nb">แสงส่องผ่าน <b>10–40%</b></span><br>บานหน้าเริ่มต้น <b>10,600</b> บาท</p>
-        <p class="card-links"><a class="pill" href="films/titanium.html#spec">ดูสเปก <span aria-hidden="true">→</span></a><a class="pill" href="films/titanium.html#price">ดูราคา <span aria-hidden="true">→</span></a></p>
-      </article>
-      <article class="series-card" data-id="ceramic">
-        <a class="card-button" href="films/ceramic.html">
-          <span class="card-photo"><img src="assets/series/card-ceramic.jpg" style="object-position:center 75%" alt="" loading="lazy"><span class="card-logo" aria-hidden="true"><img src="assets/series/logo-ceramic-white.png" alt="CERAMIC" width="800" height="256" loading="lazy"></span><span class="card-number">02</span></span>
-          <span class="card-line"><span><strong>CERAMIC</strong><small>ฟินนิกซ์ เซรามิค ฟิล์ม</small></span></span>
-        </a>
-        <p class="card-facts"><span class="nb">ลดความร้อน <b>80–90%</b></span> · <span class="nb">แสงส่องผ่าน <b>5–30%</b></span><br>บานหน้าเริ่มต้น <b>5,600</b> บาท</p>
-        <p class="card-links"><a class="pill" href="films/ceramic.html#spec">ดูสเปก <span aria-hidden="true">→</span></a><a class="pill" href="films/ceramic.html#price">ดูราคา <span aria-hidden="true">→</span></a></p>
-      </article>
-      <article class="series-card" data-id="ceramic-plus">
-        <a class="card-button" href="films/ceramic-plus.html">
-          <span class="card-photo"><img src="assets/series/card-ceramic-plus.jpg" style="object-position:center 75%" alt="" loading="lazy"><span class="card-logo" aria-hidden="true"><img src="assets/series/logo-ceramic-plus-white.png" alt="CERAMIC PLUS" width="892" height="268" loading="lazy"></span><span class="card-number">03</span></span>
-          <span class="card-line"><span><strong>CERAMIC PLUS</strong><small>ฟินนิกซ์ เซรามิค พลัส ฟิล์ม</small></span></span>
-        </a>
-        <p class="card-facts"><span class="nb">ลดความร้อน <b><span class="var" data-var="CERAMIC_PLUS_SPEC">รอข้อมูล</span></b></span> · <span class="nb">แสงส่องผ่าน <b><span class="var" data-var="CERAMIC_PLUS_SPEC">รอข้อมูล</span></b></span><br>ยังไม่มีราคาในเอกสาร</p>
-        <p class="card-links"><a class="pill" href="films/ceramic-plus.html#spec">ดูสเปก <span aria-hidden="true">→</span></a><a class="pill" href="films/ceramic-plus.html#price">ดูราคา <span aria-hidden="true">→</span></a></p>
-      </article>
-      <article class="series-card" data-id="crystalize">
-        <a class="card-button" href="films/crystalize.html">
-          <span class="card-photo"><img src="assets/series/card-crystalize.jpg" style="object-position:center 75%" alt="" loading="lazy"><span class="card-logo" aria-hidden="true"><img src="assets/series/logo-crystalize-white.png" alt="CRYSTALIZE" width="800" height="232" loading="lazy"></span><span class="card-number">04</span></span>
-          <span class="card-line"><span><strong>CRYSTALIZE</strong><small>ฟินนิกซ์ คริสตัลไลซ์ ฟิล์ม</small></span></span>
-        </a>
-        <p class="card-facts"><span class="nb">ลดความร้อน <b>55–85%</b></span> · <span class="nb">แสงส่องผ่าน <b>22–70%</b></span><br>ยังไม่มีราคาในเอกสาร</p>
-        <p class="card-links"><a class="pill" href="films/crystalize.html#spec">ดูสเปก <span aria-hidden="true">→</span></a><a class="pill" href="films/crystalize.html#price">ดูราคา <span aria-hidden="true">→</span></a></p>
-      </article>
-      <article class="series-card" data-id="extra-clear">
-        <a class="card-button" href="films/extra-clear.html">
-          <span class="card-photo"><img src="assets/series/card-extra-clear.jpg" style="object-position:center 75%" alt="" loading="lazy"><span class="card-logo" aria-hidden="true"><img src="assets/series/logo-extra-clear-white.png" alt="EXTRA CLEAR" width="800" height="195" loading="lazy"></span><span class="card-number">05</span></span>
-          <span class="card-line"><span><strong>EXTRA CLEAR</strong><small>ฟินนิกซ์ เอ็กซ์ตร้า เคลียร์</small></span></span>
-        </a>
-        <p class="card-facts"><span class="nb">ลดความร้อน <b>61–67%</b></span> · <span class="nb">แสงส่องผ่าน <b>5–35%</b></span><br>ยังไม่มีราคาในเอกสาร</p>
-        <p class="card-links"><a class="pill" href="films/extra-clear.html#spec">ดูสเปก <span aria-hidden="true">→</span></a><a class="pill" href="films/extra-clear.html#price">ดูราคา <span aria-hidden="true">→</span></a></p>
-      </article>
-      <article class="series-card" data-id="uv-guard">
-        <a class="card-button" href="films/uv-guard.html">
-          <span class="card-photo"><img src="assets/series/card-uv-guard.jpg" style="object-position:center 75%" alt="" loading="lazy"><span class="card-logo" aria-hidden="true"><img src="assets/series/logo-uv-guard-white.png" alt="UV GUARD" width="800" height="233" loading="lazy"></span><span class="card-number">06</span></span>
-          <span class="card-line"><span><strong>UV GUARD</strong><small>ฟินนิกซ์ ยูวีการ์ด เซรามิค ฟิล์ม</small></span></span>
-        </a>
-        <p class="card-facts"><span class="nb">ลดความร้อน <b>52–63%</b></span> · <span class="nb">แสงส่องผ่าน <b>5–40%</b></span><br>บานหน้าเริ่มต้น <b>4,000</b> บาท</p>
-        <p class="card-links"><a class="pill" href="films/uv-guard.html#spec">ดูสเปก <span aria-hidden="true">→</span></a><a class="pill" href="films/uv-guard.html#price">ดูราคา <span aria-hidden="true">→</span></a></p>
-      </article>
+    <div class="series-groups">
+    <section class="series-group" style="--n:4" aria-labelledby="group-ceramic">
+      <h3 class="series-group-head" id="group-ceramic">CERAMIC <em>SERIES</em> <small>4 รุ่น</small></h3>
+      <div class="series-grid">
+        <article class="series-card" data-id="extra-clear">
+          <a class="card-button" href="films/extra-clear.html">
+            <span class="card-photo"><img src="assets/series/card-extra-clear.jpg" style="object-position:center 75%" alt="" loading="lazy"><span class="card-logo" aria-hidden="true"><img src="assets/series/logo-extra-clear-white.png" alt="EXTRA CLEAR" width="800" height="195" loading="lazy"></span><span class="card-number">01</span></span>
+            <span class="card-line"><span><strong>EXTRA CLEAR</strong><small>ฟินนิกซ์ เอ็กซ์ตร้า เคลียร์</small></span></span>
+          </a>
+          <p class="card-facts"><span class="nb">ลดความร้อน <b>61–67%</b></span> · <span class="nb">แสงส่องผ่าน <b>5–35%</b></span><br>ยังไม่มีราคาในเอกสาร</p>
+          <p class="card-links"><a class="pill" href="films/extra-clear.html#spec">ดูสเปก <span aria-hidden="true">→</span></a><a class="pill" href="films/extra-clear.html#price">ดูราคา <span aria-hidden="true">→</span></a></p>
+        </article>
+        <article class="series-card" data-id="ceramic-plus">
+          <a class="card-button" href="films/ceramic-plus.html">
+            <span class="card-photo"><img src="assets/series/card-ceramic-plus.jpg" style="object-position:center 75%" alt="" loading="lazy"><span class="card-logo" aria-hidden="true"><img src="assets/series/logo-ceramic-plus-white.png" alt="CERAMIC PLUS" width="892" height="268" loading="lazy"></span><span class="card-number">02</span></span>
+            <span class="card-line"><span><strong>CERAMIC PLUS</strong><small>ฟินนิกซ์ เซรามิค พลัส ฟิล์ม</small></span></span>
+          </a>
+          <p class="card-facts"><span class="nb">ลดความร้อน <b><span class="var" data-var="CERAMIC_PLUS_SPEC">รอข้อมูล</span></b></span> · <span class="nb">แสงส่องผ่าน <b><span class="var" data-var="CERAMIC_PLUS_SPEC">รอข้อมูล</span></b></span><br>ยังไม่มีราคาในเอกสาร</p>
+          <p class="card-links"><a class="pill" href="films/ceramic-plus.html#spec">ดูสเปก <span aria-hidden="true">→</span></a><a class="pill" href="films/ceramic-plus.html#price">ดูราคา <span aria-hidden="true">→</span></a></p>
+        </article>
+        <article class="series-card" data-id="ceramic">
+          <a class="card-button" href="films/ceramic.html">
+            <span class="card-photo"><img src="assets/series/card-ceramic.jpg" style="object-position:center 75%" alt="" loading="lazy"><span class="card-logo" aria-hidden="true"><img src="assets/series/logo-ceramic-white.png" alt="CERAMIC" width="800" height="256" loading="lazy"></span><span class="card-number">03</span></span>
+            <span class="card-line"><span><strong>CERAMIC</strong><small>ฟินนิกซ์ เซรามิค ฟิล์ม</small></span></span>
+          </a>
+          <p class="card-facts"><span class="nb">ลดความร้อน <b>80–90%</b></span> · <span class="nb">แสงส่องผ่าน <b>5–30%</b></span><br>บานหน้าเริ่มต้น <b>5,600</b> บาท</p>
+          <p class="card-links"><a class="pill" href="films/ceramic.html#spec">ดูสเปก <span aria-hidden="true">→</span></a><a class="pill" href="films/ceramic.html#price">ดูราคา <span aria-hidden="true">→</span></a></p>
+        </article>
+        <article class="series-card" data-id="uv-guard">
+          <a class="card-button" href="films/uv-guard.html">
+            <span class="card-photo"><img src="assets/series/card-uv-guard.jpg" style="object-position:center 75%" alt="" loading="lazy"><span class="card-logo" aria-hidden="true"><img src="assets/series/logo-uv-guard-white.png" alt="UV GUARD" width="800" height="233" loading="lazy"></span><span class="card-number">04</span></span>
+            <span class="card-line"><span><strong>UV GUARD</strong><small>ฟินนิกซ์ ยูวีการ์ด เซรามิค ฟิล์ม</small></span></span>
+          </a>
+          <p class="card-facts"><span class="nb">ลดความร้อน <b>52–63%</b></span> · <span class="nb">แสงส่องผ่าน <b>5–40%</b></span><br>บานหน้าเริ่มต้น <b>4,000</b> บาท</p>
+          <p class="card-links"><a class="pill" href="films/uv-guard.html#spec">ดูสเปก <span aria-hidden="true">→</span></a><a class="pill" href="films/uv-guard.html#price">ดูราคา <span aria-hidden="true">→</span></a></p>
+        </article>
+      </div>
+    </section>
+    <section class="series-group" style="--n:2" aria-labelledby="group-titanium">
+      <h3 class="series-group-head" id="group-titanium">TITANIUM <em>SERIES</em> <small>2 รุ่น</small></h3>
+      <div class="series-grid">
+        <article class="series-card" data-id="titanium">
+          <a class="card-button" href="films/titanium.html">
+            <span class="card-photo"><img src="assets/series/card-titanium.jpg" style="object-position:center 75%" alt="" loading="lazy"><span class="card-logo" aria-hidden="true"><img src="assets/series/logo-titanium-white.png" alt="TITANIUM" width="800" height="266" loading="lazy"></span><span class="card-number">05</span></span>
+            <span class="card-line"><span><strong>TITANIUM</strong><small>ฟินนิกซ์ ไทเทเนี่ยม ฟิล์ม</small></span></span>
+          </a>
+          <p class="card-facts"><span class="nb">ลดความร้อน <b>81–96%</b></span> · <span class="nb">แสงส่องผ่าน <b>10–40%</b></span><br>บานหน้าเริ่มต้น <b>10,600</b> บาท</p>
+          <p class="card-links"><a class="pill" href="films/titanium.html#spec">ดูสเปก <span aria-hidden="true">→</span></a><a class="pill" href="films/titanium.html#price">ดูราคา <span aria-hidden="true">→</span></a></p>
+        </article>
+        <article class="series-card" data-id="crystalize">
+          <a class="card-button" href="films/crystalize.html">
+            <span class="card-photo"><img src="assets/series/card-crystalize.jpg" style="object-position:center 75%" alt="" loading="lazy"><span class="card-logo" aria-hidden="true"><img src="assets/series/logo-crystalize-white.png" alt="CRYSTALIZE" width="800" height="232" loading="lazy"></span><span class="card-number">06</span></span>
+            <span class="card-line"><span><strong>CRYSTALIZE</strong><small>ฟินนิกซ์ คริสตัลไลซ์ ฟิล์ม</small></span></span>
+          </a>
+          <p class="card-facts"><span class="nb">ลดความร้อน <b>55–85%</b></span> · <span class="nb">แสงส่องผ่าน <b>22–70%</b></span><br>ยังไม่มีราคาในเอกสาร</p>
+          <p class="card-links"><a class="pill" href="films/crystalize.html#spec">ดูสเปก <span aria-hidden="true">→</span></a><a class="pill" href="films/crystalize.html#price">ดูราคา <span aria-hidden="true">→</span></a></p>
+        </article>
+      </div>
+    </section>
     </div>
     <!-- @end gen:series-cards -->
-    <p class="note">ภาพประกอบบรรยากาศ สีฟิล์มและมุมมองจริงขึ้นอยู่กับรหัสฟิล์ม กระจก และสภาพแสง · ค่าบนการ์ดต้องอ่านคู่กับมาตรฐานที่ใช้วัด ซึ่งยัง<span class="var" data-var="TEST_STANDARD">รอข้อมูล</span> · ฟิล์มใสกันรอยยัง<span class="var" data-var="PORTFOLIO_ITEMS_PPF">รอข้อมูล</span></p>
   </section>
 
   <!-- หาร้าน + เพื่อนร่วมทาง — ส่วนท้ายเดียวกันทุกหน้า (v10.0 แทนแถบ "ตอนต่อไป") · markup อยู่ที่ find_family_block() ใน build.py -->
@@ -177,7 +186,7 @@
         </div>
         <a id="ff-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Thailand" target="_blank" rel="noopener noreferrer" class="pill">เปิด Google Maps</a>
       </div>
-      <p class="small">แผนที่โหลดจาก Google Maps เมื่อกดเปิดหรือค้นหาเท่านั้น · ติดต่อร้านเพื่อยืนยันสินค้าและเวลาบริการก่อนเดินทาง</p>
+      <p class="small">ติดต่อร้านเพื่อยืนยันสินค้าและเวลาบริการก่อนเดินทาง</p>
     </div>
   </section>
   <!-- @end find-family -->

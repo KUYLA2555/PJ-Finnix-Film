@@ -234,7 +234,7 @@ if ($("#detail")) {
   });
   $$("[data-need]").forEach((btn) => btn.addEventListener("click", () => openDetail(
     `<div class="dialog-eyebrow">YOUR LIFE / YOUR FINNIX</div><h2>${esc(btn.dataset.need)}</h2><p>${esc(btn.dataset.guide)}</p>` +
-    '<h3>ซีรีส์ที่คุณสำรวจต่อได้</h3><p class="small">เลือกจากเฉดและสเปกจริงของแต่ละซีรีส์ เพื่อให้เหมาะกับคุณ</p>' + filmLinks())));
+    '<h3>รุ่นที่คุณสำรวจต่อได้</h3><p class="small">เลือกจากเฉดและสเปกจริงของแต่ละรุ่น เพื่อให้เหมาะกับคุณ</p>' + filmLinks())));
 }
 
 /* --------------------------------------------------------------------------
@@ -263,7 +263,7 @@ if ($("#need-message")) {
     if (shot) photo.style.setProperty("--photo-x", shot.x);
     else photo.style.removeProperty("--photo-x");
 
-    $("#film-eyebrow").textContent = (need ? "RECOMMENDED · " : "FEATURED · ") + chosen.code + " SERIES";
+    $("#film-eyebrow").textContent = (need ? "RECOMMENDED · " : "FEATURED · ") + chosen.group + " SERIES";   // v10.9 ชื่อซีรีส์ (กลุ่ม) แทนรหัส CM/SY
     $("#film-name").textContent = chosen.name;
     $("#film-th").textContent = chosen.th;
     $("#film-tag").textContent = `${chosen.tag} · ลดความร้อน ${chosen.heat} · แสงส่องผ่าน ${chosen.vlt}`;

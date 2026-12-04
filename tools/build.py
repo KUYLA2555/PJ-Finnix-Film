@@ -240,6 +240,14 @@ dealers = load('data/dealers.json')
 gallery = load('data/gallery.json')
 meta = films['meta']
 SERIES = films['series']
+# v10.9 ซีรีส์ = กลุ่มของรุ่น (films.json "groups") — ในโค้ด "series" ยังหมายถึงรุ่น (ชื่อเดิม) · บนหน้าเว็บเรียกว่า "รุ่น"
+#   เรียงรุ่นตามลำดับในกลุ่ม → การ์ด /films.html · เลขหน้ารุ่น · ปุ่มกรองผลงาน · content.js ใช้ลำดับเดียวกัน
+GROUPS = films['groups']
+_listed = [m for g in GROUPS for m in g['models']]
+if sorted(_listed) != sorted(s['id'] for s in SERIES):
+    raise ValueError(f'films.json: groups ต้องมีทุกรุ่นใน series กลุ่มละครั้ง — groups {_listed} · series {[s["id"] for s in SERIES]}')
+SERIES = sorted(SERIES, key=lambda s: _listed.index(s['id']))
+GROUP_OF = {m: g for g in GROUPS for m in g['models']}
 
 
 def tech_label(s):
@@ -257,6 +265,7 @@ def series_summary(s):
     v = s['variants']
     return {
         'id': s['id'],
+        'group': GROUP_OF[s['id']]['name'],   # v10.9 ชื่อซีรีส์ (กลุ่ม) — app.js ใช้ในป้าย "FEATURED · CERAMIC SERIES"
         'code': s['codePrefix'],
         'name': s['name']['en'],
         'th': s['name']['th'],
@@ -384,7 +393,7 @@ def price_section(s):
     year = meta['priceYear']
     if not s.get('price'):
         # v9.1 ซีรีส์ที่ยังไม่มีโบรชัวร์เลย (ไม่มีใน COVER) — บอกว่ารอข้อมูล ไม่ใช่ "โบรชัวร์ไม่มีตารางราคา"
-        missing = ('โบรชัวร์ของซีรีส์นี้ไม่มีตารางราคา' if s['id'] in COVER
+        missing = ('โบรชัวร์ของรุ่นนี้ไม่มีตารางราคา' if s['id'] in COVER
                    else pending(series_var(s) + "_PRICE"))   # v10.7 หัวส่วนเขียน "ราคา" อยู่แล้ว
         return ('<section class="sp-price" id="price">\n'
                 '  <div class="sp-inner">\n'
@@ -484,7 +493,7 @@ def series_page(s, number):
         alt_photos.append((photo_src, photo_pos))
     alternatives = '\n'.join(
         f'      <a class="sp-alt" href="/films/{a["id"]}.html">\n'
-        f'        <span class="sp-alt-photo"><img src="{src}" style="object-position:{pos}" alt="" loading="lazy"><span>ภาพประกอบบรรยากาศ</span></span>\n'
+        f'        <span class="sp-alt-photo"><img src="{src}" style="object-position:{pos}" alt="" loading="lazy"></span>\n'
         f'        <span class="sp-alt-copy"><span><strong>{e(a["name"])}</strong><small>ลดความร้อน {a["heat"]} · แสงส่องผ่าน {a["vlt"]}</small></span><i aria-hidden="true">↗</i></span>\n'
         f'      </a>' for a, (src, pos) in zip(others, alt_photos))
     name_en, name_th = s['name']['en'], s['name']['th']
@@ -498,8 +507,8 @@ def series_page(s, number):
                  f'      </figure>')
         source = f'ถอดจากโบรชัวร์ของบริษัทปี {meta["dataYear"]}'
     else:
-        cover = f'      <p class="cover-pending">โบรชัวร์ของซีรีส์นี้{pending(vp + "_BROCHURE")}</p>'
-        source = f'ยังไม่มีโบรชัวร์ของซีรีส์นี้ ค่าสเปก{pending(vp + "_SPEC")}'
+        cover = f'      <p class="cover-pending">โบรชัวร์ของรุ่นนี้{pending(vp + "_BROCHURE")}</p>'
+        source = f'ยังไม่มีโบรชัวร์ของรุ่นนี้ ค่าสเปก{pending(vp + "_SPEC")}'
     warranty = s.get('warrantyYears', meta['warrantyYears'])
     warranty = f'{warranty} <small>ปี</small>' if warranty else pending(vp + '_WARRANTY')
     fact = lambda value: value if value else pending(vp + '_SPEC')
@@ -526,11 +535,11 @@ def series_page(s, number):
 
   <nav class="sp-crumb" aria-label="เส้นทางหน้าเว็บ"><a href="/">หน้าแรก</a><span aria-hidden="true">/</span><a href="/films.html">ฟิล์มทุกซีรีส์</a><span aria-hidden="true">/</span><span aria-current="page">{e(name_en)}</span></nav>
 
-  <!-- ภาพใหญ่พื้นมืด — ภาพประกอบจาก SERIES_PHOTO ใน build.py (ไม่ใช่ผลงานติดตั้งจริง) -->
+  <!-- ภาพใหญ่พื้นมืด — ภาพประกอบจาก SERIES_PHOTO ใน build.py (ไม่ใช่ผลงานติดตั้งจริง · v10.9 ผู้สั่งงานสั่งเอาป้าย "ภาพประกอบบรรยากาศ" ออก) -->
   <section class="sp-hero" id="film-hero">
     <img class="sp-hero-photo" src="{photo}" style="object-position:{pos}" alt="" fetchpriority="high">
     <div class="sp-hero-copy">
-      <div class="eyebrow">{number:02d} <span></span> {e(s["codePrefix"])} SERIES · FINNIX FILM</div>
+      <div class="eyebrow">{number:02d} <span></span> {e(GROUP_OF[s["id"]]["name"])} SERIES · FINNIX FILM</div>
       <h1>{e(name_en)}</h1>
       <p class="sp-hero-th">{e(name_th)}</p>
       <span class="red-line" aria-hidden="true"></span>{tagline}{claim}
@@ -539,13 +548,12 @@ def series_page(s, number):
         <a class="pill light" href="#spec">ดูค่าสเปก</a>
       </div>
     </div>
-    <span class="sp-hero-note">ภาพประกอบบรรยากาศ</span>
   </section>
 
   <!-- ภาพรวม — โลโก้ + ปกโบรชัวร์ซ้าย · ค่าหลัก 6 ช่องขวา (ช่วงค่าจาก films.json) -->
   <section class="sp-overview" id="overview">
     <div class="sp-overview-brand">
-      <div class="eyebrow"><span></span> {e(s["codePrefix"])} SERIES · {len(variants)} รหัสความเข้ม</div>
+      <div class="eyebrow"><span></span> {e(s["codePrefix"])} · {len(variants)} รหัสความเข้ม</div>
       <p class="sp-logo">{series_logo(s["id"], name_en)}</p>
       <p class="sp-codes">{codes}</p>
 {cover}
@@ -565,7 +573,6 @@ def series_page(s, number):
     <div class="sp-spec-intro">
       <div class="eyebrow"><span></span> SPEC</div>
       <h2>ค่าสเปกทั้ง {len(variants)} รหัส</h2>
-      <p class="note">ภาพจำลองมองผ่านกระจก — สีและความเข้มเทียบจากภาพถ่ายแผ่นฟิล์มตัวอย่างจริง สีบนจอต่างจากของจริงได้ · กดรหัสเพื่อดูในตาราง</p>
       <p class="sp-selection" id="sp-selection" aria-live="polite" hidden><strong id="sp-selected-code"></strong><span id="sp-selected-light"></span></p>
     </div>
 {indent(shade_picker(variants, vp), "    ")}
@@ -749,7 +756,7 @@ def find_family_block(url):
       </div>
       <a id="ff-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Thailand" target="_blank" rel="noopener noreferrer" class="pill">เปิด Google Maps</a>
     </div>
-    <p class="small">แผนที่โหลดจาก Google Maps เมื่อกดเปิดหรือค้นหาเท่านั้น · ติดต่อร้านเพื่อยืนยันสินค้าและเวลาบริการก่อนเดินทาง</p>
+    <p class="small">ติดต่อร้านเพื่อยืนยันสินค้าและเวลาบริการก่อนเดินทาง</p>
   </div>
 </section>'''
 
@@ -764,10 +771,10 @@ def gen_facts():
     uv_min = min(v['uv'] for s in SERIES for v in s['variants'] if v['uv'] is not None)
     metal_free = [x for x in summary if x['metalFree'] is True]
     facts = [
-        (f'{meta["warrantyYears"]}<small>ปี</small>', 'รับประกันทุกซีรีส์', 'ระยะเท่ากันทุกรุ่น ไม่ลดหลั่นตามราคา'),
+        (f'{meta["warrantyYears"]}<small>ปี</small>', 'รับประกันทุกรุ่น', 'ระยะเท่ากันทุกรุ่น ไม่ลดหลั่นตามราคา'),
         (f'{top["heatMax"]}<small>%</small>', 'ลดความร้อนสูงสุด', f'รหัสเข้มสุดของ {e(top["name"])}'),
-        (f'{uv_min}<small>%</small>', 'กันยูวีอย่างต่ำ', 'ทุกรหัสในทุกซีรีส์ ไม่มีข้อยกเว้น'),
-        (f'{len(metal_free)}<small>ซีรีส์</small>', 'ไม่มีชั้นโลหะ', ' · '.join(e(x['name']) for x in metal_free)),
+        (f'{uv_min}<small>%</small>', 'กันยูวีอย่างต่ำ', 'ทุกรหัสในทุกรุ่น ไม่มีข้อยกเว้น'),
+        (f'{len(metal_free)}<small>รุ่น</small>', 'ไม่มีชั้นโลหะ', ' · '.join(e(x['name']) for x in metal_free)),
     ]
     items = '\n'.join(f'  <div class="fact"><b>{num}</b><h3>{title}</h3><p>{text}</p></div>' for num, title, text in facts)
     return f'<div class="facts-grid">\n{items}\n</div>'
@@ -832,30 +839,43 @@ def gen_try_scene():
 
 
 def gen_series_cards():
-    """/films.html — การ์ดซีรีส์ (v8.0 ตามไฟล์ต้นแบบ) · ภาพ + เลข + ชื่อ · v9.1 หกใบ = 3+3 (เดิม 5 ใบ 3+2 · CSS หมวด 6)
+    """/films.html — การ์ดรุ่น (v8.0 ตามไฟล์ต้นแบบ) · ภาพ + เลข + ชื่อ
     v8.5 ไม่มีหน้าต่างคั่นแล้ว — กดภาพ/ชื่อไปหน้ารุ่นทันที · ค่าหลักขึ้นบนการ์ด · ปุ่ม "ดูสเปก" / "ดูราคา" ไปส่วนนั้นของหน้ารุ่นตรง ๆ
-    v9.2 ภาพจาก SERIES_CARD · ชี้ภาพแล้วโลโก้ซีรีส์ขึ้น (.card-logo · ชื่อซ้ำกับใต้ภาพจึงซ่อนจากโปรแกรมอ่านจอ)
-    v9.4 โลโก้อยู่บนกระจกดำ (ฟิล์มเข้ม) ที่เลื่อนขึ้นจากขอบล่าง → ใช้โลโก้ฉบับพื้นมืด LOGO_SERIES_WHITE"""
-    cards = []
-    for i, x in enumerate(summary, 1):
-        src, pos = SERIES_CARD.get(x['id'], SERIES_PHOTO[x['id']])
-        logo = f'<span class="card-logo" aria-hidden="true">{series_logo(x["id"], x["name"], white=True)}</span>'
-        missing = pending(series_var(x) + '_SPEC')   # v9.1 ซีรีส์ที่ยังไม่มีตัวเลข
-        if x['price']:
-            price = f'บานหน้าเริ่มต้น <b>{min(p["front"] for p in x["price"].values()):,}</b> บาท'
-        else:
-            price = 'ยังไม่มีราคาในเอกสาร'
-        cards.append(
-            f'  <article class="series-card" data-id="{x["id"]}">\n'
-            f'    <a class="card-button" href="/films/{x["id"]}.html">\n'
-            f'      <span class="card-photo"><img src="{src}" style="object-position:{pos}" alt="" loading="lazy">{logo}<span class="card-number">{i:02d}</span></span>\n'
-            f'      <span class="card-line"><span><strong>{e(x["name"])}</strong><small>{e(x["th"])}</small></span></span>\n'
-            f'    </a>\n'
-            f'    <p class="card-facts"><span class="nb">ลดความร้อน <b>{x["heat"] or missing}</b></span> · <span class="nb">แสงส่องผ่าน <b>{x["vlt"] or missing}</b></span><br>{price}</p>\n'
-            f'    <p class="card-links"><a class="pill" href="/films/{x["id"]}.html#spec">ดูสเปก <span aria-hidden="true">→</span></a>'
+    v9.2 ภาพจาก SERIES_CARD · ชี้ภาพแล้วโลโก้รุ่นขึ้น (.card-logo · ชื่อซ้ำกับใต้ภาพจึงซ่อนจากโปรแกรมอ่านจอ)
+    v9.4 โลโก้อยู่บนกระจกดำ (ฟิล์มเข้ม) ที่เลื่อนขึ้นจากขอบล่าง → ใช้โลโก้ฉบับพื้นมืด LOGO_SERIES_WHITE
+    v10.9 แยกตามซีรีส์ (films.json "groups" · เดิมหกใบ 3+3) — หัวซีรีส์ + การ์ดรุ่นในซีรีส์ · เลขบนการ์ดนับต่อกันทั้งหน้า (ตรงกับเลขหน้ารุ่น)
+    --n = จำนวนรุ่นในซีรีส์: จอใหญ่ตาราง 4 ช่อง ซีรีส์กว้างเท่าจำนวนการ์ด (CERAMIC 4 = เต็มแถว · TITANIUM 2 = ครึ่งแถว
+    เว้นที่ให้ซีรีส์ถัดไปที่มี 2 รุ่นมาต่อแถวเดียวกัน) · CSS หมวด 6"""
+    number = {x['id']: i for i, x in enumerate(summary, 1)}
+    groups = []
+    for g in GROUPS:
+        cards = [series_card(by_id[m], number[m]) for m in g['models']]
+        groups.append(
+            f'<section class="series-group" style="--n:{len(cards)}" aria-labelledby="group-{g["id"]}">\n'
+            f'  <h3 class="series-group-head" id="group-{g["id"]}">{e(g["name"])} <em>SERIES</em> <small>{len(cards)} รุ่น</small></h3>\n'
+            '  <div class="series-grid">\n' + '\n'.join(cards) + '\n  </div>\n'
+            '</section>')
+    return '<div class="series-groups">\n' + '\n'.join(groups) + '\n</div>'
+
+
+def series_card(x, i):
+    """การ์ดรุ่นหนึ่งใบใน gen_series_cards · i = เลขบนการ์ด"""
+    src, pos = SERIES_CARD.get(x['id'], SERIES_PHOTO[x['id']])
+    logo = f'<span class="card-logo" aria-hidden="true">{series_logo(x["id"], x["name"], white=True)}</span>'
+    missing = pending(series_var(x) + '_SPEC')   # v9.1 รุ่นที่ยังไม่มีตัวเลข
+    if x['price']:
+        price = f'บานหน้าเริ่มต้น <b>{min(p["front"] for p in x["price"].values()):,}</b> บาท'
+    else:
+        price = 'ยังไม่มีราคาในเอกสาร'
+    return (f'    <article class="series-card" data-id="{x["id"]}">\n'
+            f'      <a class="card-button" href="/films/{x["id"]}.html">\n'
+            f'        <span class="card-photo"><img src="{src}" style="object-position:{pos}" alt="" loading="lazy">{logo}<span class="card-number">{i:02d}</span></span>\n'
+            f'        <span class="card-line"><span><strong>{e(x["name"])}</strong><small>{e(x["th"])}</small></span></span>\n'
+            f'      </a>\n'
+            f'      <p class="card-facts"><span class="nb">ลดความร้อน <b>{x["heat"] or missing}</b></span> · <span class="nb">แสงส่องผ่าน <b>{x["vlt"] or missing}</b></span><br>{price}</p>\n'
+            f'      <p class="card-links"><a class="pill" href="/films/{x["id"]}.html#spec">ดูสเปก <span aria-hidden="true">→</span></a>'
             f'<a class="pill" href="/films/{x["id"]}.html#price">ดูราคา <span aria-hidden="true">→</span></a></p>\n'
-            f'  </article>')
-    return '<div class="series-grid">\n' + '\n'.join(cards) + '\n</div>'
+            f'    </article>')
 
 
 def gen_hq():
@@ -916,7 +936,7 @@ def gen_works_meta():
     """/works.html — ตัวเลขใต้หัวหน้า (v8.2 ตามต้นแบบ works.html) · นับจาก gallery.json"""
     series = sum(1 for n in WORK_COUNT.values() if n)
     return (f'<p class="works-meta"><span><b>{len(gallery["items"])}</b> {WORK_WORD}</span>'
-            f'<span><b>{series:02d}</b> ซีรีส์ฟิล์ม</span></p>')
+            f'<span><b>{series:02d}</b> รุ่นฟิล์ม</span></p>')
 
 
 def work_slides(item, photos):
@@ -1014,9 +1034,9 @@ def gen_gallery():
     ordered += [item for item in gallery['items'] if item not in ordered]   # ซีรีส์สะกดไม่ตรง films.json ก็ยังขึ้น
     cards = [work_card(item, i) for i, item in enumerate(ordered, 1)]
     return ('<div class="works-toolbar">\n'
-            '  <h2>เลือกดูตามซีรีส์</h2>\n'
+            '  <h2>เลือกดูตามรุ่นฟิล์ม</h2>\n'
             '</div>\n'
-            '<div class="works-filters" role="group" aria-label="กรองผลงานตามซีรีส์">\n' + '\n'.join(chips) + '\n</div>\n'
+            '<div class="works-filters" role="group" aria-label="กรองผลงานตามรุ่นฟิล์ม">\n' + '\n'.join(chips) + '\n</div>\n'
             '<div class="work-grid" id="work-grid">\n' + '\n'.join(cards) + '\n</div>\n'
             '<div class="works-more">\n'
             f'  <button type="button" class="pill" id="work-more" hidden>ดู{WORK_WORD}เพิ่มเติม <span aria-hidden="true">+</span></button>\n'
@@ -1094,7 +1114,7 @@ for page in sorted(pages):
         src, _ = fill(src, f'gen:{name}', make())
     write(rel, relativize(src, rel))
 
-print(f'หน้า {len(pages)} · ซีรีส์ {len(SERIES)} · ร้าน {len(dealers["dealers"])} · ผลงาน {len(gallery["items"])} · '
+print(f'หน้า {len(pages)} · ซีรีส์ {len(GROUPS)} · รุ่น {len(SERIES)} · ร้าน {len(dealers["dealers"])} · ผลงาน {len(gallery["items"])} · '
       f'need→film {need_to_film} | {"ต่าง" if CHECK else "เขียน"} {len(changed)} ไฟล์')
 for path in changed:
     print('  ', path)

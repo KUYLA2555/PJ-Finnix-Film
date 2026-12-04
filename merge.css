@@ -7,7 +7,7 @@
    ใช้โทเคนจาก :root ของ style.css เท่านั้น:
      --paper พื้น · --ink ตัวหนังสือ · --muted ตัวหนังสือรอง · --line เส้น
      --red   แดงแบรนด์ (ปุ่ม · พื้น · เส้น) · --red-ink แดงสำหรับตัวหนังสือเล็ก (ผ่าน AA)
-   ภาษาดีไซน์: เส้น 1px · มุม 5px · ปุ่มแคปซูล .pill · ระยะข้าง 6% (มือถือ 7%)
+   ภาษาดีไซน์: เส้น 1px · มุม 5–8px (5 ทั่วไป · 8 กล่องใหญ่) · ปุ่มแคปซูล .pill · ระยะข้าง 6% (มือถือ 7%)
    เบรกพอยต์: 1250 (≥1251 หน้าแรกส่วน 04 รถ : SCIENCE 3 : 2 · 1051–1250 การ์ดความต้องการ 5 ใบหดให้พอแถว) · 1050 (แท็บเล็ต · เมนูพับ) · 760 (มือถือ)
    ตัวหนังสือไทยห้ามเล็กกว่า 12px
 
@@ -243,12 +243,6 @@ footer .logo img {
 }
 .try-science .try-foot {
   display: block;
-}
-.try-science .try-foot p {
-  line-height: 1.6;
-}
-.try-science .try-foot .pill {
-  margin-top: 16px;
 }
 .try-science .light-diagram {
   height: 300px;
@@ -689,7 +683,7 @@ dialog h3 {
 
 
 /* 6. /films.html — ฟิล์มทุกซีรีส์ (v8.0 ตามไฟล์ต้นแบบ C:/Claude/films.html · ใช้ฟอนต์และโทเคนของเว็บนี้) ------
-   ลำดับในหน้า: .films-intro ความต้องการ 4 ปุ่ม → .films-feature ภาพเต็มแถวพื้นมืด → .films-catalog การ์ดภาพ 3 + 2 ใบ
+   ลำดับในหน้า: .films-intro ความต้องการ 4 ปุ่ม → .films-feature ภาพเต็มแถวพื้นมืด → .films-catalog การ์ดรุ่นแยกตามซีรีส์ (v10.9)
    (v10.0 ส่วนราคา .films-price ท้ายหน้าเอาออกแล้ว) · responsive ของหน้านี้อยู่ท้ายไฟล์ */
 
 /* หัวหน้า + ปุ่มความต้องการ (ปุ่มสร้างจาก @gen:need-links · app.js ส่วนที่ 4 สลับในหน้า) */
@@ -826,13 +820,6 @@ dialog h3 {
   border-color: var(--red-ink);
   color: #fff;
 }
-.films-feature-note {
-  position: absolute;
-  left: 6%;
-  bottom: 22px;
-  font-size: 12px;
-  color: #ffffffbf;
-}
 .films-motion {
   position: absolute;
   right: 6%;
@@ -867,7 +854,7 @@ dialog h3 {
   }
 }
 
-/* ซีรีส์ทั้งหมด — ตาราง 6 ช่อง ใบละ 2 ช่อง = แถวละ 3 ใบ (v9.1 หกซีรีส์ 3+3 · เดิมห้าใบ 3+2 ที่สองใบหลังกว้าง 3 ช่อง) */
+/* ซีรีส์ทั้งหมด — v10.9 แยกตามซีรีส์ (.series-groups ข้างล่าง · เดิมหกใบ 3+3 ตาราง 6 ช่อง) */
 .films-catalog {
   padding: 64px 6% 72px;
 }
@@ -883,13 +870,46 @@ dialog h3 {
   font-size: 15px;
   color: var(--muted);
 }
+/* v10.9 แยกตามซีรีส์ (gen_series_cards · films.json "groups") — ตาราง 4 ช่อง · ซีรีส์กว้าง --n ช่อง (= จำนวนรุ่น)
+   CERAMIC 4 = เต็มแถว · TITANIUM 2 = ครึ่งแถว (ซีรีส์ 2 รุ่นถัดไปมาต่อแถวเดียวกัน) · การ์ดทุกใบกว้างเท่ากันเพราะช่องว่างนอก/ในเท่ากัน
+   --n ต้องไม่เกิน 4 · ซีรีส์ 3 รุ่น = เหลือช่องว่าง 1 ช่อง (ต้องจัดใหม่) · ≤1050 แถวละ 2 ใบ (หมวด 15) */
+.series-groups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 56px 24px;
+}
+.series-group {
+  grid-column: span var(--n, 4);
+  min-width: 0;
+}
+.series-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.series-group-head em {
+  font-style: normal;
+  color: var(--red-ink);
+}
+.series-group-head small {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
 .series-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
   gap: 34px 24px;
 }
 .series-card {
-  grid-column: span 2;
   min-width: 0;
 }
 .card-button {
@@ -1036,9 +1056,6 @@ dialog h3 {
   background: var(--red);
   text-shadow: none;
 }
-.films-catalog .note {
-  margin-top: 28px;
-}
 
 
 
@@ -1126,13 +1143,6 @@ dialog h3 {
   background: var(--red-ink);
   border-color: var(--red-ink);
   color: #fff;
-}
-.sp-hero-note {
-  position: absolute;
-  right: 6%;
-  bottom: 16px;
-  font-size: 12px;
-  color: #ffffffbf;
 }
 
 .sp-overview .eyebrow,
@@ -1637,14 +1647,6 @@ dialog h3 {
 .sp-alt:hover .sp-alt-photo img {
   transform: scale(1.03);
 }
-.sp-alt-photo span {
-  position: absolute;
-  left: 12px;
-  bottom: 9px;
-  font-size: 12px;
-  color: #fff;
-  text-shadow: 0 1px 5px #000;
-}
 .sp-alt-copy {
   display: flex;
   align-items: center;
@@ -1740,11 +1742,6 @@ dialog h3 {
   font-weight: 600;
   line-height: 1;
   letter-spacing: -.04em;
-}
-.ab-caption {
-  margin-top: 8px;
-  font-size: 12px;
-  color: #c8d0c6;
 }
 .ab-scroll {
   display: flex;
@@ -2396,15 +2393,6 @@ dialog h3 {
 .dl-map-cover .pill[hidden] {
   display: none;
 }
-.dl-map-disclaimer {
-  z-index: 2;
-  align-self: flex-start;
-  margin: 15px;
-  padding: 5px 9px;
-  background: #fafaf8e8;
-  font-size: 12px;
-  color: #465744;
-}
 .dl-map-live {
   position: absolute;
   inset: 49px 0 0;
@@ -2431,16 +2419,12 @@ dialog h3 {
   font-size: 13px;
   cursor: pointer;
 }
-.dl-map-bottom {
+.dl-map-bottom {                 /* v10.9 เหลือแค่ลิงก์ Google Maps ชิดขวา (คำอธิบาย "แผนที่โหลดจาก…" ผู้สั่งงานสั่งเอาออก) */
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 15px;
   margin-top: 13px;
-}
-.dl-map-bottom p {
-  font-size: 13px;
-  color: #5c665b;
 }
 .dl-map-bottom a {
   font-size: 13px;
@@ -3145,10 +3129,6 @@ dialog h3 {
   .try-science .tint-scene {
     height: 300px;
   }
-  .try-science .try-foot p {
-    font-size: 12px;             /* ต้นแบบ 11px — ตัวหนังสือไทยห้ามเล็กกว่า 12px */
-    margin-bottom: 0;
-  }
   .try-science .light-diagram {
     height: 290px;
   }
@@ -3227,7 +3207,61 @@ dialog h3 {
 
 }
 
+/* v10.8 ปกวิดีโอหน้าแรกบนจอแนวตั้ง (มือถือ · แท็บเล็ตตั้ง) — ผู้สั่งงานสั่ง "เปิดในมือถือแล้วขนาดมันไม่ได้ … ทำเป็นขอบดำบนล่างเลย"
+   เดิม object-fit: cover ในกรอบสูง 670px → มือถือเห็นแค่ราว 30% กลางภาพ (ฉากโลโก้ FINNIX FILM ท้ายคลิปเหลือ "X ➤ FI")
+   และคนในแต่ละฉากอยู่คนละตำแหน่ง ครอปจุดเดียวไม่ได้ → แสดงเต็มภาพ 16:9 บนพื้นดำ:
+   ช่องเมนูพื้นกระดาษ (เมนูตัวเข้มอ่านออก) → ขอบดำบน → วิดีโอเต็มความกว้าง → ขอบดำล่าง (แถบ BEAUTIFULLY REAL + ปุ่มหยุดอยู่ในขอบนี้)
+   ไม่ซูมกล้อง (.moving) — ซูมแล้วขอบซ้ายขวาของภาพหาย · จอแนวนอน/จอใหญ่ใช้ cover เต็มจอเหมือนเดิม */
+@media (orientation: portrait) {
+  .hero {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding-top: 90px;           /* = ความสูง header (style.css) */
+    background: #000;
+  }
+  .hero::before {
+    height: 90px;
+    background: var(--paper);
+  }
+  .hero-media {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 16 / 9;
+    margin: 72px 0;              /* ขอบดำบน/ล่าง · ล่างต้องสูงพอให้แถบ .hero-bottom (bottom 20–24px) ไม่ทับภาพ */
+  }
+  .hero-media.moving {
+    animation: none;
+  }
+  .hero-media video {
+    object-fit: contain;
+  }
+}
+@media (orientation: portrait) and (max-width: 760px) {
+  .hero {
+    padding-top: 76px;           /* header มือถือ 76px */
+  }
+  .hero::before {
+    height: 76px;
+  }
+  .hero-media {
+    margin: 68px 0;              /* แถบล่างมือถือสูง 36 + bottom 20 → เว้นจากภาพ 12px เท่าแท็บเล็ต */
+  }
+}
+
 /* /films.html (v8.0) — responsive ตามไฟล์ต้นแบบ (ต้นแบบใช้ 1150 / 950 / 600 → ย้ายมาเบรกพอยต์ของเว็บนี้ 1050 / 760) */
+@media (max-width: 1050px) {
+  .series-groups {               /* v10.9 ซีรีส์ละแถว · การ์ดแถวละ 2 ใบ (CERAMIC 2+2 · TITANIUM 2) — 1051 ยังได้ 4 ใบ กว้างใบละ ~213px ปุ่มสองปุ่มยังอยู่แถวเดียว */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+  .series-group {
+    grid-column: auto;
+  }
+  .series-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 1050px) {
   .need-switch .need-links-row {
     gap: 12px;
@@ -3285,9 +3319,6 @@ dialog h3 {
   .films-feature-th {
     font-size: 15px;
   }
-  .films-feature-note {
-    left: 7%;
-  }
   .films-motion {
     right: 7%;
     bottom: 16px;
@@ -3303,12 +3334,15 @@ dialog h3 {
     margin-top: 12px;
     font-size: 14px;
   }
-  .series-grid {
-    grid-template-columns: 1fr 1fr;   /* v9.1 หกใบ = 2+2+2 (เดิมห้าใบ 2+2 + ใบสุดท้ายเต็มแถว) */
-    gap: 24px 14px;
+  .series-groups {
+    gap: 40px;
   }
-  .series-card {
-    grid-column: span 1;
+  .series-group-head {
+    margin-bottom: 16px;
+    font-size: 19px;
+  }
+  .series-grid {
+    gap: 24px 14px;              /* v10.9 แถวละ 2 ใบจากบล็อก ≤1250 — CERAMIC 2+2 · TITANIUM 2 */
   }
   .card-photo {
     aspect-ratio: .9;
@@ -3406,9 +3440,6 @@ dialog h3 {
   }
   .sp-hero-claim {
     font-size: 14px;
-  }
-  .sp-hero-note {
-    right: 7%;
   }
   .sp-overview {
     grid-template-columns: minmax(0, 1fr);
@@ -3799,12 +3830,6 @@ dialog h3 {
   .dl-map-cover {
     max-width: calc(100% - 40px);
     padding: 24px;
-  }
-  .dl-map-bottom {
-    align-items: start;
-  }
-  .dl-map-bottom p {
-    max-width: 190px;
   }
   .dl-prepare {
     padding: 35px 7% 45px;
