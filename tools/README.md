@@ -29,6 +29,7 @@ python tools/format_css.py --check style.css   # ตรวจอย่างเ�
 | ภาพการ์ดซีรีส์ที่ `/films.html` | `SERIES_CARD` (v9.2 · `assets/series/card-<id>.jpg`) — ภาพใหญ่หน้ารุ่นกับการ์ดทางเลือกท้ายหน้ารุ่นยังใช้ `SERIES_PHOTO` |
 | รถ 3D หน้าแรกส่วน 04 (โมเดล · มุมกล้อง · ความทึบกระจก · เครดิต) | `CAR_3D` → `gen_try_scene()` (`@gen:try-scene`) · ไม่มีไฟล์ครบ = ภาพเมืองเดิม · มีโมเดลแต่ `credit` ว่าง = build exit 1 |
 | ยืนยันการแนะนำซีรีส์ตามความต้องการ | `NEED_MAPPING_CONFIRMED` · ลำดับการแนะนำอยู่ที่ `need_rank` |
+| รุ่นอันดับ 1 ของแต่ละความต้องการ (v11.1) | `NEED_PINNED` — ล็อกตามข้อความ `feature` · รองลงมายังคำนวณ · รุ่นที่ล็อกต้องมีตัวเลข ไม่งั้น build ล้ม |
 | หน้ารุ่น `films/<id>.html` | เทมเพลต `series_page()` — **ห้ามแก้ไฟล์ HTML ของหน้ารุ่นตรง ๆ** จะถูกเขียนทับ |
 | header / footer | `header_block()` · `footer_block()` (= `home_footer_block()` ทุกหน้า) |
 | ส่วนท้ายทุกหน้า "หาร้าน + เพื่อนร่วมทาง" | `find_family_block()` (v10.0 · `@find-family` ท้าย `<main>` · เลข 06 เฉพาะหน้าแรก) · หน้าที่ไม่เอา = `NO_FIND_FAMILY` (ตอนนี้ `/dealers.html` · หน้านั้นต้องไม่มีเครื่องหมาย) |
