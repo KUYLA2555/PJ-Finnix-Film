@@ -62,12 +62,14 @@
 
   <!-- 2. ซีรีส์ที่แนะนำ — ภาพเต็มแถวพื้นมืด · ค่าเริ่มต้นคือ HERO_FILM ใน build.py · app.js เปลี่ยนตาม ?need=
        v9.9 ภาพเปลี่ยนตามความต้องการด้วย (NEED_PHOTO ใน build.py · assets/Page/ รูป 1–4) — ภาพที่เขียนไว้ตรงนี้คือภาพตอนยังไม่เลือก
-       ภาพทั้งหมดเป็นภาพประกอบ ไม่ใช่ผลงานติดตั้งหรือลูกค้าจริง · alt ต้องตรงกับ NEED_PHOTO['heat'] (รูปเดียวกัน) -->
+       ภาพทั้งหมดเป็นภาพประกอบ ไม่ใช่ผลงานติดตั้งหรือลูกค้าจริง · alt ต้องตรงกับ NEED_PHOTO['heat'] (รูปเดียวกัน)
+       v11.0 กดความต้องการแล้วหัวข้อใหญ่ (#film-title) กับคำอธิบาย (#film-tag) เปลี่ยนเป็นข้อความของรุ่นนั้น ("feature" ใน data/films.json)
+       หัวข้อ "ดีในสิ่งที่ควรดี" ข้างล่างคือข้อความตอนยังไม่เลือก -->
   <section class="films-feature" id="film-hero">
     <img class="films-feature-photo" src="assets/Page/1.jpg" alt="ครอบครัวนั่งในรถยามแดดเย็น คนขับใส่แว่นกันแดด ลูกหลับสบายอยู่เบาะหลัง" fetchpriority="high">
     <div class="films-feature-copy">
       <div class="eyebrow" id="film-eyebrow">FEATURED · CERAMIC SERIES</div>
-      <h2>ดีในสิ่ง<br>ที่ควรดี</h2>
+      <h2 id="film-title">ดีในสิ่ง<br>ที่ควรดี</h2>
       <span class="red-line" aria-hidden="true"></span>
       <p class="films-feature-name" id="film-name">CERAMIC</p>
       <p class="films-feature-th"><span id="film-th">ฟินนิกซ์ เซรามิค ฟิล์ม</span><span id="film-tag"></span></p>
@@ -143,6 +145,27 @@
           </a>
           <p class="card-facts"><span class="nb">ลดความร้อน <b>55–85%</b></span> · <span class="nb">แสงส่องผ่าน <b>22–70%</b></span><br>ยังไม่มีราคาในเอกสาร</p>
           <p class="card-links"><a class="pill" href="films/crystalize.html#spec">ดูสเปก <span aria-hidden="true">→</span></a><a class="pill" href="films/crystalize.html#price">ดูราคา <span aria-hidden="true">→</span></a></p>
+        </article>
+      </div>
+    </section>
+    <section class="series-group" style="--n:2" aria-labelledby="group-prime">
+      <h3 class="series-group-head" id="group-prime">PRIME <em>SERIES</em> <small>2 รุ่น</small></h3>
+      <div class="series-grid">
+        <article class="series-card" data-id="ceramic-black">
+          <a class="card-button" href="films/ceramic-black.html">
+            <span class="card-photo"><img src="assets/car.jpg" style="object-position:20% center" alt="" loading="lazy"><span class="card-logo" aria-hidden="true"><img src="assets/series/logo-ceramic-black-white.png" alt="CERAMIC BLACK" width="800" height="158" loading="lazy"></span><span class="card-number">07</span></span>
+            <span class="card-line"><span><strong>CERAMIC BLACK</strong><small>ฟินนิกซ์ เซรามิค แบล็ค ฟิล์ม</small></span></span>
+          </a>
+          <p class="card-facts"><span class="nb">ลดความร้อน <b>52–59%</b></span> · <span class="nb">แสงส่องผ่าน <b>7–28%</b></span><br>ยังไม่มีราคาในเอกสาร</p>
+          <p class="card-links"><a class="pill" href="films/ceramic-black.html#spec">ดูสเปก <span aria-hidden="true">→</span></a><a class="pill" href="films/ceramic-black.html#price">ดูราคา <span aria-hidden="true">→</span></a></p>
+        </article>
+        <article class="series-card" data-id="shield">
+          <a class="card-button" href="films/shield.html">
+            <span class="card-photo"><img src="assets/glass.jpg" style="object-position:15% center" alt="" loading="lazy"><span class="card-logo" aria-hidden="true"><img src="assets/series/logo-shield-white.png" alt="SHIELD" width="800" height="114" loading="lazy"></span><span class="card-number">08</span></span>
+            <span class="card-line"><span><strong>SHIELD</strong><small>ฟินนิกซ์ ชิลด์ ฟิล์ม</small></span></span>
+          </a>
+          <p class="card-facts"><span class="nb">ลดความร้อน <b>54–63%</b></span> · <span class="nb">แสงส่องผ่าน <b>5–40%</b></span><br>ยังไม่มีราคาในเอกสาร</p>
+          <p class="card-links"><a class="pill" href="films/shield.html#spec">ดูสเปก <span aria-hidden="true">→</span></a><a class="pill" href="films/shield.html#price">ดูราคา <span aria-hidden="true">→</span></a></p>
         </article>
       </div>
     </section>

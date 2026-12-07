@@ -6,7 +6,7 @@
 
 สคริปต์นี้ทำ 4 อย่าง:
   1. content.js              ← data/films.json + dealers.json (ข้อมูลที่ app.js ใช้ตอนรัน)
-  2. films/<id>.html ×6       ← data/films.json (หนึ่งหน้าต่อซีรีส์ · สร้างทั้งไฟล์ — ห้ามแก้ HTML ของหน้ารุ่นตรง ๆ)
+  2. films/<id>.html ×8       ← data/films.json (หนึ่งหน้าต่อรุ่น · สร้างทั้งไฟล์ — ห้ามแก้ HTML ของหน้ารุ่นตรง ๆ)
   3. บล็อกที่ใช้ซ้ำทุกหน้า    ← ใส่ระหว่างเครื่องหมายในหน้า HTML
         <!-- @assets -->  … <!-- @end assets -->    ลิงก์ CSS / JS ใน <head>
         <!-- @header -->  … <!-- @end header -->    แถบเมนูบน (ใส่ aria-current ให้เองตาม URL)
@@ -122,6 +122,9 @@ SERIES_PHOTO = {
     'crystalize': ('/assets/sedan.jpg', '100% center'),
     'extra-clear': ('/assets/glass.jpg', '70% center'),
     'uv-guard': ('/assets/hero.jpg', '30% center'),     # ต้นแบบใช้ glass.png ซ้ำกับใบ 04 — เปลี่ยนให้ 5 ใบไม่ซ้ำกัน
+    # v11.0 ซีรีส์ PRIME — ยังไม่มีภาพการ์ดจริง (ไม่อยู่ใน SERIES_CARD) การ์ด /films.html จึงใช้ภาพนี้ไปก่อน · ได้ภาพแล้วใส่ card-<id>.jpg + เพิ่ม id ใน SERIES_CARD
+    'ceramic-black': ('/assets/car.jpg', '20% center'),
+    'shield': ('/assets/glass.jpg', '15% center'),
 }
 # v9.2 ภาพการ์ดที่ /films.html — ภาพรถรายซีรีส์ที่ผู้สั่งงานส่งมา (โฟลเดอร์ PICWeb · ย่อเป็น 880px · ต้นฉบับอยู่ในคลัง) · ภาพจัตุรัสบนการ์ดแนวนอน → เลื่อนกรอบลงให้เห็นตัวรถ
 #   ภาพใหญ่หัวหน้ารุ่นกับการ์ดทางเลือกในหน้ารุ่นยังใช้ SERIES_PHOTO · ซีรีส์ที่ไม่อยู่ในนี้ใช้ SERIES_PHOTO แทน
@@ -270,6 +273,7 @@ def series_summary(s):
         'name': s['name']['en'],
         'th': s['name']['th'],
         'tag': s['tagline'],
+        'feature': s.get('feature'),   # v11.0 ข้อความบนภาพใหญ่ /films.html ตอนรุ่นนี้ถูกแนะนำ ({title: [บรรทัด], text}) · ไม่มี = None
         'tech': tech_label(s),
         'metalFree': s['metalFree'],
         'heat': rng([x['heatReject'] for x in v]),
@@ -347,6 +351,8 @@ write('content.js',
 # ============================================================================
 def spec_table(variants, var_prefix):
     """ตารางสเปก — ปุ่มเลือกรหัสไฮไลต์คอลัมน์ได้ (app.js ส่วนที่ 11) · แถวลดความร้อนตัวใหญ่ (v8.2 ตามต้นแบบ ceramic.html)"""
+    if not variants:   # v11.0 รุ่นที่ยังไม่รู้รหัสความเข้ม — ไม่มีตาราง บรรทัดที่มาใต้ตารางบอกว่ารอข้อมูลอยู่แล้ว
+        return '<!-- ตารางสเปก: ยังไม่มีรหัสความเข้มของรุ่นนี้ -->'
     head = ''.join(f'<th scope="col">{e(v["code"])}</th>' for v in variants)
     rows = []
     for key, label in SPEC_FIELDS:
@@ -370,6 +376,8 @@ def shade_picker(variants, var_prefix):
     """ปุ่มเลือกรหัส (v8.2 แทนบันไดความเข้ม v7.8) · กดแล้วไฮไลต์คอลัมน์ในตาราง
     v9.1 ภาพมองผ่านกระจก — ภาพเมืองจากในรถ (glass.jpg) ทับสีฟิล์มของรหัสนั้น (tint ใน films.json วัดจากภาพถ่ายแผ่นตัวอย่าง)
     เฉพาะช่องกระจก (หน้ากาก assets/glass-window.svg) ขอบประตูกับเสาไม่ทับ ไว้เทียบกับของจริง · CSS .sp-shade-scene ใน merge.css หมวด 7"""
+    if not variants:   # v11.0 รุ่นที่ยังไม่รู้รหัสความเข้ม (PRIME)
+        return '<!-- ปุ่มเลือกรหัส: ยังไม่มีรหัสความเข้มของรุ่นนี้ -->'
     if any(not v.get('tint') for v in variants):
         return '<!-- ปุ่มเลือกรหัส: บางรหัสยังไม่มีสีฟิล์ม (tint) จึงไม่แสดง -->'
 
@@ -497,7 +505,12 @@ def series_page(s, number):
         f'        <span class="sp-alt-copy"><span><strong>{e(a["name"])}</strong><small>ลดความร้อน {a["heat"]} · แสงส่องผ่าน {a["vlt"]}</small></span><i aria-hidden="true">↗</i></span>\n'
         f'      </a>' for a, (src, pos) in zip(others, alt_photos))
     name_en, name_th = s['name']['en'], s['name']['th']
-    codes = ' · '.join(e(v['code']) for v in variants)
+    # v11.0 รุ่นที่ยังไม่รู้รหัสความเข้ม (PRIME · variants ว่าง · codePrefix null) — ป้ายไม่มีจำนวนรหัส · แถวรหัสขึ้น "รอข้อมูล"
+    #   (ห้ามใส่ pending() ในป้ายหัวข้อ — span ใน .eyebrow ถูกวาดเป็นเส้นขีด)
+    codes = ' · '.join(e(v['code']) for v in variants) or pending(vp + '_CODES')
+    code_label = f'{e(s["codePrefix"])} · {len(variants)} รหัสความเข้ม' if variants else 'รหัสความเข้ม'
+    code_class = 'eyebrow' if variants else 'eyebrow th'   # ป้ายภาษาไทยล้วนต้องมี .th
+    spec_title = f'ค่าสเปกทั้ง {len(variants)} รหัส' if variants else 'ค่าสเปก'
     photo, pos = SERIES_PHOTO[s['id']]
     description = f'{name_th} — {s["tagline"]}' if s.get('tagline') else f'{name_th} — ฟิล์มกรองแสงรถยนต์ FINNIX FILM'
     if s['id'] in COVER:
@@ -508,7 +521,11 @@ def series_page(s, number):
         source = f'ถอดจากโบรชัวร์ของบริษัทปี {meta["dataYear"]}'
     else:
         cover = f'      <p class="cover-pending">โบรชัวร์ของรุ่นนี้{pending(vp + "_BROCHURE")}</p>'
-        source = f'ยังไม่มีโบรชัวร์ของรุ่นนี้ ค่าสเปก{pending(vp + "_SPEC")}'
+        # v11.0 PRIME มีค่าจากตารางสเปกรวม (Spec.png) แต่ยังไม่มีโบรชัวร์ — มีตัวเลขแล้วไม่ขึ้น "ค่าสเปกรอข้อมูล"
+        if any(v['heatReject'] is not None for v in variants):
+            source = 'ค่าสเปกจากตารางสเปกรวมทุกรุ่น (ยังไม่มีโบรชัวร์ของรุ่นนี้)'
+        else:
+            source = f'ยังไม่มีโบรชัวร์ของรุ่นนี้ ค่าสเปก{pending(vp + "_SPEC")}'
     warranty = s.get('warrantyYears', meta['warrantyYears'])
     warranty = f'{warranty} <small>ปี</small>' if warranty else pending(vp + '_WARRANTY')
     fact = lambda value: value if value else pending(vp + '_SPEC')
@@ -553,7 +570,7 @@ def series_page(s, number):
   <!-- ภาพรวม — โลโก้ + ปกโบรชัวร์ซ้าย · ค่าหลัก 6 ช่องขวา (ช่วงค่าจาก films.json) -->
   <section class="sp-overview" id="overview">
     <div class="sp-overview-brand">
-      <div class="eyebrow"><span></span> {e(s["codePrefix"])} · {len(variants)} รหัสความเข้ม</div>
+      <div class="{code_class}"><span></span> {code_label}</div>
       <p class="sp-logo">{series_logo(s["id"], name_en)}</p>
       <p class="sp-codes">{codes}</p>
 {cover}
@@ -572,7 +589,7 @@ def series_page(s, number):
   <section class="sp-spec" id="spec">
     <div class="sp-spec-intro">
       <div class="eyebrow"><span></span> SPEC</div>
-      <h2>ค่าสเปกทั้ง {len(variants)} รหัส</h2>
+      <h2>{spec_title}</h2>
       <p class="sp-selection" id="sp-selection" aria-live="polite" hidden><strong id="sp-selected-code"></strong><span id="sp-selected-light"></span></p>
     </div>
 {indent(shade_picker(variants, vp), "    ")}

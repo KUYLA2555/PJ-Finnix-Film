@@ -1,0 +1,205 @@
+<!-- JOB: CONSIDER | USER FEELS: รุ่นนี้เหมาะกับเราไหม | NEXT: /dealers.html
+     สร้างโดย tools/build.py จาก data/films.json — ห้ามแก้ไฟล์นี้ตรง ๆ แก้ที่ series_page() ใน build.py
+     v8.2 ดีไซน์ตามไฟล์ต้นแบบ C:/Claude/ceramic.html (เนื้อหาเดิม) · CSS หมวด 7 ของ merge.css · JS ส่วนที่ 11 ของ app.js -->
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SHIELD | FINNIX FILM</title>
+  <meta name="description" content="ฟินนิกซ์ ชิลด์ ฟิล์ม — ฟิล์มกรองแสงรถยนต์ FINNIX FILM">
+  <!-- @assets -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; frame-src https://maps.google.com https://www.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../journey.css">
+  <link rel="stylesheet" href="../merge.css">
+  <script src="../content.js" defer></script>
+  <script src="../app.js" defer></script>
+  <!-- @end assets -->
+</head>
+<body class="inner-page series-page">
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<!-- @header -->
+<header>
+  <a href="../" class="logo"><img src="../assets/logo-finnix-web.png" alt="FINNIX FILM หน้าแรก" width="817" height="96"></a>
+  <nav id="nav" aria-label="เมนูหลัก">
+    <a href="../">หน้าแรก</a>
+    <a href="../films.html">ฟิล์ม</a>
+    <a href="../works.html">ผลงาน</a>
+    <a href="../about.html">เกี่ยวกับเรา</a>
+    <a class="nav-extra" href="../dealers.html">หาร้านใกล้คุณ</a>
+  </nav>
+  <a class="pill nav-dealer" href="../dealers.html">หาร้านใกล้คุณ</a>
+  <button id="menu" aria-label="เปิดเมนู" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+</header>
+<!-- @end header -->
+
+<main id="main">
+
+  <nav class="sp-crumb" aria-label="เส้นทางหน้าเว็บ"><a href="../">หน้าแรก</a><span aria-hidden="true">/</span><a href="../films.html">ฟิล์มทุกซีรีส์</a><span aria-hidden="true">/</span><span aria-current="page">SHIELD</span></nav>
+
+  <!-- ภาพใหญ่พื้นมืด — ภาพประกอบจาก SERIES_PHOTO ใน build.py (ไม่ใช่ผลงานติดตั้งจริง · v10.9 ผู้สั่งงานสั่งเอาป้าย "ภาพประกอบบรรยากาศ" ออก) -->
+  <section class="sp-hero" id="film-hero">
+    <img class="sp-hero-photo" src="../assets/glass.jpg" style="object-position:15% center" alt="" fetchpriority="high">
+    <div class="sp-hero-copy">
+      <div class="eyebrow">08 <span></span> PRIME SERIES · FINNIX FILM</div>
+      <h1>SHIELD</h1>
+      <p class="sp-hero-th">ฟินนิกซ์ ชิลด์ ฟิล์ม</p>
+      <span class="red-line" aria-hidden="true"></span>
+      <div class="sp-hero-actions">
+        <a class="pill sp-white" href="#price">ดูราคา</a>
+        <a class="pill light" href="#spec">ดูค่าสเปก</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ภาพรวม — โลโก้ + ปกโบรชัวร์ซ้าย · ค่าหลัก 6 ช่องขวา (ช่วงค่าจาก films.json) -->
+  <section class="sp-overview" id="overview">
+    <div class="sp-overview-brand">
+      <div class="eyebrow"><span></span> UCM · 3 รหัสความเข้ม</div>
+      <p class="sp-logo"><img src="../assets/series/logo-shield.png" alt="SHIELD" width="800" height="114" loading="lazy"></p>
+      <p class="sp-codes">UCM-05 · UCM-15 · UCM-35</p>
+      <p class="cover-pending">โบรชัวร์ของรุ่นนี้<span class="var" data-var="SHIELD_BROCHURE">รอข้อมูล</span></p>
+    </div>
+    <dl class="sp-facts">
+      <div><dt>เทคโนโลยี</dt><dd><span class="var" data-var="TECH_SHIELD">รอข้อมูล</span></dd></div>
+      <div><dt>ชั้นโลหะ</dt><dd>ยังไม่ระบุ<small>เอกสารยังไม่ระบุว่ามีชั้นโลหะหรือไม่</small></dd></div>
+      <div><dt>ลดความร้อน</dt><dd class="num">54–63%</dd></div>
+      <div><dt>แสงส่องผ่าน</dt><dd class="num">5–40%</dd></div>
+      <div><dt>กัน UV</dt><dd class="num">100%</dd></div>
+      <div><dt>รับประกัน</dt><dd class="num"><span class="var" data-var="SHIELD_WARRANTY">รอข้อมูล</span></dd></div>
+    </dl>
+  </section>
+
+  <!-- ความเข้มและสเปก — ปุ่มเลือกรหัสไฮไลต์คอลัมน์ในตาราง (app.js ส่วนที่ 11) -->
+  <section class="sp-spec" id="spec">
+    <div class="sp-spec-intro">
+      <div class="eyebrow"><span></span> SPEC</div>
+      <h2>ค่าสเปกทั้ง 3 รหัส</h2>
+      <p class="sp-selection" id="sp-selection" aria-live="polite" hidden><strong id="sp-selected-code"></strong><span id="sp-selected-light"></span></p>
+    </div>
+    <!-- ปุ่มเลือกรหัส: บางรหัสยังไม่มีสีฟิล์ม (tint) จึงไม่แสดง -->
+    <div class="sp-spec-table">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="ตารางสเปก — เลื่อนแนวนอนได้บนมือถือ">
+        <table class="spec-table sp-table" id="spec-table">
+          <thead><tr><th scope="col">ค่า</th><th scope="col">UCM-05</th><th scope="col">UCM-15</th><th scope="col">UCM-35</th></tr></thead>
+          <tbody>
+            <tr class="heat"><th scope="row">ลดความร้อนจากแสงแดด<span class="nb">โดยรวม</span></th><td>63%</td><td>61%</td><td>54%</td></tr>
+            <tr><th scope="row">แสงส่องผ่าน</th><td>5%</td><td>15%</td><td>40%</td></tr>
+            <tr><th scope="row">ความเข้ม</th><td>80%</td><td>60%</td><td>40%</td></tr>
+            <tr><th scope="row">สะท้อนแสง</th><td>6%</td><td>6%</td><td>6%</td></tr>
+            <tr><th scope="row">ป้องกันรังสี UV</th><td>100%</td><td>100%</td><td>100%</td></tr>
+            <tr><th scope="row">ป้องกันรังสี IR</th><td>97%</td><td>97%</td><td>96%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sp-source">ค่าสเปกจากตารางสเปกรวมทุกรุ่น (ยังไม่มีโบรชัวร์ของรุ่นนี้) · ทุกค่าต้องอ่านคู่กับมาตรฐานที่ใช้วัด ซึ่งยัง<span class="var" data-var="TEST_STANDARD">รอข้อมูล</span></p>
+    </div>
+  </section>
+
+  <section class="sp-price" id="price">
+    <div class="sp-inner">
+      <div class="eyebrow"><span></span> PRICE</div>
+      <h2>ราคา</h2>
+      <p class="note"><span class="var" data-var="SHIELD_PRICE">รอข้อมูล</span> สอบถามได้ที่ร้านติดตั้ง</p>
+      <a class="pill" href="../dealers.html">หาร้านใกล้คุณ</a>
+    </div>
+  </section>
+
+  <section class="sp-alts">
+    <div class="sp-alts-head">
+      <h2>ทางเลือกอื่นที่อยาก<span class="nb">ให้ลอง</span></h2>
+      <a class="sp-text-link" href="../films.html">ดูฟิล์มทุกซีรีส์</a>
+    </div>
+    <div class="sp-alt-grid">
+      <a class="sp-alt" href="../films/uv-guard.html">
+        <span class="sp-alt-photo"><img src="../assets/hero.jpg" style="object-position:30% center" alt="" loading="lazy"></span>
+        <span class="sp-alt-copy"><span><strong>UV GUARD</strong><small>ลดความร้อน 52–63% · แสงส่องผ่าน 5–40%</small></span><i aria-hidden="true">↗</i></span>
+      </a>
+      <a class="sp-alt" href="../films/extra-clear.html">
+        <span class="sp-alt-photo"><img src="../assets/car.jpg" style="object-position:center" alt="" loading="lazy"></span>
+        <span class="sp-alt-copy"><span><strong>EXTRA CLEAR</strong><small>ลดความร้อน 61–67% · แสงส่องผ่าน 5–35%</small></span><i aria-hidden="true">↗</i></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- @find-family -->
+  <section class="dealer find-family" id="find-family">
+    <div class="eyebrow find-family-head"><span></span> FIND FINNIX · FRIENDS &amp; FAMILY <em class="eyebrow-th">หาร้าน · เพื่อนร่วมทาง</em></div>
+    <div class="find-family-col reveal">
+      <h2>มากกว่าฟิล์ม<br>คือ<span class="nb">เพื่อนร่วมทาง</span></h2>
+      <p>คน รถ และเรื่องราวระหว่างทาง<br>โลกของ FINNIX เริ่มต้นที่คุณ</p>
+      <a class="pill" href="../dealers.html">พบ FINNIX ใกล้คุณ</a>
+      <div class="collage">
+        <figure><img src="../assets/car.jpg" alt="การเดินทางบนถนน" loading="lazy"><figcaption>On the road.</figcaption></figure>
+        <figure><img src="../assets/hero.jpg" alt="ความสงบระหว่างการเดินทาง" loading="lazy"><figcaption>A moment together.</figcaption></figure>
+        <figure><img src="../assets/glass.jpg" alt="เมืองผ่านกระจกรถ" loading="lazy"><figcaption>A different view.</figcaption></figure>
+        <span class="handwritten">Same Sun.<br>Different Stories.</span>
+      </div>
+    </div>
+    <div class="find-family-col dealer-copy">
+      <h2>FINNIX ใกล้คุณ</h2>
+      <p>เริ่มจากพื้นที่ที่สะดวก<br>แล้วไปดู ลอง และเลือกด้วยตัวเอง</p>
+      <form id="ff-form">
+        <label for="ff-query">จังหวัด เขต หรือพื้นที่</label>
+        <div class="search-wrap">
+          <input id="ff-query" name="location" placeholder="เช่น บางแค กรุงเทพฯ" required>
+          <button type="submit" aria-label="ค้นหาร้าน FINNIX">⌕</button>
+        </div>
+      </form>
+      <button class="text-button location" id="ff-locate">◎ ใช้ตำแหน่งปัจจุบัน</button>
+      <p id="ff-status" class="small" role="status"></p>
+      <div class="map-panel" id="ff-map">
+        <svg class="dl-map-art" viewBox="0 0 680 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="ff-blocks" width="125" height="90" patternTransform="rotate(-23)" patternUnits="userSpaceOnUse"><rect width="125" height="90" fill="#e7ebe3"/><rect x="8" y="8" width="46" height="30" rx="3" fill="#d8e0d2"/><rect x="64" y="8" width="53" height="30" rx="3" fill="#dce3d6"/><rect x="8" y="48" width="109" height="34" rx="3" fill="#dbe2d5"/></pattern></defs><rect width="680" height="620" fill="url(#ff-blocks)"/><path d="M490 -40C220 160 680 210 440 380S340 590 520 680" stroke="#bdcfc7" stroke-width="40" fill="none"/><path d="M-80 160L710 500M90-60L460 660M-80 480L730 130" stroke="#cbd3c3" stroke-width="25" fill="none"/><path d="M-80 160L710 500M90-60L460 660M-80 480L730 130" stroke="#f7f8f2" stroke-width="17" fill="none"/><path d="M-80 480L730 130" stroke="#e6d9b8" stroke-width="3" stroke-dasharray="9 6" fill="none"/></svg>
+        <div class="map-cover">
+          <div class="dl-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <p>ค้นหาพื้นที่ หรือเปิดแผนที่เพื่อดูบริเวณที่<span class="nb">คุณสะดวก</span></p>
+          <button class="pill" id="ff-load-map" type="button" hidden>เปิดแผนที่ <span aria-hidden="true">↗</span></button>
+        </div>
+        <a id="ff-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Thailand" target="_blank" rel="noopener noreferrer" class="pill">เปิด Google Maps</a>
+      </div>
+      <p class="small">ติดต่อร้านเพื่อยืนยันสินค้าและเวลาบริการก่อนเดินทาง</p>
+    </div>
+  </section>
+  <!-- @end find-family -->
+
+</main>
+
+<!-- @footer -->
+<footer class="home-footer">
+<div class="home-footer-grid">
+  <div class="home-footer-brand">
+    <a class="home-footer-logo" href="../"><img src="../assets/logo-finnix-white.png" alt="FINNIX FILM หน้าแรก" width="720" height="88" loading="lazy"></a>
+    <p>ฟิล์มกรองแสงสำหรับรถยนต์<br>ความสบายที่อยู่กับคุณในทุกการเดินทาง</p>
+    <p class="home-footer-company">บริษัท ฟินนิกซ์ ฟิล์ม จำกัด</p>
+    <div class="home-footer-social"><span class="foot-icon is-pending" role="img" aria-label="Facebook — ยังไม่มีลิงก์" title="Facebook · รอ {{FACEBOOK_URL}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.1v3h2.5V21z"/></svg></span><span class="foot-icon is-pending" role="img" aria-label="LINE — ยังไม่มีลิงก์" title="LINE · รอ {{LINE_OA_ID}}"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C6.2 2.5 1.5 6.3 1.5 11c0 4.2 3.7 7.7 8.8 8.4.3.1.8.2.9.6.1.3.1.8 0 1.1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6.1-3.6 8.3-6.2 1.5-1.7 2.3-3.4 2.3-5.4 0-4.7-4.7-8.5-10.5-8.5z"/><text x="12" y="13.3" text-anchor="middle">LINE</text></svg></span><a class="foot-icon" href="tel:0635978497" aria-label="โทร 06-3597-8497"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a></div>
+  </div>
+  <nav aria-label="รู้จัก FINNIX">
+    <h2>รู้จัก FINNIX</h2>
+    <a href="../about.html">เกี่ยวกับเรา</a>
+    <a href="../works.html">ผลงานที่ติดตั้ง</a>
+  </nav>
+  <nav aria-label="ผลิตภัณฑ์">
+    <h2>ผลิตภัณฑ์</h2>
+    <a href="../films.html">ฟิล์มรถยนต์ทุกซีรีส์</a>
+  </nav>
+  <div class="home-footer-contact">
+    <h2>บริการและการติดต่อ</h2>
+    <a href="../dealers.html">ค้นหาร้าน FINNIX</a>
+    <a href="../dealers.html#contact">ติดต่อสำนักงานใหญ่</a>
+    <span class="foot-line is-pending" title="LINE · รอ {{LINE_OA_ID}}"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C6.2 2.5 1.5 6.3 1.5 11c0 4.2 3.7 7.7 8.8 8.4.3.1.8.2.9.6.1.3.1.8 0 1.1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6.1-3.6 8.3-6.2 1.5-1.7 2.3-3.4 2.3-5.4 0-4.7-4.7-8.5-10.5-8.5z"/><text x="12" y="13.3" text-anchor="middle">LINE</text></svg>LINE FINNIX <small>(เร็ว ๆ นี้)</small></span>
+    <p>ให้ร้านช่วยแนะนำรุ่นและเฉด<br>ที่เหมาะกับรถของคุณ</p>
+  </div>
+</div>
+<div class="home-footer-bottom">
+  <span>© 2026 บริษัท ฟินนิกซ์ ฟิล์ม จำกัด</span>
+  <span>BEAUTIFULLY REAL.</span>
+  <span>CLEARER PEOPLE. BRIGHTER TOMORROW.</span>
+</div>
+</footer>
+<!-- @end footer -->
+</body>
+</html>

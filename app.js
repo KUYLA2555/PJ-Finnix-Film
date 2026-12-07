@@ -251,6 +251,9 @@ if ($("#need-message")) {
   // v9.9 ภาพใหญ่เปลี่ยนตามความต้องการ (NEED_PHOTO ใน build.py) · ไม่ได้เลือก = ภาพที่เขียนไว้ใน HTML
   const photo = $(".films-feature-photo");
   const basePhoto = { src: photo.getAttribute("src"), alt: photo.alt };
+  // v11.0 หัวข้อใหญ่ตอนยังไม่เลือก ("ดีในสิ่งที่ควรดี" ใน HTML) — เก็บไว้คืนเมื่อกดยกเลิก
+  const title = $("#film-title");
+  const baseTitle = title ? [...title.childNodes].map((n) => n.cloneNode(true)) : [];
 
   const applyNeed = (rawNeed) => {
     const need = NEED_NAMES[rawNeed] ? rawNeed : null;
@@ -263,10 +266,18 @@ if ($("#need-message")) {
     if (shot) photo.style.setProperty("--photo-x", shot.x);
     else photo.style.removeProperty("--photo-x");
 
-    $("#film-eyebrow").textContent = (need ? "RECOMMENDED · " : "FEATURED · ") + chosen.group + " SERIES";   // v10.9 ชื่อซีรีส์ (กลุ่ม) แทนรหัส CM/SY
+    // v11.0 เลือกความต้องการแล้ว = ชื่อรุ่นที่แนะนำ (ผู้สั่งงานสั่ง "RECOMMENDED · CRYSTALIZE SERIES") · ยังไม่เลือก = ชื่อซีรีส์ (กลุ่ม · v10.9)
+    $("#film-eyebrow").textContent = need ? `RECOMMENDED · ${chosen.name} SERIES` : `FEATURED · ${chosen.group} SERIES`;
     $("#film-name").textContent = chosen.name;
     $("#film-th").textContent = chosen.th;
-    $("#film-tag").textContent = `${chosen.tag} · ลดความร้อน ${chosen.heat} · แสงส่องผ่าน ${chosen.vlt}`;
+    // v11.0 ข้อความของรุ่น ("feature" ใน films.json) — แทนหัวข้อใหญ่ + บรรทัดสรุปตัวเลข · รุ่นที่ไม่มี / ยังไม่เลือก = แบบเดิม
+    const feature = need && chosen.feature;
+    if (title) {
+      const lines = feature ? feature.title.flatMap((line, i) => (i ? [document.createElement("br"), line] : [line]))
+                            : baseTitle.map((n) => n.cloneNode(true));
+      title.replaceChildren(...lines);
+    }
+    $("#film-tag").textContent = feature ? feature.text : `${chosen.tag} · ลดความร้อน ${chosen.heat} · แสงส่องผ่าน ${chosen.vlt}`;
     $("#hero-film-link").href = `${ROOT}films/${chosen.id}.html`;
 
     // ล้างผลของความต้องการก่อนหน้า (v7.7 สลับในหน้าได้หลายครั้ง)

@@ -8,6 +8,7 @@ window.FINNIX = {
    "name": "EXTRA CLEAR",
    "th": "ฟินนิกซ์ เอ็กซ์ตร้า เคลียร์",
    "tag": "ใส เคลียร์ ชัด",
+   "feature": null,
    "tech": "เซรามิค",
    "metalFree": true,
    "heat": "61–67%",
@@ -45,6 +46,7 @@ window.FINNIX = {
    "name": "CERAMIC PLUS",
    "th": "ฟินนิกซ์ เซรามิค พลัส ฟิล์ม",
    "tag": null,
+   "feature": null,
    "tech": "{{TECH_CERAMIC_PLUS}}",
    "metalFree": null,
    "heat": null,
@@ -82,6 +84,13 @@ window.FINNIX = {
    "name": "CERAMIC",
    "th": "ฟินนิกซ์ เซรามิค ฟิล์ม",
    "tag": "ใส เคลียร์ ชัด",
+   "feature": {
+    "title": [
+     "ความสบายที่ลงตัว",
+     "ในทุกวันของชีวิต"
+    ],
+    "text": "ฟิล์มกรองแสงที่ผสานการกันความร้อน ทัศนวิสัย และความเป็นส่วนตัว เพื่อความสบายที่ลงตัวในทุกวัน"
+   },
    "tech": "เซรามิค",
    "metalFree": true,
    "heat": "80–90%",
@@ -144,6 +153,13 @@ window.FINNIX = {
    "name": "UV GUARD",
    "th": "ฟินนิกซ์ ยูวีการ์ด เซรามิค ฟิล์ม",
    "tag": "ใส เคลียร์ ชัด",
+   "feature": {
+    "title": [
+     "ปกป้องสิ่งสำคัญ",
+     "ในทุกวันของชีวิต"
+    ],
+    "text": "ปกป้องจากรังสี UV พร้อมลดความร้อนจากแสงแดด เพื่อความสบายของคุณและคนที่คุณรัก"
+   },
    "tech": "เซรามิค",
    "metalFree": true,
    "heat": "52–63%",
@@ -206,6 +222,13 @@ window.FINNIX = {
    "name": "TITANIUM",
    "th": "ฟินนิกซ์ ไทเทเนี่ยม ฟิล์ม",
    "tag": "สุดยอดฟิล์มชั้นนำ เทคโนโลยีระดับโลก",
+   "feature": {
+    "title": [
+     "เข้มจากภายนอก",
+     "สบายจากภายใน"
+    ],
+    "text": "เพิ่มความเป็นส่วนตัว ลดความร้อน พร้อมทัศนวิสัยที่ลงตัว เพื่อความสบายในทุกวัน"
+   },
    "tech": "{{TECH_TITANIUM}}",
    "metalFree": null,
    "heat": "81–96%",
@@ -268,6 +291,13 @@ window.FINNIX = {
    "name": "CRYSTALIZE",
    "th": "ฟินนิกซ์ คริสตัลไลซ์ ฟิล์ม",
    "tag": "ฟิล์มกรองแสงใส แต่กันความร้อนได้สูง",
+   "feature": {
+    "title": [
+     "มองโลกได้เต็มตา",
+     "สบายได้เต็มที่"
+    ],
+    "text": "ฟิล์มกรองแสงที่ให้คุณเปิดรับแสงธรรมชาติ มองเห็นได้อย่างโปร่งสบาย พร้อมช่วยลดความร้อนในทุกวัน"
+   },
    "tech": "เคลือบโลหะหลายชั้น (sputtering)",
    "metalFree": false,
    "heat": "55–85%",
@@ -297,6 +327,82 @@ window.FINNIX = {
    ],
    "price": null,
    "logo": "assets/series/logo-crystalize.png"
+  },
+  {
+   "id": "ceramic-black",
+   "group": "PRIME",
+   "code": "KCM",
+   "name": "CERAMIC BLACK",
+   "th": "ฟินนิกซ์ เซรามิค แบล็ค ฟิล์ม",
+   "tag": null,
+   "feature": null,
+   "tech": "{{TECH_CERAMIC_BLACK}}",
+   "metalFree": null,
+   "heat": "52–59%",
+   "heatMax": 59,
+   "vlt": "7–28%",
+   "vltMax": 28,
+   "uv": "99%",
+   "variants": [
+    {
+     "code": "KCM-35",
+     "darkness": 40,
+     "heat": 52,
+     "vlt": 28
+    },
+    {
+     "code": "KCM-15",
+     "darkness": 60,
+     "heat": 57,
+     "vlt": 14
+    },
+    {
+     "code": "KCM-05",
+     "darkness": 80,
+     "heat": 59,
+     "vlt": 7
+    }
+   ],
+   "price": null,
+   "logo": "assets/series/logo-ceramic-black.png"
+  },
+  {
+   "id": "shield",
+   "group": "PRIME",
+   "code": "UCM",
+   "name": "SHIELD",
+   "th": "ฟินนิกซ์ ชิลด์ ฟิล์ม",
+   "tag": null,
+   "feature": null,
+   "tech": "{{TECH_SHIELD}}",
+   "metalFree": null,
+   "heat": "54–63%",
+   "heatMax": 63,
+   "vlt": "5–40%",
+   "vltMax": 40,
+   "uv": "100%",
+   "variants": [
+    {
+     "code": "UCM-35",
+     "darkness": 40,
+     "heat": 54,
+     "vlt": 40
+    },
+    {
+     "code": "UCM-15",
+     "darkness": 60,
+     "heat": 61,
+     "vlt": 15
+    },
+    {
+     "code": "UCM-05",
+     "darkness": 80,
+     "heat": 63,
+     "vlt": 5
+    }
+   ],
+   "price": null,
+   "logo": "assets/series/logo-shield.png"
   }
  ],
  "dealers": [
