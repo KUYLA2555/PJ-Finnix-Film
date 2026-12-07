@@ -3,7 +3,7 @@
 เว็บไซต์ของ **บริษัท ฟินนิกซ์ ฟิล์ม จำกัด** (ฟิล์มกรองแสงรถยนต์) — static site ล้วน ไม่มี package manager
 **v6.x (ตั้งแต่ 3 ต.ค. 2569)** โครงและดีไซน์ตามต้นแบบ `C:\Claude\FINNIX-Website` · เว็บฉบับเก่า (v5.7) เก็บไว้ที่ `C:\Claude\top secret\Finnix\`
 
-**เว็บ:** https://kuyla2555.github.io/PJ-Finnix-Film/ (GitHub Pages · push เข้า `main` แล้วเว็บอัปเดตเองภายในราว 1 นาที)
+**เว็บ:** https://finnix-film.com/ (GitHub Pages + โดเมนของบริษัทผ่านไฟล์ `CNAME` · push เข้า `main` แล้วเว็บอัปเดตเองภายในราว 1 นาที · ลิงก์เดิม kuyla2555.github.io/PJ-Finnix-Film/ redirect มาที่นี่)
 
 > **ยังเป็นเว็บทดลอง** — ตัวเลขทุกตัวยังรอ `{{TEST_STANDARD}}` · ร้านตัวแทน 9 รายเป็นข้อมูลสมมติ (มีป้าย `.demo-tag`) · ผลงาน 30 คันเป็นงานติดตั้งจริงพร้อมภาพจากบริษัทแล้ว (v10.4) · ไม่มีภาพชั่วคราวเหลือบนเว็บ · ปิดการเก็บเข้า Google ไว้ (`noindex`)
 > รายการที่ต้องปิดก่อนเปิดตัวจริงอยู่ท้าย `docs/CHANGELOG.md`
@@ -22,7 +22,7 @@ python -m http.server 8000     # แล้วเปิด http://localhost:8000/
 PJ_Finnix_Film/
 ├── index.html              หน้าแรก
 ├── films.html  about.html  dealers.html  works.html
-│                           หน้าละไฟล์ ชื่อตามหน้า (v7.4) · films/<ซีรีส์>.html อีก 6 หน้าสร้างอัตโนมัติ
+│                           หน้าละไฟล์ ชื่อตามหน้า (v7.4) · films/<รุ่น>.html อีก 8 หน้าสร้างอัตโนมัติ
 ├── style.css  journey.css  สไตล์จากต้นแบบ
 ├── merge.css               คอมโพเนนต์ที่เพิ่มเอง
 ├── app.js                  JS ทั้งเว็บ
