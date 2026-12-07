@@ -1,5 +1,5 @@
 {
-  "_readme": "ข้อมูลฟิล์มถอดจากรูปโบรชัวร์ใน scans/ (v7.5 ย้าย scans/ กับ finnix-*.png ไปคลัง C:/Claude/top secret/Finnix/ไฟล์ต้นฉบับ/ — ช่อง image กับ source ด้านล่างเป็นบันทึกที่มา build.py ไม่ได้ใช้) · ร่างครั้งที่ 1 · 5 ส.ค. 2569 · ยังไม่ยืนยันกับลูกค้า · คำอธิบายโครงสร้างและข้อที่ต้องยืนยันอยู่ใน docs/film-data.md · v6.0 เป็นต้นไป tools/build.py อ่านไฟล์นี้แล้วสร้าง content.js + หน้ารุ่น 5 หน้า + บล็อก @gen ในหน้าอื่น — แก้ตัวเลขที่นี่แล้วรัน python tools/build.py · v9.1 เพิ่มซีรีส์ที่ 6 CERAMIC PLUS (ยังไม่มีโบรชัวร์ — ค่าทั้งหมดเป็น null) · ช่อง tint ของแต่ละรหัส = สีสำหรับภาพจำลองมองผ่านกระจก วัดจากภาพถ่ายแผ่นตัวอย่าง ไม่ใช่ค่าจากโบรชัวร์ (ดู meta.tintSource)",
+  "_readme": "ข้อมูลฟิล์มถอดจากรูปโบรชัวร์ใน scans/ (v7.5 ย้าย scans/ กับ finnix-*.png ไปคลัง C:/Claude/top secret/Finnix/ไฟล์ต้นฉบับ/ — ช่อง image กับ source ด้านล่างเป็นบันทึกที่มา build.py ไม่ได้ใช้) · ร่างครั้งที่ 1 · 5 ส.ค. 2569 · ยังไม่ยืนยันกับลูกค้า · คำอธิบายโครงสร้างและข้อที่ต้องยืนยันอยู่ใน docs/film-data.md · v6.0 เป็นต้นไป tools/build.py อ่านไฟล์นี้แล้วสร้าง content.js + หน้ารุ่น 5 หน้า + บล็อก @gen ในหน้าอื่น — แก้ตัวเลขที่นี่แล้วรัน python tools/build.py · v9.1 เพิ่มซีรีส์ที่ 6 CERAMIC PLUS (ยังไม่มีโบรชัวร์ — ค่าทั้งหมดเป็น null) · ช่อง tint ของแต่ละรหัส = สีสำหรับภาพจำลองมองผ่านกระจก วัดจากภาพถ่ายแผ่นตัวอย่าง ไม่ใช่ค่าจากโบรชัวร์ (ดู meta.tintSource) · v11.1 (7 ธ.ค. 2569) ตัวเลขสเปกทุกรุ่นเปลี่ยนเป็นค่าตามตารางสเปกรวม Spec.png ที่ผู้สั่งงานยืนยันว่าเป็นค่าจริง (ค่าโบรชัวร์เดิมจดไว้ใน verify ของแต่ละรุ่น) · รหัสคงแบบไม่มีขีดตามเดิม (Spec.png เขียน CM-35)",
 
   "meta": {
     "dataYear": 2024,
@@ -16,7 +16,7 @@
     "tintSource": "v9.1 ช่อง tint (สี sRGB สำหรับ mix-blend-mode: multiply บนปุ่มเลือกรหัสของหน้ารุ่น) วัดจากภาพถ่ายแผ่นตัวอย่าง 18 รูปที่ผู้สั่งงานส่งมา 21 ต.ค. 2569 (ต้นฉบับอยู่ในคลัง ไฟล์ต้นฉบับ/filmcolor) — สีพื้นหลังที่มองผ่านกระจก ÷ พื้นหลังเดียวกันนอกกระจก · ใช้กับภาพจำลองเท่านั้น ห้ามแปลงเป็นตัวเลขสเปก · TITANIUM ป้ายในภาพเขียน SY35/SY15/SY05 จับคู่กับ SY40/SY20/SY10 ตามลำดับอ่อน→เข้ม (ผู้สั่งงานเลือกคงรหัสตามโบรชัวร์)",
     "fields": {
       "darkness": "ความเข้ม",
-      "heatReject": "ลดความร้อนจากแสงแดดโดยรวม (ตรงกับนิยาม TSER แต่โบรชัวร์ไม่ได้ใช้คำนี้)",
+      "heatReject": "ลดความร้อนจากแสงแดดโดยรวม (= TSER ในตาราง Spec.png · v11.1)",
       "vlt": "แสงส่องผ่าน",
       "reflect": "สะท้อนแสง",
       "uv": "ป้องกันรังสี UV",
@@ -43,19 +43,19 @@
     {
       "id": "titanium",
       "codePrefix": "SY",
-      "name": { "th": "ฟินนิกซ์ ไทเทเนี่ยม ฟิล์ม", "en": "TITANIUM" },
-      "tech": "{{TECH_TITANIUM}}",
-      "techNote": "ชื่อซีรีส์สื่อถึงโลหะไทเทเนียม แต่เอกสารไม่ได้ระบุเทคโนโลยีตรงๆ — ต้องยืนยัน",
-      "metalFree": null,
+      "name": { "th": "ฟินนิกซ์ ไทเทเนียม ฟิล์ม", "en": "TITANIUM" },
+      "tech": "metalize-sputtering",
+      "techNote": "v11.1 Spec.png เขียนใต้ชื่อว่า Metalize Sputtering film (เหมือน CRYSTALIZE) → tech metalize-sputtering · metalFree false · เดิมโบรชัวร์ไม่ได้ระบุ · ชื่อไทยสะกด ไทเทเนียม ตามผู้สั่งงาน (เดิม ไทเทเนี่ยม)",
+      "metalFree": false,
       "tagline": "สุดยอดฟิล์มชั้นนำ เทคโนโลยีระดับโลก",
       "claim": "เราคัดเลือกผลิตภัณฑ์ที่ดีที่สุดจากแหล่งที่มาที่เป็นที่ยอมรับในโลก",
       "feature": { "title": ["เข้มจากภายนอก", "สบายจากภายใน"], "text": "เพิ่มความเป็นส่วนตัว ลดความร้อน พร้อมทัศนวิสัยที่ลงตัว เพื่อความสบายในทุกวัน" },
       "image": "assets/finnix-titanium.png",
-      "source": ["scans/TIT/เอกสาร 6_1.jpg", "scans/TIT/เอกสาร 6_2.jpg", "scans/TIT/เอกสาร 6_3.jpg", "scans/TIT/เอกสาร 6_4.jpg"],
+      "source": ["scans/TIT/เอกสาร 6_1.jpg", "scans/TIT/เอกสาร 6_2.jpg", "scans/TIT/เอกสาร 6_3.jpg", "scans/TIT/เอกสาร 6_4.jpg", "Spec.png — ตารางสเปกรวมทุกรุ่นจากผู้สั่งงาน 7 ธ.ค. 2569 (คอลัมน์ VLT · VLR · IR · UV · TSER · ผู้สั่งงานยืนยันว่าเป็นค่าจริง → ใช้แทนตัวเลขโบรชัวร์ v11.1 · ต้นฉบับในคลัง ไฟล์ต้นฉบับ/ต้นฉบับรูปบนเว็บ/)"],
       "variants": [
-        { "code": "SY40", "darkness": null, "heatReject": 81, "vlt": 40, "reflect": 0.24, "uv": 99, "ir": 91, "tint": "#9ea08e" },
-        { "code": "SY20", "darkness": null, "heatReject": 89, "vlt": 20, "reflect": 0.24, "uv": 99, "ir": 95, "tint": "#7d7a71" },
-        { "code": "SY10", "darkness": null, "heatReject": 96, "vlt": 10, "reflect": 0.24, "uv": 99, "ir": 98, "tint": "#554a50" }
+        { "code": "SY40", "darkness": null, "heatReject": 64, "vlt": 36, "reflect": 7, "uv": 99, "ir": 97, "tint": "#9ea08e" },
+        { "code": "SY20", "darkness": null, "heatReject": 65, "vlt": 24, "reflect": 7, "uv": 99, "ir": 98, "tint": "#7d7a71" },
+        { "code": "SY10", "darkness": null, "heatReject": 70, "vlt": 6, "reflect": 7, "uv": 99, "ir": 98, "tint": "#554a50" }
       ],
       "price": {
         "pickup2": { "front": 10600, "full": 32000 },
@@ -67,7 +67,7 @@
       },
       "verify": [
         "ความเข้มไม่ระบุทั้งสามรหัส",
-        "สะท้อนแสง 0.24% ต่ำผิดปกติเมื่อเทียบกับซีรีส์อื่นที่ 5.1–8.6%"
+        "v11.1 ตัวเลขเปลี่ยนเป็นค่าตาม Spec.png (โบรชัวร์เดิม: VLT 40/20/10 · สะท้อนแสง 0.24 · IR 91/95/98 · ลดความร้อน 81/89/96)"
       ]
     },
 
@@ -81,11 +81,11 @@
       "claim": "เปิดรับทุกมิติการมอง ทั้งกลางวันและกลางคืน",
       "feature": { "title": ["ความสบายที่ลงตัว", "ในทุกวันของชีวิต"], "text": "ฟิล์มกรองแสงที่ผสานการกันความร้อน ทัศนวิสัย และความเป็นส่วนตัว เพื่อความสบายที่ลงตัวในทุกวัน" },
       "image": "assets/finnix-ceramic.png",
-      "source": ["scans/CM/เอกสาร 7_1.jpg", "scans/CM/เอกสาร 7_2.jpg", "scans/CM/เอกสาร 7_3.jpg", "scans/CM/เอกสาร 7_4.jpg"],
+      "source": ["scans/CM/เอกสาร 7_1.jpg", "scans/CM/เอกสาร 7_2.jpg", "scans/CM/เอกสาร 7_3.jpg", "scans/CM/เอกสาร 7_4.jpg", "Spec.png — ตารางสเปกรวมทุกรุ่นจากผู้สั่งงาน 7 ธ.ค. 2569 (คอลัมน์ VLT · VLR · IR · UV · TSER · ผู้สั่งงานยืนยันว่าเป็นค่าจริง → ใช้แทนตัวเลขโบรชัวร์ v11.1 · ต้นฉบับในคลัง ไฟล์ต้นฉบับ/ต้นฉบับรูปบนเว็บ/)"],
       "variants": [
-        { "code": "CM35", "darkness": 40, "heatReject": 80, "vlt": 30, "reflect": 0.19, "uv": 99, "ir": 91, "tint": "#c7b5ad" },
-        { "code": "CM15", "darkness": 60, "heatReject": 90, "vlt": 15, "reflect": 0.19, "uv": 99, "ir": 95, "tint": "#6b6c62" },
-        { "code": "CM05", "darkness": 80, "heatReject": 90, "vlt": 5,  "reflect": 0.19, "uv": 99, "ir": 98, "tint": "#504e48" }
+        { "code": "CM35", "darkness": 40, "heatReject": 57, "vlt": 35, "reflect": 7, "uv": 99, "ir": 97, "tint": "#c7b5ad" },
+        { "code": "CM15", "darkness": 60, "heatReject": 63, "vlt": 15, "reflect": 7, "uv": 99, "ir": 97, "tint": "#6b6c62" },
+        { "code": "CM05", "darkness": 80, "heatReject": 65, "vlt": 5,  "reflect": 7, "uv": 99, "ir": 98, "tint": "#504e48" }
       ],
       "price": {
         "pickup2": { "front": 5600, "full": 10200 },
@@ -96,8 +96,7 @@
         "van":     { "front": 8000, "full": 17000 }
       },
       "verify": [
-        "CM15 กับ CM05 ลดความร้อนรวม 90% เท่ากันทั้งที่ความเข้มต่างกัน 20 จุด",
-        "สะท้อนแสง 0.19% ต่ำผิดปกติ"
+        "v11.1 ตัวเลขเปลี่ยนเป็นค่าตาม Spec.png (โบรชัวร์เดิม: VLT 30/15/5 · สะท้อนแสง 0.19 · IR 91/95/98 · ลดความร้อน 80/90/90)"
       ]
     },
 
@@ -105,23 +104,23 @@
       "id": "ceramic-plus",
       "codePrefix": "CM",
       "name": { "th": "ฟินนิกซ์ เซรามิค พลัส ฟิล์ม", "en": "CERAMIC PLUS" },
-      "tech": "{{TECH_CERAMIC_PLUS}}",
-      "techNote": "v9.1 ผู้สั่งงานสั่งเพิ่มเป็นซีรีส์ที่ 6 (21 ต.ค. 2569) · ยังไม่มีโบรชัวร์ — รู้แค่ชื่อและรหัสจากป้ายบนแผ่นตัวอย่าง",
+      "tech": "ceramic",
+      "techNote": "v9.1 ผู้สั่งงานสั่งเพิ่มเป็นซีรีส์ที่ 6 (21 ต.ค. 2569) · ยังไม่มีโบรชัวร์ · v11.1 ค่าสเปกจาก Spec.png (เขียนใต้ชื่อว่า Nano Ceramic Sputtering film → tech ceramic · ไม่ได้บอกเรื่องชั้นโลหะ metalFree จึงยังเป็น null)",
       "metalFree": null,
       "tagline": null,
       "claim": null,
       "warrantyYears": null,
       "image": null,
-      "source": ["ภาพถ่ายแผ่นตัวอย่าง DSC09167–DSC09169 (ป้าย 'Finnix Ceramic Plus+' · คลัง ไฟล์ต้นฉบับ/filmcolor)"],
+      "source": ["ภาพถ่ายแผ่นตัวอย่าง DSC09167–DSC09169 (ป้าย 'Finnix Ceramic Plus+' · คลัง ไฟล์ต้นฉบับ/filmcolor)", "Spec.png — ตารางสเปกรวมทุกรุ่นจากผู้สั่งงาน 7 ธ.ค. 2569 (คอลัมน์ VLT · VLR · IR · UV · TSER · ผู้สั่งงานยืนยันว่าเป็นค่าจริง → ใช้แทนตัวเลขโบรชัวร์ v11.1 · ต้นฉบับในคลัง ไฟล์ต้นฉบับ/ต้นฉบับรูปบนเว็บ/)"],
       "variants": [
-        { "code": "CM35", "darkness": null, "heatReject": null, "vlt": null, "reflect": null, "uv": null, "ir": null, "tint": "#9c9ca3" },
-        { "code": "CM15", "darkness": null, "heatReject": null, "vlt": null, "reflect": null, "uv": null, "ir": null, "tint": "#706f71" },
-        { "code": "CM05", "darkness": null, "heatReject": null, "vlt": null, "reflect": null, "uv": null, "ir": null, "tint": "#514e4e" }
+        { "code": "CM35", "darkness": null, "heatReject": 59, "vlt": 35, "reflect": 7, "uv": 99, "ir": 98, "tint": "#9c9ca3" },
+        { "code": "CM15", "darkness": null, "heatReject": 64, "vlt": 18, "reflect": 7, "uv": 99, "ir": 98, "tint": "#706f71" },
+        { "code": "CM05", "darkness": null, "heatReject": 66, "vlt": 8, "reflect": 7, "uv": 99, "ir": 98, "tint": "#514e4e" }
       ],
       "price": null,
       "verify": [
-        "ไม่มีโบรชัวร์ — สเปก ราคา ระยะรับประกัน เทคโนโลยี โลโก้ ปก tagline ยังไม่มีทั้งหมด",
-        "รหัสตามป้ายบนแผ่นตัวอย่าง (CM35 · CM15 · CM05) ซ้ำกับ CERAMIC — บนเนื้อฟิล์มพิมพ์ว่า 'CMplus' ต้องยืนยันรหัสจริง",
+        "ไม่มีโบรชัวร์ — ราคา ระยะรับประกัน โลโก้ ปก tagline ยังไม่มี (สเปกได้จาก Spec.png แล้ว v11.1)",
+        "รหัสตามป้ายบนแผ่นตัวอย่าง (CM35 · CM15 · CM05) ซ้ำกับ CERAMIC — บนเนื้อฟิล์มพิมพ์ว่า 'CMplus' Spec.png ก็เขียน CM plus - 35 · 15 · 05 — คงรหัส CM35 · CM15 · CM05 ไว้ (ผู้สั่งงานเลือกคงรูปแบบรหัสเดิม v11.1)",
         "ชื่อไทยตั้งตามรูปแบบชื่อซีรีส์อื่น (ฟินนิกซ์ เซรามิค ฟิล์ม) — ต้องยืนยัน"
       ]
     },
@@ -131,22 +130,23 @@
       "codePrefix": "CT",
       "name": { "th": "ฟินนิกซ์ คริสตัลไลซ์ ฟิล์ม", "en": "CRYSTALIZE" },
       "tech": "metalize-sputtering",
-      "techNote": "หน้าปกระบุ MULTI LAYER METALIZE SPUTTERING ชัดเจน และค่าสะท้อนแสง 7.6–8.6% สอดคล้องกับฟิล์มโลหะ",
+      "techNote": "หน้าปกระบุ MULTI LAYER METALIZE SPUTTERING ชัดเจน และค่าสะท้อนแสง 8% (Spec.png · โบรชัวร์เดิม 7.6–8.6%) สอดคล้องกับฟิล์มโลหะ",
       "metalFree": false,
       "tagline": "ฟิล์มกรองแสงใส แต่กันความร้อนได้สูง",
       "claim": null,
       "feature": { "title": ["มองโลกได้เต็มตา", "สบายได้เต็มที่"], "text": "ฟิล์มกรองแสงที่ให้คุณเปิดรับแสงธรรมชาติ มองเห็นได้อย่างโปร่งสบาย พร้อมช่วยลดความร้อนในทุกวัน" },
       "image": "assets/finnix-crystalize.png",
-      "source": ["scans/CT/เอกสาร_1.jpg", "scans/CT/เอกสาร_2.jpg", "scans/CT/เอกสาร_3.jpg"],
+      "source": ["scans/CT/เอกสาร_1.jpg", "scans/CT/เอกสาร_2.jpg", "scans/CT/เอกสาร_3.jpg", "Spec.png — ตารางสเปกรวมทุกรุ่นจากผู้สั่งงาน 7 ธ.ค. 2569 (คอลัมน์ VLT · VLR · IR · UV · TSER · ผู้สั่งงานยืนยันว่าเป็นค่าจริง → ใช้แทนตัวเลขโบรชัวร์ v11.1 · ต้นฉบับในคลัง ไฟล์ต้นฉบับ/ต้นฉบับรูปบนเว็บ/)"],
       "variants": [
-        { "code": "CT70", "darkness": null, "heatReject": 55, "vlt": 70, "reflect": 8.6, "uv": 99, "ir": 89, "tint": "#f7f5e4" },
-        { "code": "CT40", "darkness": 40,   "heatReject": 75, "vlt": 35, "reflect": 7.7, "uv": 99, "ir": 90, "tint": "#a4a797" },
-        { "code": "CT20", "darkness": 60,   "heatReject": 85, "vlt": 22, "reflect": 7.6, "uv": 99, "ir": 93, "tint": "#79766f" }
+        { "code": "CT70", "darkness": null, "heatReject": 57, "vlt": 70, "reflect": 8, "uv": 99, "ir": 98, "tint": "#f7f5e4" },
+        { "code": "CT40", "darkness": 40,   "heatReject": 62, "vlt": 36, "reflect": 8, "uv": 99, "ir": 98, "tint": "#a4a797" },
+        { "code": "CT20", "darkness": 60,   "heatReject": 66, "vlt": 20, "reflect": 8, "uv": 99, "ir": 98, "tint": "#79766f" }
       ],
       "price": null,
       "verify": [
         "ไม่มีตารางราคาในเอกสารที่ได้มา",
         "CT70 ไม่ระบุความเข้ม",
+        "v11.1 ตัวเลขเปลี่ยนเป็นค่าตาม Spec.png (โบรชัวร์เดิม: VLT 70/35/22 · สะท้อนแสง 8.6/7.7/7.6 · IR 89/90/93 · ลดความร้อน 55/75/85)",
         "เป็นฟิล์มโลหะ — ขัดกับข้อความ 'ไม่มีชั้นโลหะในเนื้อฟิล์ม' ที่ index.html:329 อ้างในระดับแบรนด์"
       ]
     },
@@ -161,15 +161,16 @@
       "tagline": "ใส เคลียร์ ชัด",
       "claim": "ทัศนวิสัยเหนือระดับ ขับขี่ไร้กังวล",
       "image": "assets/finnix-extra-clear.png",
-      "source": ["scans/EX/เอกสาร 5_1.jpg", "scans/EX/เอกสาร 5_2.jpg", "scans/EX/เอกสาร 5_3.jpg"],
+      "source": ["scans/EX/เอกสาร 5_1.jpg", "scans/EX/เอกสาร 5_2.jpg", "scans/EX/เอกสาร 5_3.jpg", "Spec.png — ตารางสเปกรวมทุกรุ่นจากผู้สั่งงาน 7 ธ.ค. 2569 (คอลัมน์ VLT · VLR · IR · UV · TSER · ผู้สั่งงานยืนยันว่าเป็นค่าจริง → ใช้แทนตัวเลขโบรชัวร์ v11.1 · ต้นฉบับในคลัง ไฟล์ต้นฉบับ/ต้นฉบับรูปบนเว็บ/)"],
       "variants": [
-        { "code": "XT35", "darkness": 40, "heatReject": 61, "vlt": 35, "reflect": 5.8, "uv": 100, "ir": 96, "tint": "#9eb9bd" },
-        { "code": "XT15", "darkness": 60, "heatReject": 63, "vlt": 15, "reflect": 5.1, "uv": 100, "ir": 97, "tint": "#5d6a69" },
-        { "code": "XT05", "darkness": 80, "heatReject": 67, "vlt": 5,  "reflect": 5.1, "uv": 100, "ir": 98, "tint": "#3c4645" }
+        { "code": "XT35", "darkness": 40, "heatReject": 61, "vlt": 38, "reflect": 6, "uv": 100, "ir": 98, "tint": "#9eb9bd" },
+        { "code": "XT15", "darkness": 60, "heatReject": 65, "vlt": 15, "reflect": 6, "uv": 100, "ir": 98, "tint": "#5d6a69" },
+        { "code": "XT05", "darkness": 80, "heatReject": 69, "vlt": 5,  "reflect": 6, "uv": 100, "ir": 98, "tint": "#3c4645" }
       ],
       "price": null,
       "verify": [
         "ไม่มีตารางราคาในเอกสารที่ได้มา",
+        "v11.1 ตัวเลขเปลี่ยนเป็นค่าตาม Spec.png (โบรชัวร์เดิม: VLT 35/15/5 · สะท้อนแสง 5.8/5.1/5.1 · IR 96/97/98 · ลดความร้อน 61/63/67)",
         "UV 100% — สูงกว่า CM/SY/CT ที่ระบุ 99% ต้องยืนยันว่าเป็นค่าจริงหรือการปัดเลข"
       ]
     },
@@ -185,11 +186,11 @@
       "claim": "เปิดรับทุกมิติการมอง ทั้งกลางวันและกลางคืน",
       "feature": { "title": ["ปกป้องสิ่งสำคัญ", "ในทุกวันของชีวิต"], "text": "ปกป้องจากรังสี UV พร้อมลดความร้อนจากแสงแดด เพื่อความสบายของคุณและคนที่คุณรัก" },
       "image": "assets/finnix-uvguard.png",
-      "source": ["scans/UV_g/เอกสาร 4_1.jpg", "scans/UV_g/เอกสาร 4_2.jpg", "scans/UV_g/เอกสาร 4_3.jpg"],
+      "source": ["scans/UV_g/เอกสาร 4_1.jpg", "scans/UV_g/เอกสาร 4_2.jpg", "scans/UV_g/เอกสาร 4_3.jpg", "Spec.png — ตารางสเปกรวมทุกรุ่นจากผู้สั่งงาน 7 ธ.ค. 2569 (คอลัมน์ VLT · VLR · IR · UV · TSER · ผู้สั่งงานยืนยันว่าเป็นค่าจริง → ใช้แทนตัวเลขโบรชัวร์ v11.1 · ต้นฉบับในคลัง ไฟล์ต้นฉบับ/ต้นฉบับรูปบนเว็บ/)"],
       "variants": [
-        { "code": "SM35", "darkness": 40, "heatReject": 52, "vlt": 40, "reflect": 6.1, "uv": 100, "ir": 95, "tint": "#aebbba" },
-        { "code": "SM15", "darkness": 60, "heatReject": 59, "vlt": 15, "reflect": 5.2, "uv": 100, "ir": 95, "tint": "#5c6162" },
-        { "code": "SM05", "darkness": 80, "heatReject": 63, "vlt": 5,  "reflect": 5.1, "uv": 100, "ir": 98, "tint": "#454244" }
+        { "code": "SM35", "darkness": 40, "heatReject": 54, "vlt": 42, "reflect": 6, "uv": 100, "ir": 96, "tint": "#aebbba" },
+        { "code": "SM15", "darkness": 60, "heatReject": 60, "vlt": 13, "reflect": 6, "uv": 100, "ir": 97, "tint": "#5c6162" },
+        { "code": "SM05", "darkness": 80, "heatReject": 62, "vlt": 5,  "reflect": 6, "uv": 100, "ir": 97, "tint": "#454244" }
       ],
       "price": {
         "pickup2": { "front": 4000, "full": 8600 },
@@ -201,7 +202,7 @@
       },
       "verify": [
         "หัวตารางราคาในเล่มเขียนว่า 'ฟินนิกซ์ เซรามิค ฟิล์ม' แต่ราคาไม่ตรงกับเล่ม CERAMIC — น่าจะเป็นหัวตารางที่ลืมแก้",
-        "SM35 กับ SM15 กัน IR 95% เท่ากัน"
+        "v11.1 ตัวเลขเปลี่ยนเป็นค่าตาม Spec.png (โบรชัวร์เดิม: VLT 40/15/5 · สะท้อนแสง 6.1/5.2/5.1 · IR 95/95/98 · ลดความร้อน 52/59/63)"
       ]
     },
     {

@@ -134,6 +134,10 @@ SERIES_CARD = {sid: (f'/assets/series/card-{sid}.jpg', 'center 75%')
 # ความต้องการ → ซีรีส์ ยังเป็นร่างที่คำนวณจากตัวเลข (ดู need_rank ข้างล่าง)
 # บริษัทยืนยันแล้วเปลี่ยนเป็น True — ข้อความ "ยังรอบริษัทยืนยัน" บนหน้าเว็บจะหายไป
 NEED_MAPPING_CONFIRMED = False
+# v11.1 รุ่นอันดับ 1 ของแต่ละความต้องการ — ล็อกตามข้อความภาพใหญ่ ("feature") ที่ผู้สั่งงานเขียนให้ 4 รุ่นนี้ (v11.0)
+#   ตัวเลขจาก Spec.png ทำให้ "เป็นส่วนตัว" คำนวณได้ EXTRA CLEAR (ไม่มีข้อความภาพใหญ่) → ผู้สั่งงานเลือกล็อกรุ่นเดิม 7 ธ.ค. 2569
+#   รองลงมา 2 รุ่นยังคำนวณจากตัวเลข · ลบความต้องการออกจากที่นี่ = กลับไปคำนวณทั้งหมด
+NEED_PINNED = {'heat': 'titanium', 'clarity': 'crystalize', 'privacy': 'ceramic', 'balance': 'uv-guard'}
 NEEDS = [('heat', 'กันร้อน'), ('clarity', 'มองชัด'), ('privacy', 'เป็นส่วนตัว'), ('balance', 'สมดุล')]
 # v9.9 ภาพใหญ่ที่ /films.html (#film-hero) เปลี่ยนตามปุ่มความต้องการ — ภาพที่ผู้สั่งงานส่งมา assets/Page/ รูป 1–4 ตามลำดับปุ่ม (ต้นฉบับ PNG อยู่ในคลัง)
 #   (ภาพ, alt, ตำแหน่งแนวนอนบนมือถือ ≤760 — จอแคบเห็นแค่ราวหนึ่งในสามของภาพ) · ภาพประกอบบรรยากาศ ไม่ใช่ผลงานติดตั้งจริง
@@ -317,6 +321,10 @@ need_rank = {
     'balance': [s['id'] for s in sorted(priced_ceramic, key=lambda s: s['price']['sedan']['full'])]
                + [s['id'] for s in rated if s not in priced_ceramic],
 }
+for need, pin in NEED_PINNED.items():   # v11.1 รุ่นที่ล็อกขึ้นก่อน ที่เหลือตามลำดับที่คำนวณ
+    if pin not in need_rank[need]:
+        raise ValueError(f'NEED_PINNED[{need!r}] = {pin!r} ไม่มีตัวเลข/ไม่อยู่ในรายการแนะนำ')
+    need_rank[need] = [pin] + [x for x in need_rank[need] if x != pin]
 need_to_film = {need: ids[0] for need, ids in need_rank.items()}
 need_alternatives = {need: ids[1:3] for need, ids in need_rank.items()}
 
@@ -518,14 +526,13 @@ def series_page(s, number):
                  f'        <img src="/assets/Brochure/{COVER[s["id"]]}" alt="ปกโบรชัวร์ {e(name_th)}" loading="lazy" width="880" height="1245">\n'
                  f'        <figcaption>ปกโบรชัวร์ต้นฉบับของบริษัท</figcaption>\n'
                  f'      </figure>')
-        source = f'ถอดจากโบรชัวร์ของบริษัทปี {meta["dataYear"]}'
     else:
         cover = f'      <p class="cover-pending">โบรชัวร์ของรุ่นนี้{pending(vp + "_BROCHURE")}</p>'
-        # v11.0 PRIME มีค่าจากตารางสเปกรวม (Spec.png) แต่ยังไม่มีโบรชัวร์ — มีตัวเลขแล้วไม่ขึ้น "ค่าสเปกรอข้อมูล"
-        if any(v['heatReject'] is not None for v in variants):
-            source = 'ค่าสเปกจากตารางสเปกรวมทุกรุ่น (ยังไม่มีโบรชัวร์ของรุ่นนี้)'
-        else:
-            source = f'ยังไม่มีโบรชัวร์ของรุ่นนี้ ค่าสเปก{pending(vp + "_SPEC")}'
+    # v11.1 ตัวเลขทุกรุ่นมาจากตารางสเปกรวม (Spec.png) ไม่ใช่โบรชัวร์แล้ว · รุ่นที่ยังไม่มีตัวเลข = "รอข้อมูล"
+    if any(v['heatReject'] is not None for v in variants):
+        source = 'ค่าสเปกจากตารางสเปกของบริษัท'
+    else:
+        source = f'ยังไม่มีโบรชัวร์ของรุ่นนี้ ค่าสเปก{pending(vp + "_SPEC")}'
     warranty = s.get('warrantyYears', meta['warrantyYears'])
     warranty = f'{warranty} <small>ปี</small>' if warranty else pending(vp + '_WARRANTY')
     fact = lambda value: value if value else pending(vp + '_SPEC')

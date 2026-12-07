@@ -292,7 +292,7 @@ if ($("#need-message")) {
     const alternatives = (config.needAlternatives[need] || []).map(seriesById).filter(Boolean);
     [chosen, ...alternatives].forEach((s) => $(`.series-card[data-id="${s.id}"]`)?.classList.add("highlight"));
     const also = alternatives.length ? ` (รองลงมา ${alternatives.map((s) => s.name).join(" · ")})` : "";
-    const note = config.needMappingConfirmed ? "" : " — เป็นคำแนะนำจากตัวเลขในโบรชัวร์ ยังรอบริษัทยืนยัน";
+    const note = config.needMappingConfirmed ? "" : " — ยังรอบริษัทยืนยัน";
     $("#need-message").textContent = `ถ้าอยากได้${NEED_NAMES[need]} ลองเริ่มที่ ${chosen.name}${also}${note}`;
   };
 

@@ -11,28 +11,28 @@ window.FINNIX = {
    "feature": null,
    "tech": "เซรามิค",
    "metalFree": true,
-   "heat": "61–67%",
-   "heatMax": 67,
-   "vlt": "5–35%",
-   "vltMax": 35,
+   "heat": "61–69%",
+   "heatMax": 69,
+   "vlt": "5–38%",
+   "vltMax": 38,
    "uv": "100%",
    "variants": [
     {
      "code": "XT35",
      "darkness": 40,
      "heat": 61,
-     "vlt": 35
+     "vlt": 38
     },
     {
      "code": "XT15",
      "darkness": 60,
-     "heat": 63,
+     "heat": 65,
      "vlt": 15
     },
     {
      "code": "XT05",
      "darkness": 80,
-     "heat": 67,
+     "heat": 69,
      "vlt": 5
     }
    ],
@@ -47,31 +47,31 @@ window.FINNIX = {
    "th": "ฟินนิกซ์ เซรามิค พลัส ฟิล์ม",
    "tag": null,
    "feature": null,
-   "tech": "{{TECH_CERAMIC_PLUS}}",
+   "tech": "เซรามิค",
    "metalFree": null,
-   "heat": null,
-   "heatMax": null,
-   "vlt": null,
-   "vltMax": null,
-   "uv": null,
+   "heat": "59–66%",
+   "heatMax": 66,
+   "vlt": "8–35%",
+   "vltMax": 35,
+   "uv": "99%",
    "variants": [
     {
      "code": "CM35",
      "darkness": null,
-     "heat": null,
-     "vlt": null
+     "heat": 59,
+     "vlt": 35
     },
     {
      "code": "CM15",
      "darkness": null,
-     "heat": null,
-     "vlt": null
+     "heat": 64,
+     "vlt": 18
     },
     {
      "code": "CM05",
      "darkness": null,
-     "heat": null,
-     "vlt": null
+     "heat": 66,
+     "vlt": 8
     }
    ],
    "price": null,
@@ -93,28 +93,28 @@ window.FINNIX = {
    },
    "tech": "เซรามิค",
    "metalFree": true,
-   "heat": "80–90%",
-   "heatMax": 90,
-   "vlt": "5–30%",
-   "vltMax": 30,
+   "heat": "57–65%",
+   "heatMax": 65,
+   "vlt": "5–35%",
+   "vltMax": 35,
    "uv": "99%",
    "variants": [
     {
      "code": "CM35",
      "darkness": 40,
-     "heat": 80,
-     "vlt": 30
+     "heat": 57,
+     "vlt": 35
     },
     {
      "code": "CM15",
      "darkness": 60,
-     "heat": 90,
+     "heat": 63,
      "vlt": 15
     },
     {
      "code": "CM05",
      "darkness": 80,
-     "heat": 90,
+     "heat": 65,
      "vlt": 5
     }
    ],
@@ -162,28 +162,28 @@ window.FINNIX = {
    },
    "tech": "เซรามิค",
    "metalFree": true,
-   "heat": "52–63%",
-   "heatMax": 63,
-   "vlt": "5–40%",
-   "vltMax": 40,
+   "heat": "54–62%",
+   "heatMax": 62,
+   "vlt": "5–42%",
+   "vltMax": 42,
    "uv": "100%",
    "variants": [
     {
      "code": "SM35",
      "darkness": 40,
-     "heat": 52,
-     "vlt": 40
+     "heat": 54,
+     "vlt": 42
     },
     {
      "code": "SM15",
      "darkness": 60,
-     "heat": 59,
-     "vlt": 15
+     "heat": 60,
+     "vlt": 13
     },
     {
      "code": "SM05",
      "darkness": 80,
-     "heat": 63,
+     "heat": 62,
      "vlt": 5
     }
    ],
@@ -220,7 +220,7 @@ window.FINNIX = {
    "group": "TITANIUM",
    "code": "SY",
    "name": "TITANIUM",
-   "th": "ฟินนิกซ์ ไทเทเนี่ยม ฟิล์ม",
+   "th": "ฟินนิกซ์ ไทเทเนียม ฟิล์ม",
    "tag": "สุดยอดฟิล์มชั้นนำ เทคโนโลยีระดับโลก",
    "feature": {
     "title": [
@@ -229,31 +229,31 @@ window.FINNIX = {
     ],
     "text": "เพิ่มความเป็นส่วนตัว ลดความร้อน พร้อมทัศนวิสัยที่ลงตัว เพื่อความสบายในทุกวัน"
    },
-   "tech": "{{TECH_TITANIUM}}",
-   "metalFree": null,
-   "heat": "81–96%",
-   "heatMax": 96,
-   "vlt": "10–40%",
-   "vltMax": 40,
+   "tech": "เคลือบโลหะหลายชั้น (sputtering)",
+   "metalFree": false,
+   "heat": "64–70%",
+   "heatMax": 70,
+   "vlt": "6–36%",
+   "vltMax": 36,
    "uv": "99%",
    "variants": [
     {
      "code": "SY40",
      "darkness": null,
-     "heat": 81,
-     "vlt": 40
+     "heat": 64,
+     "vlt": 36
     },
     {
      "code": "SY20",
      "darkness": null,
-     "heat": 89,
-     "vlt": 20
+     "heat": 65,
+     "vlt": 24
     },
     {
      "code": "SY10",
      "darkness": null,
-     "heat": 96,
-     "vlt": 10
+     "heat": 70,
+     "vlt": 6
     }
    ],
    "price": {
@@ -300,29 +300,29 @@ window.FINNIX = {
    },
    "tech": "เคลือบโลหะหลายชั้น (sputtering)",
    "metalFree": false,
-   "heat": "55–85%",
-   "heatMax": 85,
-   "vlt": "22–70%",
+   "heat": "57–66%",
+   "heatMax": 66,
+   "vlt": "20–70%",
    "vltMax": 70,
    "uv": "99%",
    "variants": [
     {
      "code": "CT70",
      "darkness": null,
-     "heat": 55,
+     "heat": 57,
      "vlt": 70
     },
     {
      "code": "CT40",
      "darkness": 40,
-     "heat": 75,
-     "vlt": 35
+     "heat": 62,
+     "vlt": 36
     },
     {
      "code": "CT20",
      "darkness": 60,
-     "heat": 85,
-     "vlt": 22
+     "heat": 66,
+     "vlt": 20
     }
    ],
    "price": null,
@@ -526,16 +526,16 @@ window.FINNIX_JOURNEY = {
  },
  "needAlternatives": {
   "heat": [
-   "ceramic",
-   "crystalize"
+   "extra-clear",
+   "ceramic-plus"
   ],
   "clarity": [
    "uv-guard",
-   "titanium"
+   "shield"
   ],
   "privacy": [
    "extra-clear",
-   "uv-guard"
+   "shield"
   ],
   "balance": [
    "ceramic",
