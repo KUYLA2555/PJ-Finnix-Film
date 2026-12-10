@@ -22,7 +22,7 @@ python -m http.server 8000     # แล้วเปิด http://localhost:8000/
 PJ_Finnix_Film/
 ├── index.html              หน้าแรก
 ├── films.html  about.html  dealers.html  works.html
-│                           หน้าละไฟล์ ชื่อตามหน้า (v7.4) · films/<รุ่น>.html อีก 8 หน้าสร้างอัตโนมัติ
+│                           หน้าละไฟล์ ชื่อตามหน้า (v7.4) · films/<รุ่น>.html อีก 9 หน้าสร้างอัตโนมัติ
 ├── style.css  journey.css  สไตล์จากต้นแบบ
 ├── merge.css               คอมโพเนนต์ที่เพิ่มเอง
 ├── app.js                  JS ทั้งเว็บ

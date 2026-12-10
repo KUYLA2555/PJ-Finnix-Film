@@ -28,7 +28,7 @@ description: วิธีตรวจหน้าเว็บด้วย Chrome
 หน้าทดสอบใน `/__t/` โหลดแต่ละหน้าใน `<iframe>` ตามความกว้าง แล้วเขียนผลลง `<pre>` → รัน `chrome --headless=new --user-data-dir=<ใหม่> --virtual-time-budget=120000 --dump-dom http://127.0.0.1:<port>/__t/check.html` แล้วอ่าน `<pre>` จาก DOM ที่ได้
 ภาพแคป: `--screenshot=<ไฟล์> --window-size=1440,1500` กับหน้าห่อที่ใส่ iframe แล้วเลื่อนไปจุดที่ต้องการ
 
-**ชุดตรวจประจำ** (13 หน้า × 1440 และ 375 · เพิ่ม 1050 / 760 เมื่อแก้ layout)
+**ชุดตรวจประจำ** (14 หน้า × 1440 และ 375 · เพิ่ม 1050 / 760 เมื่อแก้ layout)
 - **ล้นแนวนอน** — `documentElement.scrollWidth` เทียบ `clientWidth`
 - **ตัวหนังสือไทย <12px · คอนทราสต์ <4.5** — ไล่ทุก element ที่มี text node ภาษาไทย อ่าน `getComputedStyle` (ข้ามข้อความที่ทับรูป)
 - **การ์ดเหลือใบเดียวในแถวสุดท้าย** — นับ `getBoundingClientRect().top` ของลูกใน grid
