@@ -731,7 +731,7 @@ if ($(".sp-estimate")) {
   const update = () => {
     const car = $("#sp-car").value;
     const row = rows.find((r) => r.dataset.car === car);
-    // v11.3 รุ่นที่มีแต่ราคาเต็มคัน (PRIME) ไม่มีปุ่มตำแหน่ง — ใช้ช่องสุดท้ายของแถว
+    // v11.3 รุ่นที่มีแต่ราคาเต็มคัน (v11.7 ทุกรุ่น) ไม่มีปุ่มตำแหน่ง — ใช้ช่องสุดท้ายของแถว
     const front = $('[name="sp-position"]:checked')?.value === "front";
     const col = front ? 1 : row.cells.length - 1;
     rows.forEach((r) => {

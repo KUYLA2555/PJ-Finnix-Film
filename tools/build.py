@@ -122,7 +122,7 @@ SERIES_PHOTO = {
     'crystalize': ('/assets/sedan.jpg', '100% center'),
     'extra-clear': ('/assets/glass.jpg', '70% center'),
     'uv-guard': ('/assets/hero.jpg', '30% center'),     # ต้นแบบใช้ glass.png ซ้ำกับใบ 04 — เปลี่ยนให้ 5 ใบไม่ซ้ำกัน
-    # v11.0 ซีรีส์ PRIME — ยังไม่มีภาพการ์ดจริง (ไม่อยู่ใน SERIES_CARD) การ์ด /films.html จึงใช้ภาพนี้ไปก่อน · ได้ภาพแล้วใส่ card-<id>.jpg + เพิ่ม id ใน SERIES_CARD
+    # v11.0 ซีรีส์ PRIME — ภาพใหญ่หัวหน้ารุ่น + การ์ดทางเลือก · การ์ด /films.html ของ SUPREME ใช้ภาพนี้ไปก่อน (v11.6 อีกสองรุ่นได้ภาพแล้ว) · ได้ภาพแล้วใส่ card-<id>.jpg + เพิ่ม id ใน SERIES_CARD
     'ceramic-black': ('/assets/car.jpg', '20% center'),
     'shield': ('/assets/glass.jpg', '15% center'),
     'supreme': ('/assets/sedan.jpg', '40% center'),   # v11.3
@@ -130,7 +130,7 @@ SERIES_PHOTO = {
 # v9.2 ภาพการ์ดที่ /films.html — ภาพรถรายซีรีส์ที่ผู้สั่งงานส่งมา (โฟลเดอร์ PICWeb · ย่อเป็น 880px · ต้นฉบับอยู่ในคลัง) · ภาพจัตุรัสบนการ์ดแนวนอน → เลื่อนกรอบลงให้เห็นตัวรถ
 #   ภาพใหญ่หัวหน้ารุ่นกับการ์ดทางเลือกในหน้ารุ่นยังใช้ SERIES_PHOTO · ซีรีส์ที่ไม่อยู่ในนี้ใช้ SERIES_PHOTO แทน
 SERIES_CARD = {sid: (f'/assets/series/card-{sid}.jpg', 'center 75%')
-               for sid in ('titanium', 'ceramic', 'ceramic-plus', 'crystalize', 'extra-clear', 'uv-guard')}
+               for sid in ('titanium', 'ceramic', 'ceramic-plus', 'crystalize', 'extra-clear', 'uv-guard', 'ceramic-black', 'shield')}   # v11.6 เพิ่ม PRIME 2 รุ่น (SUPREME ยังไม่มีภาพ)
 
 # ความต้องการ → ซีรีส์ ยังเป็นร่างที่คำนวณจากตัวเลข (ดู need_rank ข้างล่าง)
 # บริษัทยืนยันแล้วเปลี่ยนเป็น True — ข้อความ "ยังรอบริษัทยืนยัน" บนหน้าเว็บจะหายไป
@@ -321,7 +321,7 @@ need_rank = {
     'heat': ranked(lambda s: s['heatMax']),
     'clarity': ranked(lambda s: s['vltMax']),
     'privacy': ranked(privacy_key),
-    'balance': [s['id'] for s in sorted(priced_ceramic, key=lambda s: s['price']['sedan']['full'])]
+    'balance': [s['id'] for s in sorted(priced_ceramic, key=lambda s: min(p['full'] for p in s['price'].values()))]
                + [s['id'] for s in rated if s not in priced_ceramic],
 }
 for need, pin in NEED_PINNED.items():   # v11.1 รุ่นที่ล็อกขึ้นก่อน ที่เหลือตามลำดับที่คำนวณ
@@ -423,14 +423,14 @@ def price_section(s):
                 '  </div>\n'
                 '</section>')
     name = e(s['name']['en'])
-    # v11.3 ราคาที่มีแต่เต็มคัน (PRIME) — ไม่มีช่องบานหน้า ไม่มีปุ่มเลือกตำแหน่ง และไม่อ้างโบรชัวร์
+    # v11.3 ราคาที่มีแต่เต็มคัน (v11.7 ทุกรุ่น) — ไม่มีช่องบานหน้า ไม่มีปุ่มเลือกตำแหน่ง และไม่อ้างโบรชัวร์
     has_front = all('front' in p for p in s['price'].values())
     full = 'รอบคัน' if has_front else 'เต็มคัน'
     td = lambda p: (f'<td>{p["front"]:,}</td>' if has_front else '') + f'<td>{p["full"]:,}</td>'
     rows = '\n'.join(
         f'          <tr data-car="{k}"><th scope="row">{e(meta["carTypes"][k])}</th>{td(p)}</tr>'
         for k, p in s['price'].items())
-    default_car = 'sedan' if 'sedan' in s['price'] else next(iter(s['price']))
+    default_car = next((k for k in s['price'] if k.startswith('sedan')), next(iter(s['price'])))   # v11.7 รุ่นที่แยกขนาดเริ่มที่เก๋งเล็ก (sedanS)
     options = ''.join(
         f'<option value="{k}"{" selected" if k == default_car else ""}>{e(meta["carTypes"][k])}</option>' for k in s['price'])
     amount = f'{s["price"][default_car]["full"]:,}'

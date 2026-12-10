@@ -37,8 +37,33 @@ window.FINNIX = {
      "vlt": 5
     }
    ],
-   "price": null,
-   "priceOnCard": false,
+   "price": {
+    "pickup2": {
+     "full": 9900
+    },
+    "pickup4": {
+     "full": 10400
+    },
+    "sedanS": {
+     "full": 10900
+    },
+    "sedanL": {
+     "full": 11700
+    },
+    "suvS": {
+     "full": 12200
+    },
+    "suvL": {
+     "full": 12800
+    },
+    "mpv": {
+     "full": 13400
+    },
+    "van": {
+     "full": 14000
+    }
+   },
+   "priceOnCard": true,
    "logo": "assets/series/logo-extra-clear.png"
   },
   {
@@ -77,8 +102,33 @@ window.FINNIX = {
      "vlt": 8
     }
    ],
-   "price": null,
-   "priceOnCard": false,
+   "price": {
+    "pickup2": {
+     "full": 7000
+    },
+    "pickup4": {
+     "full": 7500
+    },
+    "sedanS": {
+     "full": 7900
+    },
+    "sedanL": {
+     "full": 8600
+    },
+    "suvS": {
+     "full": 8900
+    },
+    "suvL": {
+     "full": 9200
+    },
+    "mpv": {
+     "full": 9400
+    },
+    "van": {
+     "full": 10500
+    }
+   },
+   "priceOnCard": true,
    "logo": "assets/series/logo-ceramic-plus.png"
   },
   {
@@ -125,31 +175,31 @@ window.FINNIX = {
    ],
    "price": {
     "pickup2": {
-     "front": 5600,
-     "full": 10200
+     "full": 5100
     },
     "pickup4": {
-     "front": 5600,
-     "full": 11000
+     "full": 5500
     },
-    "sedan": {
-     "front": 5600,
-     "full": 11800
+    "sedanS": {
+     "full": 5900
     },
-    "suv": {
-     "front": 5600,
-     "full": 13800
+    "sedanL": {
+     "full": 6600
+    },
+    "suvS": {
+     "full": 7000
+    },
+    "suvL": {
+     "full": 7500
     },
     "mpv": {
-     "front": 5600,
-     "full": 15000
+     "full": 8000
     },
     "van": {
-     "front": 8000,
-     "full": 17000
+     "full": 8500
     }
    },
-   "priceOnCard": false,
+   "priceOnCard": true,
    "logo": "assets/series/logo-ceramic.png"
   },
   {
@@ -196,31 +246,31 @@ window.FINNIX = {
    ],
    "price": {
     "pickup2": {
-     "front": 4000,
-     "full": 8600
+     "full": 4300
     },
     "pickup4": {
-     "front": 4000,
-     "full": 9200
+     "full": 4600
     },
-    "sedan": {
-     "front": 4000,
-     "full": 9800
+    "sedanS": {
+     "full": 4900
     },
-    "suv": {
-     "front": 4000,
-     "full": 12000
+    "sedanL": {
+     "full": 5600
+    },
+    "suvS": {
+     "full": 6000
+    },
+    "suvL": {
+     "full": 6500
     },
     "mpv": {
-     "front": 4000,
-     "full": 14000
+     "full": 7000
     },
     "van": {
-     "front": 5400,
-     "full": 15800
+     "full": 7900
     }
    },
-   "priceOnCard": false,
+   "priceOnCard": true,
    "logo": "assets/series/logo-uv-guard.png"
   },
   {
@@ -267,31 +317,31 @@ window.FINNIX = {
    ],
    "price": {
     "pickup2": {
-     "front": 10600,
-     "full": 32000
+     "full": 15000
     },
     "pickup4": {
-     "front": 10600,
-     "full": 33000
+     "full": 16000
     },
-    "sedan": {
-     "front": 10600,
-     "full": 33800
+    "sedanS": {
+     "full": 16900
     },
-    "suv": {
-     "front": 10600,
-     "full": 36000
+    "sedanL": {
+     "full": 17900
+    },
+    "suvS": {
+     "full": 18900
+    },
+    "suvL": {
+     "full": 19900
     },
     "mpv": {
-     "front": 10600,
-     "full": 37800
+     "full": 20900
     },
     "van": {
-     "front": 12000,
-     "full": 40600
+     "full": 21900
     }
    },
-   "priceOnCard": false,
+   "priceOnCard": true,
    "logo": "assets/series/logo-titanium.png"
   },
   {
@@ -336,8 +386,33 @@ window.FINNIX = {
      "vlt": 20
     }
    ],
-   "price": null,
-   "priceOnCard": false,
+   "price": {
+    "pickup2": {
+     "full": 25000
+    },
+    "pickup4": {
+     "full": 26000
+    },
+    "sedanS": {
+     "full": 26900
+    },
+    "sedanL": {
+     "full": 27900
+    },
+    "suvS": {
+     "full": 28900
+    },
+    "suvL": {
+     "full": 29900
+    },
+    "mpv": {
+     "full": 30900
+    },
+    "van": {
+     "full": 31900
+    }
+   },
+   "priceOnCard": true,
    "logo": "assets/series/logo-crystalize.png"
   },
   {
