@@ -102,10 +102,38 @@
 
   <section class="sp-price" id="price">
     <div class="sp-inner">
-      <div class="eyebrow"><span></span> PRICE</div>
-      <h2>ราคา</h2>
-      <p class="note"><span class="var" data-var="SHIELD_PRICE">รอข้อมูล</span> สอบถามได้ที่ร้านติดตั้ง</p>
-      <a class="pill" href="../dealers.html">หาร้านใกล้คุณ</a>
+      <div class="sp-price-head">
+        <div>
+          <div class="eyebrow"><span></span> PRICE</div>
+          <h2>ราคาเต็มคัน</h2>
+        </div>
+        <p>ราคาเต็มคันตามประเภทรถ · ราคาจริงยืนยันที่ร้าน</p>
+      </div>
+      <div class="sp-price-layout">
+        <div class="sp-estimate" data-name="SHIELD" data-full="เต็มคัน" hidden>
+          <div class="eyebrow">SHIELD</div>
+          <label for="sp-car">ประเภทรถ</label>
+          <select id="sp-car"><option value="pickup">กระบะ</option><option value="sedan" selected>รถเก๋ง</option><option value="suv">รถ SUV</option><option value="mpv">รถ MPV</option><option value="van">รถตู้</option></select>
+          <div class="sp-result" aria-live="polite">
+            <small>ราคา</small>
+            <p class="sp-amount"><strong id="sp-amount">21,000</strong> <span>บาท</span></p>
+            <p class="sp-caption" id="sp-caption">รถเก๋ง · เต็มคัน · SHIELD</p>
+            <a class="pill" href="../dealers.html">หาร้านใกล้คุณ</a>
+          </div>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="ตารางราคา — เลื่อนแนวนอนได้บนมือถือ">
+          <table class="spec-table sp-price-table" id="sp-price-table">
+            <thead><tr><th scope="col">ประเภทรถ</th><th scope="col">เต็มคัน (บาท)</th></tr></thead>
+            <tbody>
+            <tr data-car="pickup"><th scope="row">กระบะ</th><td>16,000</td></tr>
+            <tr data-car="sedan"><th scope="row">รถเก๋ง</th><td>21,000</td></tr>
+            <tr data-car="suv"><th scope="row">รถ SUV</th><td>26,000</td></tr>
+            <tr data-car="mpv"><th scope="row">รถ MPV</th><td>30,000</td></tr>
+            <tr data-car="van"><th scope="row">รถตู้</th><td>33,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </section>
 

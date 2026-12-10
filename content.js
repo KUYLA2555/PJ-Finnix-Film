@@ -7,6 +7,7 @@ window.FINNIX = {
    "code": "XT",
    "name": "EXTRA CLEAR",
    "th": "ฟินนิกซ์ เอ็กซ์ตร้า เคลียร์",
+   "badge": "EXTRA CLEAR SERIES",
    "tag": "ใส เคลียร์ ชัด",
    "feature": null,
    "tech": "เซรามิค",
@@ -37,6 +38,7 @@ window.FINNIX = {
     }
    ],
    "price": null,
+   "priceOnCard": false,
    "logo": "assets/series/logo-extra-clear.png"
   },
   {
@@ -45,6 +47,7 @@ window.FINNIX = {
    "code": "CM",
    "name": "CERAMIC PLUS",
    "th": "ฟินนิกซ์ เซรามิค พลัส ฟิล์ม",
+   "badge": "CERAMIC PLUS SERIES",
    "tag": null,
    "feature": null,
    "tech": "เซรามิค",
@@ -75,6 +78,7 @@ window.FINNIX = {
     }
    ],
    "price": null,
+   "priceOnCard": false,
    "logo": "assets/series/logo-ceramic-plus.png"
   },
   {
@@ -83,6 +87,7 @@ window.FINNIX = {
    "code": "CM",
    "name": "CERAMIC",
    "th": "ฟินนิกซ์ เซรามิค ฟิล์ม",
+   "badge": "CERAMIC SERIES",
    "tag": "ใส เคลียร์ ชัด",
    "feature": {
     "title": [
@@ -144,6 +149,7 @@ window.FINNIX = {
      "full": 17000
     }
    },
+   "priceOnCard": false,
    "logo": "assets/series/logo-ceramic.png"
   },
   {
@@ -152,6 +158,7 @@ window.FINNIX = {
    "code": "SM",
    "name": "UV GUARD",
    "th": "ฟินนิกซ์ ยูวีการ์ด เซรามิค ฟิล์ม",
+   "badge": "UV GUARD SERIES",
    "tag": "ใส เคลียร์ ชัด",
    "feature": {
     "title": [
@@ -213,14 +220,16 @@ window.FINNIX = {
      "full": 15800
     }
    },
+   "priceOnCard": false,
    "logo": "assets/series/logo-uv-guard.png"
   },
   {
    "id": "titanium",
-   "group": "TITANIUM",
+   "group": "METALIZE",
    "code": "SY",
    "name": "TITANIUM",
    "th": "ฟินนิกซ์ ไทเทเนียม ฟิล์ม",
+   "badge": "TITANIUM",
    "tag": "สุดยอดฟิล์มชั้นนำ เทคโนโลยีระดับโลก",
    "feature": {
     "title": [
@@ -282,14 +291,16 @@ window.FINNIX = {
      "full": 40600
     }
    },
+   "priceOnCard": false,
    "logo": "assets/series/logo-titanium.png"
   },
   {
    "id": "crystalize",
-   "group": "TITANIUM",
+   "group": "METALIZE",
    "code": "CT",
    "name": "CRYSTALIZE",
    "th": "ฟินนิกซ์ คริสตัลไลซ์ ฟิล์ม",
+   "badge": "CRYSTALIZE SERIES",
    "tag": "ฟิล์มกรองแสงใส แต่กันความร้อนได้สูง",
    "feature": {
     "title": [
@@ -326,6 +337,7 @@ window.FINNIX = {
     }
    ],
    "price": null,
+   "priceOnCard": false,
    "logo": "assets/series/logo-crystalize.png"
   },
   {
@@ -334,6 +346,7 @@ window.FINNIX = {
    "code": "KCM",
    "name": "CERAMIC BLACK",
    "th": "ฟินนิกซ์ เซรามิค แบล็ค ฟิล์ม",
+   "badge": "CERAMIC BLACK SERIES",
    "tag": null,
    "feature": null,
    "tech": "{{TECH_CERAMIC_BLACK}}",
@@ -363,7 +376,24 @@ window.FINNIX = {
      "vlt": 7
     }
    ],
-   "price": null,
+   "price": {
+    "pickup": {
+     "full": 11000
+    },
+    "sedan": {
+     "full": 13000
+    },
+    "suv": {
+     "full": 15000
+    },
+    "mpv": {
+     "full": 17000
+    },
+    "van": {
+     "full": 18000
+    }
+   },
+   "priceOnCard": true,
    "logo": "assets/series/logo-ceramic-black.png"
   },
   {
@@ -372,6 +402,7 @@ window.FINNIX = {
    "code": "UCM",
    "name": "SHIELD",
    "th": "ฟินนิกซ์ ชิลด์ ฟิล์ม",
+   "badge": "SHIELD SERIES",
    "tag": null,
    "feature": null,
    "tech": "{{TECH_SHIELD}}",
@@ -401,8 +432,81 @@ window.FINNIX = {
      "vlt": 5
     }
    ],
-   "price": null,
+   "price": {
+    "pickup": {
+     "full": 16000
+    },
+    "sedan": {
+     "full": 21000
+    },
+    "suv": {
+     "full": 26000
+    },
+    "mpv": {
+     "full": 30000
+    },
+    "van": {
+     "full": 33000
+    }
+   },
+   "priceOnCard": true,
    "logo": "assets/series/logo-shield.png"
+  },
+  {
+   "id": "supreme",
+   "group": "PRIME",
+   "code": "SSR",
+   "name": "SUPREME",
+   "th": null,
+   "badge": "SUPREME SERIES",
+   "tag": null,
+   "feature": null,
+   "tech": "{{TECH_SUPREME}}",
+   "metalFree": null,
+   "heat": "60–71%",
+   "heatMax": 71,
+   "vlt": "5–34%",
+   "vltMax": 34,
+   "uv": "100%",
+   "variants": [
+    {
+     "code": "SSR-35",
+     "darkness": null,
+     "heat": 60,
+     "vlt": 34
+    },
+    {
+     "code": "SSR-15",
+     "darkness": null,
+     "heat": 67,
+     "vlt": 14
+    },
+    {
+     "code": "SSR-05",
+     "darkness": null,
+     "heat": 71,
+     "vlt": 5
+    }
+   ],
+   "price": {
+    "pickup": {
+     "full": 23000
+    },
+    "sedan": {
+     "full": 27000
+    },
+    "suv": {
+     "full": 32000
+    },
+    "mpv": {
+     "full": 35000
+    },
+    "van": {
+     "full": 39000
+    }
+   },
+   "priceOnCard": true,
+   "logo": "assets/series/logo-supreme.png"
   }
  ],
  "dealers": [
@@ -526,16 +630,16 @@ window.FINNIX_JOURNEY = {
  },
  "needAlternatives": {
   "heat": [
-   "extra-clear",
-   "ceramic-plus"
+   "supreme",
+   "extra-clear"
   ],
   "clarity": [
    "uv-guard",
    "shield"
   ],
   "privacy": [
-   "extra-clear",
-   "shield"
+   "supreme",
+   "extra-clear"
   ],
   "balance": [
    "ceramic",

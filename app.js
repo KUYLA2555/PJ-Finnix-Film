@@ -267,7 +267,7 @@ if ($("#need-message")) {
     else photo.style.removeProperty("--photo-x");
 
     // v11.0 เลือกความต้องการแล้ว = ชื่อรุ่นที่แนะนำ (ผู้สั่งงานสั่ง "RECOMMENDED · CRYSTALIZE SERIES") · ยังไม่เลือก = ชื่อซีรีส์ (กลุ่ม · v10.9)
-    $("#film-eyebrow").textContent = need ? `RECOMMENDED · ${chosen.name} SERIES` : `FEATURED · ${chosen.group} SERIES`;
+    $("#film-eyebrow").textContent = need ? `RECOMMENDED · ${chosen.badge}` : `FEATURED · ${chosen.group} SERIES`;
     $("#film-name").textContent = chosen.name;
     $("#film-th").textContent = chosen.th;
     // v11.0 ข้อความของรุ่น ("feature" ใน films.json) — แทนหัวข้อใหญ่ + บรรทัดสรุปตัวเลข · รุ่นที่ไม่มี / ยังไม่เลือก = แบบเดิม
@@ -730,14 +730,16 @@ if ($(".sp-estimate")) {
   const rows = $$("#sp-price-table tbody tr");
   const update = () => {
     const car = $("#sp-car").value;
-    const col = $('[name="sp-position"]:checked').value === "front" ? 1 : 2;
     const row = rows.find((r) => r.dataset.car === car);
+    // v11.3 รุ่นที่มีแต่ราคาเต็มคัน (PRIME) ไม่มีปุ่มตำแหน่ง — ใช้ช่องสุดท้ายของแถว
+    const front = $('[name="sp-position"]:checked')?.value === "front";
+    const col = front ? 1 : row.cells.length - 1;
     rows.forEach((r) => {
       r.classList.toggle("row-on", r === row);
       [...r.cells].forEach((c, i) => c.classList.toggle("cell-on", r === row && i === col));
     });
     $("#sp-amount").textContent = row.cells[col].textContent;
-    $("#sp-caption").textContent = `${row.cells[0].textContent} · ${col === 1 ? "บานหน้า" : "รอบคัน"} · ${box.dataset.name}`;
+    $("#sp-caption").textContent = `${row.cells[0].textContent} · ${front ? "บานหน้า" : box.dataset.full} · ${box.dataset.name}`;
   };
   box.hidden = false;
   $("#sp-car").addEventListener("change", update);

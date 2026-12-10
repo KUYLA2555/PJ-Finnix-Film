@@ -6,7 +6,7 @@
 
 สคริปต์นี้ทำ 4 อย่าง:
   1. content.js              ← data/films.json + dealers.json (ข้อมูลที่ app.js ใช้ตอนรัน)
-  2. films/<id>.html ×8       ← data/films.json (หนึ่งหน้าต่อรุ่น · สร้างทั้งไฟล์ — ห้ามแก้ HTML ของหน้ารุ่นตรง ๆ)
+  2. films/<id>.html ×9       ← data/films.json (หนึ่งหน้าต่อรุ่น · สร้างทั้งไฟล์ — ห้ามแก้ HTML ของหน้ารุ่นตรง ๆ)
   3. บล็อกที่ใช้ซ้ำทุกหน้า    ← ใส่ระหว่างเครื่องหมายในหน้า HTML
         <!-- @assets -->  … <!-- @end assets -->    ลิงก์ CSS / JS ใน <head>
         <!-- @header -->  … <!-- @end header -->    แถบเมนูบน (ใส่ aria-current ให้เองตาม URL)
@@ -125,6 +125,7 @@ SERIES_PHOTO = {
     # v11.0 ซีรีส์ PRIME — ยังไม่มีภาพการ์ดจริง (ไม่อยู่ใน SERIES_CARD) การ์ด /films.html จึงใช้ภาพนี้ไปก่อน · ได้ภาพแล้วใส่ card-<id>.jpg + เพิ่ม id ใน SERIES_CARD
     'ceramic-black': ('/assets/car.jpg', '20% center'),
     'shield': ('/assets/glass.jpg', '15% center'),
+    'supreme': ('/assets/sedan.jpg', '40% center'),   # v11.3
 }
 # v9.2 ภาพการ์ดที่ /films.html — ภาพรถรายซีรีส์ที่ผู้สั่งงานส่งมา (โฟลเดอร์ PICWeb · ย่อเป็น 880px · ต้นฉบับอยู่ในคลัง) · ภาพจัตุรัสบนการ์ดแนวนอน → เลื่อนกรอบลงให้เห็นตัวรถ
 #   ภาพใหญ่หัวหน้ารุ่นกับการ์ดทางเลือกในหน้ารุ่นยังใช้ SERIES_PHOTO · ซีรีส์ที่ไม่อยู่ในนี้ใช้ SERIES_PHOTO แทน
@@ -276,6 +277,7 @@ def series_summary(s):
         'code': s['codePrefix'],
         'name': s['name']['en'],
         'th': s['name']['th'],
+        'badge': s.get('badge') or f"{s['name']['en']} SERIES",   # v11.3 ป้าย "RECOMMENDED · …" บนภาพใหญ่ /films.html — TITANIUM ใช้ "badge" ใน films.json เพราะซีรีส์ชื่อ METALIZE แล้ว
         'tag': s['tagline'],
         'feature': s.get('feature'),   # v11.0 ข้อความบนภาพใหญ่ /films.html ตอนรุ่นนี้ถูกแนะนำ ({title: [บรรทัด], text}) · ไม่มี = None
         'tech': tech_label(s),
@@ -287,6 +289,7 @@ def series_summary(s):
         'uv': rng([x['uv'] for x in v]),
         'variants': [{'code': x['code'], 'darkness': x['darkness'], 'heat': x['heatReject'], 'vlt': x['vlt']} for x in v],
         'price': s.get('price'),
+        'priceOnCard': bool(s.get('priceOnCard')),   # v11.3 การ์ด /films.html ขึ้นราคาเต็มคันเฉพาะรุ่นที่ผู้สั่งงานยืนยันราคา
         'logo': LOGO_SERIES.format(id=s['id']).lstrip('/'),   # v8.6 ไม่มี / นำหน้า — JS ต้องต่อ ROOT (app.js) ข้างหน้าเอง
     }
 
@@ -420,43 +423,52 @@ def price_section(s):
                 '  </div>\n'
                 '</section>')
     name = e(s['name']['en'])
+    # v11.3 ราคาที่มีแต่เต็มคัน (PRIME) — ไม่มีช่องบานหน้า ไม่มีปุ่มเลือกตำแหน่ง และไม่อ้างโบรชัวร์
+    has_front = all('front' in p for p in s['price'].values())
+    full = 'รอบคัน' if has_front else 'เต็มคัน'
+    td = lambda p: (f'<td>{p["front"]:,}</td>' if has_front else '') + f'<td>{p["full"]:,}</td>'
     rows = '\n'.join(
-        f'          <tr data-car="{k}"><th scope="row">{e(meta["carTypes"][k])}</th><td>{p["front"]:,}</td><td>{p["full"]:,}</td></tr>'
+        f'          <tr data-car="{k}"><th scope="row">{e(meta["carTypes"][k])}</th>{td(p)}</tr>'
         for k, p in s['price'].items())
     default_car = 'sedan' if 'sedan' in s['price'] else next(iter(s['price']))
     options = ''.join(
         f'<option value="{k}"{" selected" if k == default_car else ""}>{e(meta["carTypes"][k])}</option>' for k in s['price'])
     amount = f'{s["price"][default_car]["full"]:,}'
+    eyebrow = f'PRICE {year}' if has_front else 'PRICE'
+    title = 'ราคาตามเอกสารผลิตภัณฑ์' if has_front else 'ราคาเต็มคัน'
+    note = f'ราคาจากโบรชัวร์ปี {year} · ราคาจริงยืนยันที่ร้าน' if has_front else 'ราคาเต็มคันตามประเภทรถ · ราคาจริงยืนยันที่ร้าน'
+    positions = ('        <fieldset>\n'
+                 '          <legend>ตำแหน่งกระจก</legend>\n'
+                 '          <div class="sp-positions">'
+                 '<label><input type="radio" name="sp-position" value="front">บานหน้า</label>'
+                 '<label><input type="radio" name="sp-position" value="full" checked>รอบคัน</label></div>\n'
+                 '        </fieldset>\n') if has_front else ''
+    head = ('<th scope="col">บานหน้า (บาท)</th>' if has_front else '') + f'<th scope="col">{full} (บาท)</th>'
     return (f'<section class="sp-price" id="price">\n'
             f'  <div class="sp-inner">\n'
             f'    <div class="sp-price-head">\n'
             f'      <div>\n'
-            f'        <div class="eyebrow"><span></span> PRICE {year}</div>\n'
-            f'        <h2>ราคาตามเอกสารผลิตภัณฑ์</h2>\n'
+            f'        <div class="eyebrow"><span></span> {eyebrow}</div>\n'
+            f'        <h2>{title}</h2>\n'
             f'      </div>\n'
-            f'      <p>ราคาจากโบรชัวร์ปี {year} · ราคาจริงยืนยันที่ร้าน</p>\n'
+            f'      <p>{note}</p>\n'
             f'    </div>\n'
             f'    <div class="sp-price-layout">\n'
-            f'      <div class="sp-estimate" data-name="{name}" hidden>\n'
+            f'      <div class="sp-estimate" data-name="{name}" data-full="{full}" hidden>\n'
             f'        <div class="eyebrow">{name}</div>\n'
             f'        <label for="sp-car">ประเภทรถ</label>\n'
             f'        <select id="sp-car">{options}</select>\n'
-            f'        <fieldset>\n'
-            f'          <legend>ตำแหน่งกระจก</legend>\n'
-            f'          <div class="sp-positions">'
-            f'<label><input type="radio" name="sp-position" value="front">บานหน้า</label>'
-            f'<label><input type="radio" name="sp-position" value="full" checked>รอบคัน</label></div>\n'
-            f'        </fieldset>\n'
+            + positions +
             f'        <div class="sp-result" aria-live="polite">\n'
             f'          <small>ราคา</small>\n'
             f'          <p class="sp-amount"><strong id="sp-amount">{amount}</strong> <span>บาท</span></p>\n'
-            f'          <p class="sp-caption" id="sp-caption">{e(meta["carTypes"][default_car])} · รอบคัน · {name}</p>\n'
+            f'          <p class="sp-caption" id="sp-caption">{e(meta["carTypes"][default_car])} · {full} · {name}</p>\n'
             f'          <a class="pill" href="/dealers.html">หาร้านใกล้คุณ</a>\n'
             f'        </div>\n'
             f'      </div>\n'
             f'      <div class="table-wrap" tabindex="0" role="region" aria-label="ตารางราคา — เลื่อนแนวนอนได้บนมือถือ">\n'
             f'        <table class="spec-table sp-price-table" id="sp-price-table">\n'
-            f'          <thead><tr><th scope="col">ประเภทรถ</th><th scope="col">บานหน้า (บาท)</th><th scope="col">รอบคัน (บาท)</th></tr></thead>\n'
+            f'          <thead><tr><th scope="col">ประเภทรถ</th>{head}</tr></thead>\n'
             f'          <tbody>\n{rows}\n          </tbody>\n'
             f'        </table>\n'
             f'      </div>\n'
@@ -512,7 +524,8 @@ def series_page(s, number):
         f'        <span class="sp-alt-photo"><img src="{src}" style="object-position:{pos}" alt="" loading="lazy"></span>\n'
         f'        <span class="sp-alt-copy"><span><strong>{e(a["name"])}</strong><small>ลดความร้อน {a["heat"]} · แสงส่องผ่าน {a["vlt"]}</small></span><i aria-hidden="true">↗</i></span>\n'
         f'      </a>' for a, (src, pos) in zip(others, alt_photos))
-    name_en, name_th = s['name']['en'], s['name']['th']
+    name_en, name_th = s['name']['en'], s['name']['th'] or s['name']['en']
+    hero_th = e(s['name']['th']) if s['name']['th'] else f'ชื่อไทย{pending(vp + "_NAME_TH")}'   # v11.3 SUPREME ยังไม่มีชื่อไทย
     # v11.0 รุ่นที่ยังไม่รู้รหัสความเข้ม (PRIME · variants ว่าง · codePrefix null) — ป้ายไม่มีจำนวนรหัส · แถวรหัสขึ้น "รอข้อมูล"
     #   (ห้ามใส่ pending() ในป้ายหัวข้อ — span ใน .eyebrow ถูกวาดเป็นเส้นขีด)
     codes = ' · '.join(e(v['code']) for v in variants) or pending(vp + '_CODES')
@@ -565,7 +578,7 @@ def series_page(s, number):
     <div class="sp-hero-copy">
       <div class="eyebrow">{number:02d} <span></span> {e(GROUP_OF[s["id"]]["name"])} SERIES · FINNIX FILM</div>
       <h1>{e(name_en)}</h1>
-      <p class="sp-hero-th">{e(name_th)}</p>
+      <p class="sp-hero-th">{hero_th}</p>
       <span class="red-line" aria-hidden="true"></span>{tagline}{claim}
       <div class="sp-hero-actions">
         <a class="pill sp-white" href="#price">ดูราคา</a>
@@ -868,14 +881,13 @@ def gen_series_cards():
     v9.2 ภาพจาก SERIES_CARD · ชี้ภาพแล้วโลโก้รุ่นขึ้น (.card-logo · ชื่อซ้ำกับใต้ภาพจึงซ่อนจากโปรแกรมอ่านจอ)
     v9.4 โลโก้อยู่บนกระจกดำ (ฟิล์มเข้ม) ที่เลื่อนขึ้นจากขอบล่าง → ใช้โลโก้ฉบับพื้นมืด LOGO_SERIES_WHITE
     v10.9 แยกตามซีรีส์ (films.json "groups" · เดิมหกใบ 3+3) — หัวซีรีส์ + การ์ดรุ่นในซีรีส์ · เลขบนการ์ดนับต่อกันทั้งหน้า (ตรงกับเลขหน้ารุ่น)
-    --n = จำนวนรุ่นในซีรีส์: จอใหญ่ตาราง 4 ช่อง ซีรีส์กว้างเท่าจำนวนการ์ด (CERAMIC 4 = เต็มแถว · TITANIUM 2 = ครึ่งแถว
-    เว้นที่ให้ซีรีส์ถัดไปที่มี 2 รุ่นมาต่อแถวเดียวกัน) · CSS หมวด 6"""
+    --n / data-n = จำนวนรุ่นในซีรีส์ (v11.3): จอ ≥1251 ตาราง 5 ช่อง — CERAMIC 4 เต็มแถว · METALIZE 2 + PRIME 3 แถวเดียวกัน · CSS หมวด 6"""
     number = {x['id']: i for i, x in enumerate(summary, 1)}
     groups = []
     for g in GROUPS:
         cards = [series_card(by_id[m], number[m]) for m in g['models']]
         groups.append(
-            f'<section class="series-group" style="--n:{len(cards)}" aria-labelledby="group-{g["id"]}">\n'
+            f'<section class="series-group" data-n="{len(cards)}" style="--n:{len(cards)}" aria-labelledby="group-{g["id"]}">\n'
             f'  <h3 class="series-group-head" id="group-{g["id"]}">{e(g["name"])} <em>SERIES</em> <small>{len(cards)} รุ่น</small></h3>\n'
             '  <div class="series-grid">\n' + '\n'.join(cards) + '\n  </div>\n'
             '</section>')
@@ -887,14 +899,17 @@ def series_card(x, i):
     src, pos = SERIES_CARD.get(x['id'], SERIES_PHOTO[x['id']])
     logo = f'<span class="card-logo" aria-hidden="true">{series_logo(x["id"], x["name"], white=True)}</span>'
     missing = pending(series_var(x) + '_SPEC')   # v9.1 รุ่นที่ยังไม่มีตัวเลข
-    if x['price']:
-        price = f'บานหน้าเริ่มต้น <b>{min(p["front"] for p in x["price"].values()):,}</b> บาท'
+    # v11.3 ผู้สั่งงานสั่ง: ทุกใบใช้ "ราคาเต็มคัน เริ่มต้นที่ X บาท" · X = ราคาต่ำสุดของรุ่น (กระบะ) · ยังไม่ยืนยันราคา = รอข้อมูล (data-var PRICE_<รุ่น>)
+    if x['price'] and x['priceOnCard']:
+        amount = f'<b>{min(p["full"] for p in x["price"].values()):,}</b> บาท'
     else:
-        price = 'ยังไม่มีราคาในเอกสาร'
+        amount = pending('PRICE_' + series_var(x))
+    price = f'<span class="nb">ราคาเต็มคัน</span> <span class="nb">เริ่มต้นที่ {amount}</span>'
+    name_th = e(x['th']) if x['th'] else f'ชื่อไทย{pending(series_var(x) + "_NAME_TH")}'   # v11.3 SUPREME
     return (f'    <article class="series-card" data-id="{x["id"]}">\n'
             f'      <a class="card-button" href="/films/{x["id"]}.html">\n'
             f'        <span class="card-photo"><img src="{src}" style="object-position:{pos}" alt="" loading="lazy">{logo}<span class="card-number">{i:02d}</span></span>\n'
-            f'        <span class="card-line"><span><strong>{e(x["name"])}</strong><small>{e(x["th"])}</small></span></span>\n'
+            f'        <span class="card-line"><span><strong>{e(x["name"])}</strong><small>{name_th}</small></span></span>\n'
             f'      </a>\n'
             f'      <p class="card-facts"><span class="nb">ลดความร้อน <b>{x["heat"] or missing}</b></span> · <span class="nb">แสงส่องผ่าน <b>{x["vlt"] or missing}</b></span><br>{price}</p>\n'
             f'      <p class="card-links"><a class="pill" href="/films/{x["id"]}.html#spec">ดูสเปก <span aria-hidden="true">→</span></a>'

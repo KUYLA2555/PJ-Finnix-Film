@@ -870,17 +870,20 @@ dialog h3 {
   font-size: 15px;
   color: var(--muted);
 }
-/* v10.9 แยกตามซีรีส์ (gen_series_cards · films.json "groups") — ตาราง 4 ช่อง · ซีรีส์กว้าง --n ช่อง (= จำนวนรุ่น)
-   CERAMIC 4 = เต็มแถว · TITANIUM 2 = ครึ่งแถว (ซีรีส์ 2 รุ่นถัดไปมาต่อแถวเดียวกัน) · การ์ดทุกใบกว้างเท่ากันเพราะช่องว่างนอก/ในเท่ากัน
-   --n ต้องไม่เกิน 4 · ซีรีส์ 3 รุ่น = เหลือช่องว่าง 1 ช่อง (ต้องจัดใหม่) · ≤1050 แถวละ 2 ใบ (หมวด 15) */
+/* v10.9 แยกตามซีรีส์ (gen_series_cards · films.json "groups") · --n / data-n = จำนวนรุ่นในซีรีส์
+   v11.3 จอ ≥1251 ตาราง 5 ช่อง: CERAMIC 4 = เต็มแถว · METALIZE 2 + PRIME 3 = แถวเดียวกัน (การ์ดกว้างเท่ากันเพราะช่องว่างนอก/ในเท่ากัน)
+   ≤1250 ซีรีส์ละแถว (หมวด 15) · เพิ่ม/ลดรุ่นต้องจัดใหม่ ห้ามเหลือใบเดียวในแถว */
 .series-groups {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 56px 24px;
 }
 .series-group {
   grid-column: span var(--n, 4);
   min-width: 0;
+}
+.series-group[data-n="4"] {
+  grid-column: 1 / -1;
 }
 .series-group-head {
   display: flex;
@@ -3250,16 +3253,33 @@ dialog h3 {
 }
 
 /* /films.html (v8.0) — responsive ตามไฟล์ต้นแบบ (ต้นแบบใช้ 1150 / 950 / 600 → ย้ายมาเบรกพอยต์ของเว็บนี้ 1050 / 760) */
-@media (max-width: 1050px) {
-  .series-groups {               /* v10.9 ซีรีส์ละแถว · การ์ดแถวละ 2 ใบ (CERAMIC 2+2 · TITANIUM 2) — 1051 ยังได้ 4 ใบ กว้างใบละ ~213px ปุ่มสองปุ่มยังอยู่แถวเดียว */
+@media (max-width: 1250px) {
+  .series-groups {               /* v11.3 ซีรีส์ละแถว (5 ใบต่อแถวแคบเกินสำหรับปุ่มสองปุ่ม) */
     grid-template-columns: minmax(0, 1fr);
     gap: 48px;
   }
-  .series-group {
+  .series-group,
+  .series-group[data-n="4"] {
     grid-column: auto;
   }
-  .series-grid {
+}
+@media (max-width: 1050px) {
+  .series-grid {                 /* v10.9 การ์ดแถวละ 2 ใบ (CERAMIC 2+2 · METALIZE 2) · v11.3 PRIME 3 ใบแถวเดียว */
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .series-group[data-n="3"] .series-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .series-group[data-n="3"] .series-grid {   /* v11.3 มือถือ 2 ใบ + ใบที่สามเต็มแถว */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .series-group[data-n="3"] .series-card:last-child {
+    grid-column: 1 / -1;
+  }
+  .series-group[data-n="3"] .series-card:last-child .card-photo {
+    aspect-ratio: 1.6;
   }
 }
 @media (max-width: 1050px) {
@@ -3342,7 +3362,7 @@ dialog h3 {
     font-size: 19px;
   }
   .series-grid {
-    gap: 24px 14px;              /* v10.9 แถวละ 2 ใบจากบล็อก ≤1250 — CERAMIC 2+2 · TITANIUM 2 */
+    gap: 24px 14px;              /* v10.9 แถวละ 2 ใบ — CERAMIC 2+2 · METALIZE 2 · PRIME 2+1 เต็มแถว (v11.3) */
   }
   .card-photo {
     aspect-ratio: .9;
