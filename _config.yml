@@ -12,3 +12,5 @@ exclude:
   - assets/README.md
   - assets/Brochure/README.md
   - vendor/README.md
+  # v11.9 โบรชัวร์ PDF ปี 2024 — สเปก/ราคาเลิกใช้แล้ว (ปก cover-*.jpg ยังใช้ในหน้ารุ่น)
+  - assets/Brochure/*.pdf
