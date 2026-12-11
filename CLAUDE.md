@@ -33,7 +33,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 export PYTHONIOENCODING=utf-8                  # stdout ของเครื่องนี้เป็น cp1252 พิมพ์ไทยไม่ได้ (PowerShell: $env:PYTHONIOENCODING='utf-8')
 python -m http.server 8000                     # เปิด http://localhost:8000/ (file:// ไม่รองรับ)
 python tools/build.py --check                  # ต้องได้ "ต่าง 0 ไฟล์" — ไฟล์ที่สร้างตรงกับ data/ และบล็อกร่วมครบทุกหน้า
-python tools/format_css.py --check style.css   # จัดรูปแบบ CSS ได้โดยความหมายไม่เปลี่ยน
+python tools/format_css.py --check style.css   # ตรวจว่าจัดรูปแบบ CSS แล้วความหมายไม่เปลี่ยน — ไม่มี --check = เขียนทับไฟล์ · ห้ามรันกับ merge.css (จัดใหม่ทั้งไฟล์)
 node --check app.js                            # ไวยากรณ์ JS
 ```
 
@@ -88,6 +88,7 @@ node --check app.js                            # ไวยากรณ์ JS
 
 - **เว็บจริง `https://finnix-film.com/`** — GitHub Pages แบบ legacy (deploy from branch `main` / root · ไม่มี workflow ใน repo) · ดูสถานะที่แท็บ Actions · **ห้ามลบ/แก้ `CNAME`** ไม่งั้นโดเมนหลุด · "Enforce HTTPS" ยังไม่เปิด (http:// ไม่ redirect)
 - **repo เป็น public ทุกไฟล์อ่านได้บน github.com — อย่าใส่ของลับ** · `_config.yml` `exclude` เอกสาร/ตัวสร้าง/ข้อมูลดิบไม่ให้เป็นหน้าเว็บ: เพิ่มไฟล์ `.md` หรือโฟลเดอร์เอกสารใหม่ต้องเพิ่มชื่อที่นั่น (ยกเว้นที่ขึ้นต้นด้วย `.` หรือ `_`) · YAML พัง = Pages build ล้ม เว็บค้างรุ่นเก่า · ย้ายไปเซิร์ฟเวอร์อื่นอย่าอัปทั้งโฟลเดอร์
+- **`git fetch` ก่อน push ทุกครั้ง** — ผู้สั่งงาน commit จากหน้าเว็บ GitHub เองด้วย (เช่น `CNAME`) · ถูก reject ให้ `git rebase origin/main` **ห้าม force** · เครื่องนี้ไม่มี `gh`
 - push ก้อนใหญ่เกิน ~2 MB มักล้ม (HTTP 408) — แยก commit แล้ว `git push origin <sha>:main` ทีละอัน
 - **`.gitattributes` บังคับ LF** — สคริปต์ต้องเขียนไฟล์ด้วย `newline='\n'` · ตรวจด้วย `git ls-files --eol` (ต้องเป็น `w/lf` · ยกเว้นไฟล์ skill ใน `.claude/` ที่เป็น `w/crlf` ได้)
 - **heredoc ของ Git Bash ยุบ `\\` เหลือ `\`** (พาธ Windows กลายเป็น tab) — เขียนสคริปต์ลงไฟล์ใน scratchpad แล้วค่อยรัน · Git Bash แปลงอาร์กิวเมนต์ที่ขึ้นต้นด้วย `/` เป็นพาธ Windows — ใส่ `MSYS_NO_PATHCONV=1`
