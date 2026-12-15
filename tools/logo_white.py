@@ -12,8 +12,8 @@
 import subprocess
 from pathlib import Path
 
-# v11.5 รุ่นที่ผู้สั่งงานส่งโลโก้พื้นมืดมาเอง — ข้าม ไม่สร้างทับ
-HAND_MADE = {'crystalize', 'titanium', 'extra-clear', 'ceramic', 'ceramic-plus', 'uv-guard'}
+# v11.5 รุ่นที่ผู้สั่งงานส่งโลโก้พื้นมืดมาเอง — ข้าม ไม่สร้างทับ (v11.11 เพิ่ม SUPREME)
+HAND_MADE = {'crystalize', 'titanium', 'extra-clear', 'ceramic', 'ceramic-plus', 'uv-guard', 'supreme'}
 
 SERIES = Path(__file__).resolve().parent.parent / 'assets' / 'series'
 

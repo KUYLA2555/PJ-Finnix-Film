@@ -122,7 +122,7 @@ SERIES_PHOTO = {
     'crystalize': ('/assets/sedan.jpg', '100% center'),
     'extra-clear': ('/assets/glass.jpg', '70% center'),
     'uv-guard': ('/assets/hero.jpg', '30% center'),     # ต้นแบบใช้ glass.png ซ้ำกับใบ 04 — เปลี่ยนให้ 5 ใบไม่ซ้ำกัน
-    # v11.0 ซีรีส์ PRIME — ภาพใหญ่หัวหน้ารุ่น + การ์ดทางเลือก · การ์ด /films.html ของ SUPREME ใช้ภาพนี้ไปก่อน (v11.6 อีกสองรุ่นได้ภาพแล้ว) · ได้ภาพแล้วใส่ card-<id>.jpg + เพิ่ม id ใน SERIES_CARD
+    # v11.0 ซีรีส์ PRIME — ภาพใหญ่หัวหน้ารุ่น + การ์ดทางเลือก · การ์ด /films.html ใช้ SERIES_CARD ข้างล่าง (ครบทุกรุ่นตั้งแต่ v11.11)
     'ceramic-black': ('/assets/car.jpg', '20% center'),
     'shield': ('/assets/glass.jpg', '15% center'),
     'supreme': ('/assets/sedan.jpg', '40% center'),   # v11.3
@@ -130,7 +130,7 @@ SERIES_PHOTO = {
 # v9.2 ภาพการ์ดที่ /films.html — ภาพรถรายซีรีส์ที่ผู้สั่งงานส่งมา (โฟลเดอร์ PICWeb · ย่อเป็น 880px · ต้นฉบับอยู่ในคลัง) · ภาพจัตุรัสบนการ์ดแนวนอน → เลื่อนกรอบลงให้เห็นตัวรถ
 #   ภาพใหญ่หัวหน้ารุ่นกับการ์ดทางเลือกในหน้ารุ่นยังใช้ SERIES_PHOTO · ซีรีส์ที่ไม่อยู่ในนี้ใช้ SERIES_PHOTO แทน
 SERIES_CARD = {sid: (f'/assets/series/card-{sid}.jpg', 'center 75%')
-               for sid in ('titanium', 'ceramic', 'ceramic-plus', 'crystalize', 'extra-clear', 'uv-guard', 'ceramic-black', 'shield')}   # v11.6 เพิ่ม PRIME 2 รุ่น (SUPREME ยังไม่มีภาพ)
+               for sid in ('titanium', 'ceramic', 'ceramic-plus', 'crystalize', 'extra-clear', 'uv-guard', 'ceramic-black', 'shield', 'supreme')}   # v11.6 เพิ่ม PRIME 2 รุ่น · v11.11 SUPREME (ครบ 9)
 
 # ความต้องการ → ซีรีส์ ยังเป็นร่างที่คำนวณจากตัวเลข (ดู need_rank ข้างล่าง)
 # บริษัทยืนยันแล้วเปลี่ยนเป็น True — ข้อความ "ยังรอบริษัทยืนยัน" บนหน้าเว็บจะหายไป
@@ -151,7 +151,7 @@ NEED_PHOTO = {
 }
 
 # โลโก้ — logo-finnix-web.png คือโลโก้บริษัท (817x96 พื้นใส) · โลโก้ซีรีส์ครอบจาก finnix-*.png (ต้นฉบับอยู่ในคลัง) ให้ชิดตัวอักษร
-#   ซีรีส์ที่ยังไม่มีไฟล์โลโก้ขึ้นชื่อเป็นตัวหนังสือแทน — วางไฟล์ตามชื่อนี้แล้ว build ใหม่ โลโก้ขึ้นเอง (v9.1–9.2 CERAMIC PLUS · v9.3 ได้ไฟล์แล้ว ครบ 6)
+#   ซีรีส์ที่ยังไม่มีไฟล์โลโก้ขึ้นชื่อเป็นตัวหนังสือแทน — วางไฟล์ตามชื่อนี้แล้ว build ใหม่ โลโก้ขึ้นเอง (v11.11 มีครบ 9 รุ่นแล้ว)
 LOGO_SERIES = '/assets/series/logo-{id}.png'
 # v9.4 ฉบับพื้นมืด (ดำ → ขาว · สีแบรนด์คงเดิม) สำหรับกระจกดำบนการ์ด /films.html — สร้างจากไฟล์ข้างบนด้วย python tools/logo_white.py
 #   เปลี่ยนโลโก้ซีรีส์แล้วต้องรันสคริปต์นั้นใหม่ก่อน build · ไม่มีไฟล์ = ชื่อตัวหนังสือสีขาว
@@ -899,7 +899,7 @@ def series_card(x, i):
     src, pos = SERIES_CARD.get(x['id'], SERIES_PHOTO[x['id']])
     logo = f'<span class="card-logo" aria-hidden="true">{series_logo(x["id"], x["name"], white=True)}</span>'
     missing = pending(series_var(x) + '_SPEC')   # v9.1 รุ่นที่ยังไม่มีตัวเลข
-    # v11.3 ผู้สั่งงานสั่ง: ทุกใบใช้ "ราคาเต็มคัน เริ่มต้นที่ X บาท" · X = ราคาต่ำสุดของรุ่น (กระบะ) · ยังไม่ยืนยันราคา = รอข้อมูล (data-var PRICE_<รุ่น>)
+    # v11.3 ผู้สั่งงานสั่ง: ทุกใบใช้ "ราคาเต็มคัน เริ่มต้นที่ X บาท" · X = ราคาต่ำสุดของรุ่น (v11.10 เก๋งเล็ก · PRIME กระบะ) · ยังไม่ยืนยันราคา = รอข้อมูล (data-var PRICE_<รุ่น>)
     if x['price'] and x['priceOnCard']:
         amount = f'<b>{min(p["full"] for p in x["price"].values()):,}</b> บาท'
     else:

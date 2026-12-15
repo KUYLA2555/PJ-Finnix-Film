@@ -38,29 +38,23 @@ window.FINNIX = {
     }
    ],
    "price": {
-    "pickup2": {
-     "full": 9900
-    },
-    "pickup4": {
-     "full": 10400
-    },
     "sedanS": {
-     "full": 10900
+     "full": 21800
     },
     "sedanL": {
-     "full": 11700
+     "full": 23400
     },
     "suvS": {
-     "full": 12200
+     "full": 24400
     },
     "suvL": {
-     "full": 12800
+     "full": 25600
     },
     "mpv": {
-     "full": 13400
+     "full": 26800
     },
     "van": {
-     "full": 14000
+     "full": 28000
     }
    },
    "priceOnCard": true,
@@ -71,7 +65,7 @@ window.FINNIX = {
    "group": "CERAMIC",
    "code": "CM",
    "name": "CERAMIC PLUS",
-   "th": "ฟินนิกซ์ เซรามิค พลัส ฟิล์ม",
+   "th": "ฟินนิกซ์ เซรามิค พลัส",
    "badge": "CERAMIC PLUS SERIES",
    "tag": null,
    "feature": null,
@@ -103,29 +97,23 @@ window.FINNIX = {
     }
    ],
    "price": {
-    "pickup2": {
-     "full": 7000
-    },
-    "pickup4": {
-     "full": 7500
-    },
     "sedanS": {
-     "full": 7900
+     "full": 15800
     },
     "sedanL": {
-     "full": 8600
+     "full": 17200
     },
     "suvS": {
-     "full": 8900
+     "full": 17800
     },
     "suvL": {
-     "full": 9200
+     "full": 18400
     },
     "mpv": {
-     "full": 9400
+     "full": 18800
     },
     "van": {
-     "full": 10500
+     "full": 21000
     }
    },
    "priceOnCard": true,
@@ -136,7 +124,7 @@ window.FINNIX = {
    "group": "CERAMIC",
    "code": "CM",
    "name": "CERAMIC",
-   "th": "ฟินนิกซ์ เซรามิค ฟิล์ม",
+   "th": "ฟินนิกซ์ เซรามิค",
    "badge": "CERAMIC SERIES",
    "tag": "ใส เคลียร์ ชัด",
    "feature": {
@@ -174,29 +162,23 @@ window.FINNIX = {
     }
    ],
    "price": {
-    "pickup2": {
-     "full": 5100
-    },
-    "pickup4": {
-     "full": 5500
-    },
     "sedanS": {
-     "full": 5900
+     "full": 11800
     },
     "sedanL": {
-     "full": 6600
+     "full": 13200
     },
     "suvS": {
-     "full": 7000
+     "full": 14000
     },
     "suvL": {
-     "full": 7500
+     "full": 15000
     },
     "mpv": {
-     "full": 8000
+     "full": 16000
     },
     "van": {
-     "full": 8500
+     "full": 17000
     }
    },
    "priceOnCard": true,
@@ -207,7 +189,7 @@ window.FINNIX = {
    "group": "CERAMIC",
    "code": "SM",
    "name": "UV GUARD",
-   "th": "ฟินนิกซ์ ยูวีการ์ด เซรามิค ฟิล์ม",
+   "th": "ฟินนิกซ์ ยูวีการ์ด เซรามิค",
    "badge": "UV GUARD SERIES",
    "tag": "ใส เคลียร์ ชัด",
    "feature": {
@@ -245,29 +227,23 @@ window.FINNIX = {
     }
    ],
    "price": {
-    "pickup2": {
-     "full": 4300
-    },
-    "pickup4": {
-     "full": 4600
-    },
     "sedanS": {
-     "full": 4900
+     "full": 9800
     },
     "sedanL": {
-     "full": 5600
+     "full": 11200
     },
     "suvS": {
-     "full": 6000
+     "full": 12000
     },
     "suvL": {
-     "full": 6500
+     "full": 13000
     },
     "mpv": {
-     "full": 7000
+     "full": 14000
     },
     "van": {
-     "full": 7900
+     "full": 15800
     }
    },
    "priceOnCard": true,
@@ -278,7 +254,7 @@ window.FINNIX = {
    "group": "METALIZE",
    "code": "SY",
    "name": "TITANIUM",
-   "th": "ฟินนิกซ์ ไทเทเนียม ฟิล์ม",
+   "th": "ฟินนิกซ์ ไทเทเนียม",
    "badge": "TITANIUM",
    "tag": "สุดยอดฟิล์มชั้นนำ เทคโนโลยีระดับโลก",
    "feature": {
@@ -316,29 +292,23 @@ window.FINNIX = {
     }
    ],
    "price": {
-    "pickup2": {
-     "full": 15000
-    },
-    "pickup4": {
-     "full": 16000
-    },
     "sedanS": {
-     "full": 16900
+     "full": 33800
     },
     "sedanL": {
-     "full": 17900
+     "full": 35800
     },
     "suvS": {
-     "full": 18900
+     "full": 37800
     },
     "suvL": {
-     "full": 19900
+     "full": 39800
     },
     "mpv": {
-     "full": 20900
+     "full": 41800
     },
     "van": {
-     "full": 21900
+     "full": 43800
     }
    },
    "priceOnCard": true,
@@ -349,7 +319,7 @@ window.FINNIX = {
    "group": "METALIZE",
    "code": "CT",
    "name": "CRYSTALIZE",
-   "th": "ฟินนิกซ์ คริสตัลไลซ์ ฟิล์ม",
+   "th": "ฟินนิกซ์ คริสตัลไลซ์",
    "badge": "CRYSTALIZE SERIES",
    "tag": "ฟิล์มกรองแสงใส แต่กันความร้อนได้สูง",
    "feature": {
@@ -387,29 +357,23 @@ window.FINNIX = {
     }
    ],
    "price": {
-    "pickup2": {
-     "full": 25000
-    },
-    "pickup4": {
-     "full": 26000
-    },
     "sedanS": {
-     "full": 26900
+     "full": 53800
     },
     "sedanL": {
-     "full": 27900
+     "full": 55800
     },
     "suvS": {
-     "full": 28900
+     "full": 57800
     },
     "suvL": {
-     "full": 29900
+     "full": 59800
     },
     "mpv": {
-     "full": 30900
+     "full": 61800
     },
     "van": {
-     "full": 31900
+     "full": 63800
     }
    },
    "priceOnCard": true,
@@ -420,7 +384,7 @@ window.FINNIX = {
    "group": "PRIME",
    "code": "KCM",
    "name": "CERAMIC BLACK",
-   "th": "ฟินนิกซ์ เซรามิค แบล็ค ฟิล์ม",
+   "th": "ฟินนิกซ์ เซรามิค แบล็ค",
    "badge": "CERAMIC BLACK SERIES",
    "tag": null,
    "feature": null,
@@ -476,7 +440,7 @@ window.FINNIX = {
    "group": "PRIME",
    "code": "UCM",
    "name": "SHIELD",
-   "th": "ฟินนิกซ์ ชิลด์ ฟิล์ม",
+   "th": "ฟินนิกซ์ ชิลด์",
    "badge": "SHIELD SERIES",
    "tag": null,
    "feature": null,
