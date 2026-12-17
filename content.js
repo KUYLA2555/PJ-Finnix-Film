@@ -38,6 +38,12 @@ window.FINNIX = {
     }
    ],
    "price": {
+    "pickup2": {
+     "full": 19800
+    },
+    "pickup4": {
+     "full": 20800
+    },
     "sedanS": {
      "full": 21800
     },
@@ -63,7 +69,7 @@ window.FINNIX = {
   {
    "id": "ceramic-plus",
    "group": "CERAMIC",
-   "code": "CM",
+   "code": "CM+",
    "name": "CERAMIC PLUS",
    "th": "ฟินนิกซ์ เซรามิค พลัส",
    "badge": "CERAMIC PLUS SERIES",
@@ -78,25 +84,31 @@ window.FINNIX = {
    "uv": "99%",
    "variants": [
     {
-     "code": "CM35",
+     "code": "CM+35",
      "darkness": null,
      "heat": 59,
      "vlt": 35
     },
     {
-     "code": "CM15",
+     "code": "CM+15",
      "darkness": null,
      "heat": 64,
      "vlt": 18
     },
     {
-     "code": "CM05",
+     "code": "CM+05",
      "darkness": null,
      "heat": 66,
      "vlt": 8
     }
    ],
    "price": {
+    "pickup2": {
+     "full": 14000
+    },
+    "pickup4": {
+     "full": 15000
+    },
     "sedanS": {
      "full": 15800
     },
@@ -162,6 +174,12 @@ window.FINNIX = {
     }
    ],
    "price": {
+    "pickup2": {
+     "full": 10200
+    },
+    "pickup4": {
+     "full": 11000
+    },
     "sedanS": {
      "full": 11800
     },
@@ -227,6 +245,12 @@ window.FINNIX = {
     }
    ],
    "price": {
+    "pickup2": {
+     "full": 8600
+    },
+    "pickup4": {
+     "full": 9200
+    },
     "sedanS": {
      "full": 9800
     },
@@ -292,6 +316,12 @@ window.FINNIX = {
     }
    ],
    "price": {
+    "pickup2": {
+     "full": 30000
+    },
+    "pickup4": {
+     "full": 32000
+    },
     "sedanS": {
      "full": 33800
     },
@@ -357,6 +387,12 @@ window.FINNIX = {
     }
    ],
    "price": {
+    "pickup2": {
+     "full": 50000
+    },
+    "pickup4": {
+     "full": 52000
+    },
     "sedanS": {
      "full": 53800
     },
@@ -496,7 +532,7 @@ window.FINNIX = {
    "group": "PRIME",
    "code": "SSR",
    "name": "SUPREME",
-   "th": null,
+   "th": "ฟินนิกซ์ ซูพรีม",
    "badge": "SUPREME SERIES",
    "tag": null,
    "feature": null,
@@ -550,116 +586,64 @@ window.FINNIX = {
  ],
  "dealers": [
   {
-   "id": "fnx-bkk-001",
-   "name": "ฟินนิกซ์ เซ็นเตอร์ ลาดพร้าว",
-   "tier": "center",
-   "address": "999/1 ถ.ลาดพร้าว แขวงจอมพล เขตจตุจักร กรุงเทพฯ 10900",
+   "id": "fnx-hq",
+   "name": "ฟินนิกซ์ ฟิล์ม สำนักงานใหญ่ (บางแค)",
+   "address": "1177 ซอย 2 แขวงบางแคเหนือ เขตบางแค กรุงเทพฯ 10160",
    "province": "กรุงเทพมหานคร",
-   "phone": null,
-   "lat": 13.8161,
-   "lng": 100.5606,
-   "hours": "จ-ส 09:00-18:00",
-   "placeholder": true
-  },
-  {
-   "id": "fnx-bkk-002",
-   "name": "พระราม 2 ออโต้ฟิล์ม",
-   "tier": "automotive",
-   "address": "88 ถ.พระราม 2 แขวงแสมดำ เขตบางขุนเทียน กรุงเทพฯ 10150",
-   "province": "กรุงเทพมหานคร",
-   "phone": null,
-   "lat": 13.6608,
-   "lng": 100.4419,
-   "hours": "ทุกวัน 09:00-19:00",
-   "placeholder": true
-  },
-  {
-   "id": "fnx-nbi-001",
-   "name": "นนท์ฟิล์ม แคราย",
-   "tier": "sub",
-   "address": "55/7 ถ.ติวานนท์ ต.บางกระสอ อ.เมือง จ.นนทบุรี 11000",
-   "province": "นนทบุรี",
-   "phone": null,
-   "lat": 13.8622,
-   "lng": 100.5218,
-   "hours": "จ-ส 08:30-18:00",
-   "placeholder": true
-  },
-  {
-   "id": "fnx-cnx-001",
-   "name": "เชียงใหม่ คาร์ฟิล์ม",
-   "tier": "center",
-   "address": "285 ถ.มหิดล ต.ป่าแดด อ.เมือง จ.เชียงใหม่ 50100",
-   "province": "เชียงใหม่",
-   "phone": null,
-   "lat": 18.7654,
-   "lng": 98.9876,
-   "hours": "จ-ส 09:00-18:00",
-   "placeholder": true
-  },
-  {
-   "id": "fnx-plk-001",
-   "name": "พิษณุโลก ฟิล์มเฮาส์",
-   "tier": "sub",
-   "address": "12 ถ.มิตรภาพ ต.ในเมือง อ.เมือง จ.พิษณุโลก 65000",
-   "province": "พิษณุโลก",
-   "phone": null,
-   "lat": 16.8211,
-   "lng": 100.2659,
-   "hours": "จ-ส 09:00-18:00",
-   "placeholder": true
-  },
-  {
-   "id": "fnx-kkn-001",
-   "name": "ขอนแก่น พรีเมียมฟิล์ม",
-   "tier": "automotive",
-   "address": "171 ถ.มิตรภาพ ต.ในเมือง อ.เมือง จ.ขอนแก่น 40000",
-   "province": "ขอนแก่น",
-   "phone": null,
-   "lat": 16.4322,
-   "lng": 102.8236,
-   "hours": "ทุกวัน 08:30-18:30",
-   "placeholder": true
-  },
-  {
-   "id": "fnx-cbi-001",
-   "name": "ชลบุรี ออโต้ชิลด์",
-   "tier": "automotive",
-   "address": "39/4 ถ.สุขุมวิท ต.บ้านสวน อ.เมือง จ.ชลบุรี 20000",
-   "province": "ชลบุรี",
-   "phone": null,
-   "lat": 13.3611,
-   "lng": 100.9847,
-   "hours": "จ-ส 09:00-18:00",
-   "placeholder": true
-  },
-  {
-   "id": "fnx-hkt-001",
-   "name": "ภูเก็ต ซันบล็อกฟิล์ม",
-   "tier": "sub",
-   "address": "77 ถ.เทพกระษัตรี ต.รัษฎา อ.เมือง จ.ภูเก็ต 83000",
-   "province": "ภูเก็ต",
-   "phone": null,
-   "lat": 7.8906,
-   "lng": 98.3984,
-   "hours": "จ-ส 09:00-18:00",
-   "placeholder": true
-  },
-  {
-   "id": "fnx-ska-001",
-   "name": "หาดใหญ่ ฟิล์มโปร",
-   "tier": "sub",
-   "address": "246 ถ.กาญจนวนิช ต.หาดใหญ่ อ.หาดใหญ่ จ.สงขลา 90110",
-   "province": "สงขลา",
-   "phone": null,
-   "lat": 7.0086,
-   "lng": 100.4747,
-   "hours": "จ-ส 09:00-18:00",
-   "placeholder": true
+   "phone": "0922760563",
+   "lat": 13.7142231,
+   "lng": 100.4052747,
+   "hours": "09:00–18:00 น.",
+   "mapUrl": "https://www.google.com/maps?cid=15060098493955965540"
   }
  ]
 };
 window.FINNIX_JOURNEY = {
+ "homeFilms": {
+  "city": [
+   "uv-guard",
+   "ceramic",
+   "ceramic-plus",
+   "extra-clear",
+   "titanium",
+   "crystalize",
+   "shield",
+   "supreme"
+  ],
+  "road": [
+   "uv-guard",
+   "ceramic-plus",
+   "extra-clear",
+   "titanium",
+   "crystalize",
+   "shield",
+   "supreme"
+  ],
+  "family": [
+   "uv-guard",
+   "ceramic-plus",
+   "extra-clear",
+   "titanium",
+   "crystalize",
+   "shield",
+   "supreme"
+  ],
+  "privacy": [
+   "ceramic-black",
+   "uv-guard",
+   "ceramic",
+   "ceramic-plus",
+   "extra-clear",
+   "shield",
+   "supreme"
+  ],
+  "balanced": [
+   "ceramic-plus",
+   "extra-clear",
+   "titanium",
+   "supreme"
+  ]
+ },
  "heroFilm": "ceramic",
  "needToFilm": {
   "heat": "titanium",

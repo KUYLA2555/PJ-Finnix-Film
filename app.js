@@ -13,7 +13,7 @@
      4. /films.html      — แนะนำซีรีส์ตาม ?need= + สลับความต้องการในหน้า · ปุ่มหยุดภาพ (v8.5 เลิกหน้าต่างรายละเอียด)
      5. ท้ายทุกหน้า       — หาร้าน + เพื่อนร่วมทาง: ค้นหาร้านบนแผนที่ (v8.8 โหลดเมื่อกดเปิด/ค้นหา · v10.0 ย้ายจากส่วนที่ 3 · เดิม /try.html)
      6. (ว่าง)           — เดิมเครื่องคำนวณราคา /films.html#price (ลบแล้ว v10.0)
-     7. /dealers.html    — ค้นหาร้าน + ชิปจังหวัด + รายชื่อในกล่องเลื่อน + แผนที่ (โหลดเมื่อกดเปิด)
+     7. /dealers.html    — ค้นหาร้าน + ชิปจังหวัด + รายชื่อในกล่องเลื่อน + แผนที่หมุดทุกร้าน (v11.17 Leaflet)
      8. ผลงาน           — /works.html กรองตามซีรีส์ · แสดงทีละ 12 (มือถือ 6 · v10.5) · หน้ารุ่น "รถที่ติด" ทีละแถว (v10.6) · ปุ่มเลื่อนภาพผลงาน (v10.4)
      9. ลูกเล่นตอนเลื่อนถึง — แผนภาพแสง (หน้าแรก) · v8.8 ขั้นตอนของ /experience.html ลบไปพร้อมหน้า
     10. (ว่าง)          — เดิม /faq.html (ลบแล้ว v8.4)
@@ -208,12 +208,12 @@ if ($("#tint-range")) {
   }
 }
 
-// หน้าต่างรายละเอียด — การ์ดความต้องการ (data-guide) · รายชื่อซีรีส์มาจาก content.js
+// หน้าต่างรายละเอียด — การ์ดความต้องการ (data-guide) · v11.13 ขึ้นเฉพาะรุ่นของการ์ดนั้น (data-films → HOME_FILMS ใน build.py)
 if ($("#detail")) {
   const dialog = $("#detail");
   let lastFocus;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const filmLinks = () => '<div class="film-grid">' + data.series.map((s) =>
+  const filmLinks = (card) => '<div class="film-grid">' + (config.homeFilms[card] || []).map(seriesById).map((s) =>
     `<a href="${ROOT}films/${esc(s.id)}.html"><strong>${esc(s.name)}</strong><small>${esc(s.th)}</small></a>`).join("") + "</div>";
   const openDetail = (markup) => {
     lastFocus = document.activeElement;
@@ -234,7 +234,7 @@ if ($("#detail")) {
   });
   $$("[data-need]").forEach((btn) => btn.addEventListener("click", () => openDetail(
     `<div class="dialog-eyebrow">YOUR LIFE / YOUR FINNIX</div><h2>${esc(btn.dataset.need)}</h2><p>${esc(btn.dataset.guide)}</p>` +
-    '<h3>รุ่นที่คุณสำรวจต่อได้</h3><p class="small">เลือกจากเฉดและสเปกจริงของแต่ละรุ่น เพื่อให้เหมาะกับคุณ</p>' + filmLinks())));
+    '<h3>รุ่นที่คุณสำรวจต่อได้</h3><p class="small">เลือกจากเฉดและสเปกจริงของแต่ละรุ่น เพื่อให้เหมาะกับคุณ</p>' + filmLinks(btn.dataset.films))));
 }
 
 /* --------------------------------------------------------------------------
@@ -390,49 +390,96 @@ if ($("#ff-form")) {
 
 /* --------------------------------------------------------------------------
    7. /dealers.html — ค้นหาร้าน (ชื่อ จังหวัด ที่อยู่) + ใช้ตำแหน่งปัจจุบัน + แผนที่ Google (v8.3 ตามไฟล์ต้นแบบ dealers.html)
-      v8.4 แสดงทุกร้านในกล่องเลื่อนขึ้นลง (เลิกปุ่ม "แสดงเพิ่ม" ตามคำสั่ง) · ร้านสมมติไม่มีเบอร์ (build.py ไม่ส่ง) → ขึ้น "เบอร์โทร · รอข้อมูล" (data-var="DEALER_PHONE" · v8.8)
-      แผนที่เป็นภาพประกอบก่อน — โหลด Google Maps (iframe) เมื่อกด "เปิดแผนที่" / "ดูบนแผนที่" เท่านั้น
-      ไม่มี JS = ไม่มีปุ่มเปิดแผนที่ (hidden) ใช้ลิงก์ "เปิด Google Maps" ใต้แผนที่แทน
+      v8.4 แสดงทุกร้านในกล่องเลื่อนขึ้นลง (เลิกปุ่ม "แสดงเพิ่ม" ตามคำสั่ง)
+      v11.15 ร้านจริงเท่านั้น
+      v11.17 แผนที่ Leaflet (vendor/leaflet.js) + ภาพแผนที่ OpenStreetMap — เปิดมาเห็นทั้งประเทศพร้อมหมุดทุกร้าน
+      กดร้าน/หมุด = เลื่อนไปที่หมุด · "ดูทั้งประเทศ" = กลับ · ไม่มี JS หรือโหลด Leaflet ไม่ได้ = ใช้ลิงก์ "เปิด Google Maps" แทน
    -------------------------------------------------------------------------- */
 if ($("#dealer-count")) {
   const telHref = (phone) => "tel:" + String(phone).replace(/[^+0-9]/g, "");
-  let matches = [];
-  let mapQuery = null;   // v8.8 null = ภาพรวมประเทศไทย (THAILAND_MAP) ไม่ปักจุด
-  let mapLatLng = null;
 
-  const mapSrc = () => !mapQuery ? THAILAND_MAP : "https://maps.google.com/maps?q=" + encodeURIComponent(mapQuery) +
-    (mapLatLng ? "&ll=" + encodeURIComponent(mapLatLng) + "&z=13" : "") + "&output=embed";
+  const THAILAND = [[5.6, 97.3], [20.5, 105.7]];
+  let map = null;
+  const pins = new Map();   // id ร้าน → หมุด
 
-  const closeMap = () => {
-    $("#map-live").replaceChildren();
-    $("#map-live").hidden = true;
+  const pinLabel = (pin, d, always) => {
+    const name = document.createElement("span");
+    name.textContent = d.name;
+    pin.unbindTooltip().bindTooltip(name, { permanent: always, direction: "top", offset: [0, -40], className: "dl-pin-label" });
   };
-  const openMap = () => {
-    const frame = document.createElement("iframe");
-    frame.title = "แผนที่ " + $("#map-title").textContent;
-    frame.referrerPolicy = "strict-origin-when-cross-origin";   // v9.9 ส่งแค่โดเมน ไม่ส่ง URL หน้าเต็มให้ Google (ตรงกับ meta referrer ของเว็บ)
-    frame.src = mapSrc();
-    const close = document.createElement("button");
-    close.type = "button";
-    close.className = "dl-map-close";
-    close.textContent = "ปิดแผนที่ ×";
-    close.addEventListener("click", () => {
-      closeMap();
-      $("#load-map").focus();
-    });
-    $("#map-live").replaceChildren(frame, close);
+  if (window.L) {
     $("#map-live").hidden = false;
-  };
+    map = L.map("map-live", { zoomSnap: .25, minZoom: 4, scrollWheelZoom: false });
+    map.attributionControl.setPrefix(false);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',   // สัญญาของ OSM บังคับให้มีเครดิต
+    }).addTo(map);
+    map.zoomControl.getContainer().querySelectorAll("a").forEach((a, i) => {
+      a.title = i ? "ซูมออก" : "ซูมเข้า";
+      a.setAttribute("aria-label", a.title);
+    });
+    // ล้อเมาส์ซูมได้หลังคลิกแผนที่แล้วเท่านั้น — ไม่งั้นเลื่อนหน้าผ่านแล้วติดแผนที่
+    map.on("focus", () => map.scrollWheelZoom.enable());
+    map.on("blur", () => map.scrollWheelZoom.disable());
+    const icon = L.divIcon({
+      className: "dl-marker",
+      iconSize: [32, 42],
+      iconAnchor: [16, 41],
+      html: '<svg viewBox="0 0 32 42" aria-hidden="true"><path d="M16 1C7.7 1 1 7.6 1 15.8 1 27 16 41 16 41s15-14 15-25.2C31 7.6 24.3 1 16 1Z"/><circle cx="16" cy="16" r="5.5"/></svg>',
+    });
+    map.fitBounds(THAILAND, { animate: false });
+    data.dealers.filter((d) => d.lat && d.lng).forEach((d) => {
+      const pin = L.marker([d.lat, d.lng], { icon }).addTo(map);
+      pin.getElement().setAttribute("aria-label", d.name);
+      pin.on("click", () => showOnMap(d));
+      pins.set(d.id, pin);
+    });
+    $("#map-all").addEventListener("click", () => showArea());
+  }
 
-  // ตั้งพื้นที่ของแผนที่ — ถ้าเปิดแผนที่อยู่แล้วก็โหลดพื้นที่ใหม่เลย · ยังไม่เปิดก็แค่เปลี่ยนป้ายกับลิงก์ Google Maps
-  const updateMap = (query, latLng, label) => {
-    mapQuery = query;
-    mapLatLng = latLng || null;
-    $("#map-title").textContent = label || query;
-    $("#map-heading").textContent = label || query;
-    $("#map-link").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(latLng || query || "Thailand");
-    const frame = $("#map-live iframe");
-    if (frame) frame.src = mapSrc();
+  // เน้นร้านที่เลือกทั้งในรายชื่อและบนหมุด · d = null คือไม่ได้เลือกร้านไหน
+  const markShown = (d) => {
+    $$("#dealer-results .dealer-card").forEach((card) => {
+      const on = Boolean(d) && card.dataset.id === d.id;
+      card.classList.toggle("is-shown", on);
+      card.querySelector(".dealer-pick")?.setAttribute("aria-pressed", String(on));
+    });
+    data.dealers.forEach((x) => {
+      const pin = pins.get(x.id);
+      if (!pin) return;
+      const on = Boolean(d) && x.id === d.id;
+      pinLabel(pin, x, on);
+      pin.getElement().classList.toggle("is-shown", on);
+      pin.setZIndexOffset(on ? 1000 : 0);
+    });
+  };
+  const showOnMap = (d) => {
+    if (!map || !pins.has(d.id)) return;
+    markShown(d);
+    $("#map-title").textContent = d.name;
+    $("#map-all").hidden = false;
+    $("#map-link").hidden = false;
+    $("#map-link").href = d.mapUrl || `https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lng}`;
+    if (reduced.matches) map.setView([d.lat, d.lng], 16, { animate: false });
+    else map.flyTo([d.lat, d.lng], 16, { duration: 1.8 });
+  };
+  // ภาพรวม: ไม่ส่งร้านมา = ทั้งประเทศ · ส่งหลายร้าน = พอดีกับหมุดกลุ่มนั้น
+  const showArea = (dealers, label) => {
+    if (!map) return;
+    markShown(null);
+    $("#map-title").textContent = label || "สาขาทั่วประเทศ";
+    $("#map-all").hidden = !dealers;
+    $("#map-link").hidden = true;
+    const area = dealers ? L.latLngBounds(dealers.map((d) => [d.lat, d.lng])) : THAILAND;
+    const options = { padding: dealers ? [50, 50] : [0, 0], maxZoom: 15 };
+    if (reduced.matches) map.fitBounds(area, { ...options, animate: false });
+    else map.flyToBounds(area, { ...options, duration: 1.4 });
+  };
+  // กดเลือกร้านจากรายชื่อ — ย้ายแผนที่แล้วเลื่อนหน้าให้เห็นแผนที่ (มือถือแผนที่อยู่ใต้รายชื่อ)
+  const pickDealer = (d) => {
+    showOnMap(d);
+    $("#map").scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth", block: "nearest" });
   };
 
   const action = (text, href) => {
@@ -449,32 +496,35 @@ if ($("#dealer-count")) {
     province.className = "dealer-province";
     province.textContent = d.province;
     const title = document.createElement("h3");
-    title.textContent = d.name;
+    const hasPin = pins.has(d.id);
+    card.dataset.id = d.id;
+    if (hasPin) {
+      // ปุ่มที่ชื่อร้าน — CSS ขยายพื้นที่กดเต็มการ์ด (.dealer-pick::after)
+      const pick = document.createElement("button");
+      pick.type = "button";
+      pick.className = "dealer-pick";
+      pick.textContent = d.name;
+      pick.addEventListener("click", () => pickDealer(d));
+      title.append(pick);
+    } else title.textContent = d.name;
     const address = document.createElement("p");
     address.textContent = d.address + (d.hours ? " · " + d.hours : "");
     const actions = document.createElement("div");
     actions.className = "dealer-actions";
     if (d.phone) actions.append(action("โทรหาร้าน", telHref(d.phone)));
-    else if (d.placeholder) {
-      const pending = document.createElement("span");
-      pending.className = "var";
-      pending.textContent = "เบอร์โทร · รอข้อมูล";   // v8.8 เดิมขึ้น {{DEALER_PHONE}}
-      pending.dataset.var = "DEALER_PHONE";
-      pending.title = "ร้านตัวอย่าง — ยังไม่มีเบอร์จริง";
-      actions.append(pending);
-    }
-    if (d.lat && d.lng) {
+    if (hasPin) {
       const onMap = action("ดูบนแผนที่ ↗", "#map");
       onMap.addEventListener("click", (e) => {
         e.preventDefault();
-        updateMap(d.name, `${d.lat},${d.lng}`, d.name);
-        openMap();
-        $("#map").scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth", block: "nearest" });
+        pickDealer(d);
       });
+      actions.append(onMap);
+    }
+    if (d.lat && d.lng) {
       const route = action("เส้นทาง", `https://www.google.com/maps/dir/?api=1&destination=${d.lat},${d.lng}`);
       route.target = "_blank";
       route.rel = "noopener noreferrer";
-      actions.append(onMap, route);
+      actions.append(route);
     }
     card.append(province, title, address, actions);
     return card;
@@ -482,7 +532,7 @@ if ($("#dealer-count")) {
 
   const renderDealers = (query) => {
     const q = query.toLowerCase();
-    matches = data.dealers.filter((d) => `${d.name} ${d.province} ${d.address}`.toLowerCase().includes(q));
+    const matches = data.dealers.filter((d) => `${d.name} ${d.province} ${d.address}`.toLowerCase().includes(q));
     $("#dealer-results").replaceChildren();
     $("#dealer-results").scrollTop = 0;
     $("#dealer-count").textContent = query
@@ -503,13 +553,15 @@ if ($("#dealer-count")) {
         empty.append(p);
       }
       $("#dealer-results").append(empty);
+      showArea();
       return;
     }
     $("#dealer-results").append(...matches.map(dealerCard));
+    const onMap = matches.filter((d) => pins.has(d.id));
+    if (!query || !onMap.length) showArea();
+    else if (onMap.length === 1) showOnMap(onMap[0]);
+    else showArea(onMap, query);
   };
-
-  $("#load-map").hidden = false;
-  $("#load-map").addEventListener("click", openMap);
 
   // v7.7 ชิปจังหวัด — สร้างจากจังหวัดที่มีร้านจริงใน dealers.json พร้อมจำนวนร้าน
   const setChip = (province) => $$("#dealer-chips button").forEach((b) =>
@@ -527,12 +579,11 @@ if ($("#dealer-count")) {
     b.addEventListener("click", () => {
       setChip(province);
       $("#dealer-query").value = province;
-      updateMap(province ? "FINNIX FILM " + province : null, null, province || "พื้นที่ที่คุณสะดวก");
       renderDealers(province);
     });
     return b;
   }));
-  $("#dealer-chips").hidden = false;
+  $("#dealer-chips").hidden = provinces.length < 2;   // v11.15 มีจังหวัดเดียวไม่ต้องเลือก
   setChip("");
 
   $("#dealer-form").addEventListener("submit", (e) => {
@@ -540,8 +591,13 @@ if ($("#dealer-count")) {
     const q = $("#dealer-query").value.trim();
     if (!q) return;
     setChip(provinces.includes(q) ? q : null);
-    updateMap("FINNIX FILM " + q, null, q);
     renderDealers(q);
+  });
+  // ล้างช่องค้นหา = กลับไปแสดงทุกร้าน
+  $("#dealer-query").addEventListener("input", (e) => {
+    if (e.target.value.trim()) return;
+    setChip("");
+    renderDealers("");
   });
 
   $("#locate").addEventListener("click", () => {
@@ -554,16 +610,16 @@ if ($("#dealer-count")) {
     $("#locate").disabled = true;
     navigator.geolocation.getCurrentPosition((pos) => {
       const { latitude, longitude } = pos.coords;
-      updateMap("FINNIX FILM", `${latitude},${longitude}`, "บริเวณตำแหน่งของคุณ");
-      // เรียงร้านจากใกล้ไปไกล แล้วแสดงร้านในจังหวัดที่ใกล้ที่สุด
+      // เรียงร้านจากใกล้ไปไกล แล้วแสดงร้านในจังหวัดที่ใกล้ที่สุด (คำนวณในเครื่องผู้ใช้ ไม่ส่งตำแหน่งออกไปไหน)
       const nearest = data.dealers
         .filter((d) => d.lat && d.lng)
         .sort((a, b) => Math.hypot(a.lat - latitude, a.lng - longitude) - Math.hypot(b.lat - latitude, b.lng - longitude))[0];
       if (nearest) {
         setChip(nearest.province);
         renderDealers(nearest.province);
+        showOnMap(nearest);
       }
-      status.textContent = "ตั้งแผนที่ใกล้ตำแหน่งของคุณแล้ว กด \"เปิดแผนที่\" เพื่อดู";
+      status.textContent = nearest ? "ร้านที่ใกล้คุณที่สุด: " + nearest.name : "ยังไม่มีร้านในรายการ";
       $("#locate").disabled = false;
     }, () => {
       status.textContent = "ไม่สามารถใช้ตำแหน่งได้ กรุณาพิมพ์จังหวัดหรือเขตแทน";

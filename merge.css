@@ -578,6 +578,9 @@ a.foot-icon:hover {
   padding: 6px 0;
   color: #e6eaeb;
 }
+.home-footer-contact .foot-line {   /* v11.12 มีลิงก์ LINE แล้วเป็น <a> — กฎข้างบนทำให้ไอคอนกับข้อความไม่อยู่แนวเดียวกัน */
+  display: flex;
+}
 .home-footer nav a:hover,
 .home-footer-contact a:hover {
   color: white;
@@ -616,6 +619,9 @@ a.foot-icon:hover {
   border-radius: 4px;
   color: var(--ink);
   text-decoration: none;
+}
+.film-grid a:last-child:nth-child(odd) {   /* v11.13 จำนวนรุ่นคี่ (7) — ใบสุดท้ายเต็มแถว ไม่เหลือใบเดียวครึ่งแถว */
+  grid-column: 1 / -1;
 }
 .film-grid a:hover {
   border-color: var(--red);
@@ -1063,7 +1069,7 @@ dialog h3 {
 
 
 /* 7. หน้ารุ่น films/<id>.html (v8.2 ตามไฟล์ต้นแบบ C:/Claude/ceramic.html · ฟอนต์/โทเคนของเว็บนี้ · เนื้อหาเดิม) ------
-   .sp-crumb → .sp-hero ภาพเต็มแถวพื้นมืด → .sp-overview โลโก้ ปก ค่าหลัก 6 ช่อง
+   .sp-crumb → .sp-hero ภาพเต็มแถวพื้นมืด → .sp-overview โลโก้ ค่าหลัก 6 ช่อง
    → .sp-spec ปุ่มเลือกรหัส + ตาราง → .sp-price กล่องคำนวณ + ตาราง → .sp-works รถที่ติดซีรีส์นี้ (v10.6) → .sp-alts · markup จาก series_page() · responsive อยู่ท้ายไฟล์ */
 
 .sp-crumb {
@@ -1155,12 +1161,12 @@ dialog h3 {
   color: var(--red-ink);
 }
 
-/* ภาพรวม — โลโก้ + ปกโบรชัวร์ซ้าย · ค่าหลัก 6 ช่องขวา */
+/* ภาพรวม — โลโก้ + รหัสซ้าย · ค่าหลัก 6 ช่องขวา (v11.13 เอาปกโบรชัวร์ออก) */
 .sp-overview {
   display: grid;
   grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
   gap: 70px;
-  align-items: center;   /* ปกโบรชัวร์สูงกว่าค่าหลัก — วางค่าหลักกลางแนวตั้ง */
+  align-items: center;
   padding: 68px 6% 54px;
 }
 .sp-logo img {
@@ -1171,28 +1177,13 @@ dialog h3 {
   object-position: left center;
 }
 .sp-codes {
-  margin: 12px 0 26px;
+  margin: 12px 0 0;
   font-size: 14px;
   letter-spacing: .08em;
   color: var(--muted);
 }
-.cover {
-  max-width: 240px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  overflow: hidden;
-  background: #fff;
-}
-.cover img {
-  height: auto;
-}
-.cover figcaption {
-  padding: 10px 14px;
-  font-size: 12px;
-  color: var(--muted);
-}
-/* v9.1 ซีรีส์ที่ยังไม่มีไฟล์โลโก้ / โบรชัวร์ (CERAMIC PLUS) — ชื่อตัวหนังสือแทนโลโก้ · กล่องเส้นประแทนปก
-   v9.3 CERAMIC PLUS ได้โลโก้แล้ว → ตอนนี้ไม่มีหน้าที่ใช้ .sp-logo-text (เก็บไว้เป็นทางสำรองของ series_logo()) · .cover-pending ยังใช้ */
+/* v9.1 ซีรีส์ที่ยังไม่มีไฟล์โลโก้ — ชื่อตัวหนังสือแทนโลโก้
+   v9.3 CERAMIC PLUS ได้โลโก้แล้ว → ตอนนี้ไม่มีหน้าที่ใช้ .sp-logo-text (เก็บไว้เป็นทางสำรองของ series_logo()) */
 .sp-logo-text {
   display: block;
   font-size: 44px;
@@ -1206,14 +1197,6 @@ dialog h3 {
   font-size: 13px;
   font-weight: 500;
   letter-spacing: .14em;
-  color: var(--muted);
-}
-.cover-pending {
-  max-width: 240px;
-  padding: 18px;
-  border: 1px dashed var(--line);
-  border-radius: 5px;
-  font-size: 14px;
   color: var(--muted);
 }
 .sp-facts {
@@ -2067,7 +2050,7 @@ dialog h3 {
 
 
 /* 11. /dealers.html (v8.3 ดีไซน์ตามไฟล์ต้นแบบ C:/Claude/dealers.html · รายชื่อร้านและข้อมูลบริษัทชุดเดิม) ----------
-   หัวหน้า → ค้นหาซ้าย + แผนที่ภาพประกอบขวา (โหลด Google Maps เมื่อกดเปิด · app.js ส่วนที่ 7) → ก่อนไปร้าน 3 ข้อ → สำนักงานใหญ่ */
+   หัวหน้า → ค้นหาซ้าย + แผนที่ภาพประกอบขวา (Leaflet หมุดทุกร้าน v11.17 · app.js ส่วนที่ 7) → ก่อนไปร้าน 3 ข้อ → สำนักงานใหญ่ */
 
 .dl-intro {
   padding: 26px 6% 46px;
@@ -2091,7 +2074,7 @@ dialog h3 {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: 50px;
-  align-items: end;
+  align-items: center;
 }
 .dl-intro h1 {
   font-size: clamp(42px, 5.5vw, 78px);
@@ -2103,15 +2086,12 @@ dialog h3 {
   font-style: normal;
   color: var(--red-ink);
 }
-.dl-intro-copy {
-  max-width: 400px;
-  padding: 5px 0 5px 30px;
-  border-left: 1px solid var(--line);
-}
-.dl-intro-copy p {
-  margin-bottom: 12px;
-  font-size: 18px;
-  color: #58615e;
+.dl-intro-photo {   /* v11.14 รูปสาขาใหญ่ แทนประโยคแนะนำ */
+  display: block;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 16px;
+  border-radius: 5px;
 }
 .dl-text-link {
   display: inline-flex;
@@ -2145,9 +2125,6 @@ dialog h3 {
 .dl-locator-top p {
   font-size: 13px;
   color: #5f6a67;
-}
-.dl-demo.demo-tag {
-  margin-bottom: 20px;
 }
 /* v8.5 แถวบน: ค้นหา + ใช้ตำแหน่ง + ชิปจังหวัด · แถวล่าง: แผนที่ซ้าย + รายชื่อร้านขวา สูงเท่ากัน */
 .dl-controls {
@@ -2258,6 +2235,46 @@ dialog h3 {
   padding: 22px 0;
   border-bottom: 1px solid var(--line);
 }
+/* v11.16 กดตรงไหนของการ์ดก็เลือกร้าน (ปุ่มที่ชื่อร้านขยายเต็มการ์ด) · ร้านที่แผนที่แสดงอยู่มีเส้นแดงซ้าย */
+.dl-results .dealer-card {
+  position: relative;
+  padding-inline: 18px 10px;
+}
+.dealer-card.is-shown {
+  background: #f0f2ee;
+  box-shadow: inset 3px 0 var(--red);
+}
+.dealer-pick {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.dealer-pick::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+@media (hover: hover) {
+  .dealer-pick:hover {
+    color: var(--red-ink);
+  }
+}
+.dealer-pick:focus-visible {
+  outline: none;
+}
+.dealer-pick:focus-visible::after {
+  outline: 3px solid var(--red);
+  outline-offset: -3px;
+}
+.dealer-card .dealer-actions {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+}
 .dealer-province {
   font-size: 12px;
   letter-spacing: .06em;
@@ -2321,7 +2338,7 @@ dialog h3 {
   color: #56615a;
 }
 
-/* แผนที่ — ภาพประกอบก่อน กด "เปิดแผนที่" แล้วค่อยโหลด Google Maps ทับ */
+/* แผนที่ — Leaflet ทับภาพประกอบ (v11.17 · ภาพประกอบเห็นเฉพาะตอนกำลังโหลด / ไม่มี JS) */
 .dl-map {
   position: relative;
   display: flex;
@@ -2350,7 +2367,13 @@ dialog h3 {
   background: #fafaf8ee;
   font-size: 13px;
 }
+.dl-map-title span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .dl-map-title b {
+  flex-shrink: 0;
   padding-right: 10px;
   border-right: 1px solid #b9c3b6;
   font-size: 11px;
@@ -2390,12 +2413,6 @@ dialog h3 {
   font-size: 13px;
   color: #58625a;
 }
-.dl-map-cover .pill {
-  gap: 14px;
-}
-.dl-map-cover .pill[hidden] {
-  display: none;
-}
 .dl-map-live {
   position: absolute;
   inset: 49px 0 0;
@@ -2405,28 +2422,62 @@ dialog h3 {
 .dl-map-live[hidden] {
   display: none;
 }
-.dl-map-live iframe {
+/* v11.17 แผนที่ Leaflet — หมุดแดงของแบรนด์ · ป้ายชื่อร้าน · ปุ่มดูทั้งประเทศ */
+.dl-map-live.leaflet-container {
+  position: absolute;   /* leaflet.css ตั้งเป็น relative */
+  font: inherit;
+}
+.dl-marker svg {
+  display: block;
   width: 100%;
   height: 100%;
-  border: 0;
+  fill: var(--red);
+  stroke: #fff;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 2px 3px #0005);
+  transform-origin: 50% 100%;
+  transition: transform .2s;
 }
-.dl-map-close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  padding: 7px 13px;
-  border: 1px solid #ccd3c9;
-  background: #fff;
-  box-shadow: 0 2px 12px #0001;
-  font: inherit;
+.dl-marker circle {
+  fill: #fff;
+  stroke: none;
+}
+.dl-marker.is-shown svg {
+  transform: scale(1.2);
+}
+.dl-marker:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+.leaflet-tooltip.dl-pin-label {
+  margin-top: -10px;
+  padding: 6px 12px;
+  color: var(--ink);
   font-size: 13px;
+}
+.dl-map-live .leaflet-control-attribution {
+  font-size: 11px;
+}
+.dl-map-all {
+  flex-shrink: 0;
+  margin: -6px 0 -6px auto;
+  padding: 5px 13px;
+  border: 1px solid #a8afac;
+  border-radius: 30px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
   cursor: pointer;
+}
+.dl-map-all[hidden] {
+  display: none;
 }
 .dl-map-bottom {                 /* v10.9 เหลือแค่ลิงก์ Google Maps ชิดขวา (คำอธิบาย "แผนที่โหลดจาก…" ผู้สั่งงานสั่งเอาออก) */
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 15px;
+  min-height: 22px;   /* ลิงก์ซ่อนตอนดูทั้งประเทศ — ความสูงไม่กระโดด */
   margin-top: 13px;
 }
 .dl-map-bottom a {
@@ -2501,8 +2552,7 @@ dialog h3 {
   border-radius: 4px;
 }
 .dl-contact-photo img {
-  object-position: 60% center;
-  filter: saturate(.8);
+  object-position: 88% center;   /* v11.14 รูปสาขา — เห็นป้าย FINNIX FILM เต็ม */
 }
 .dl-contact-photo figcaption {
   position: absolute;
@@ -2565,6 +2615,10 @@ dialog h3 {
 }
 .dl-contact dt {
   color: #56615a;
+}
+.dl-contact dd a {   /* v11.12 LINE — ขีดเส้นใต้ให้รู้ว่ากดได้ */
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* v7.7 ชิปจังหวัด — ขึ้นบรรทัดใหม่ได้ (เห็นครบทุกจังหวัด ไม่ต้องเลื่อนหา) */
@@ -3472,9 +3526,6 @@ dialog h3 {
   .sp-logo-text {
     font-size: 34px;
   }
-  .cover {
-    max-width: 240px;
-  }
   .sp-facts {
     gap: 20px;
   }
@@ -3805,14 +3856,6 @@ dialog h3 {
   .dl-intro h1 {
     font-size: 46px;
   }
-  .dl-intro-copy {
-    max-width: none;
-    padding: 0;
-    border: 0;
-  }
-  .dl-intro-copy p {
-    font-size: 16px;
-  }
   .dl-locator {
     padding: 0 7% 45px;
   }
@@ -3841,11 +3884,17 @@ dialog h3 {
   .dl-results {
     max-height: 460px;   /* v8.4 มือถือ — กล่องรายชื่อเตี้ยลงให้เห็นแผนที่ด้านล่าง */
   }
-  .dealer-actions .var {
-    flex-basis: 100%;   /* v10.1 "เบอร์โทร · รอข้อมูล" บรรทัดของตัวเอง — ปุ่มแผนที่กับเส้นทางอยู่คู่กัน ไม่ทิ้ง "เส้นทาง" ไว้บรรทัดเดียว */
-  }
   .dl-map {
     min-height: 390px;
+  }
+  .dl-results .dealer-card {
+    padding-inline: 14px 0;   /* ปุ่ม 3 ปุ่มอยู่บรรทัดเดียวที่ 375px */
+  }
+  .dealer-card .dealer-actions {
+    gap: 8px;
+  }
+  .dl-map-title b {
+    display: none;   /* v11.15 เหลือที่ให้ชื่อร้านอยู่บรรทัดเดียว (แผนที่เริ่มใต้แถบนี้ 49px คงที่) */
   }
   .dl-map-cover {
     max-width: calc(100% - 40px);

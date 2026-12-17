@@ -7,10 +7,12 @@
   <title>หาร้านใกล้คุณ · ติดต่อเรา | FINNIX FILM</title>
   <meta name="description" content="ค้นหาร้านติดตั้งฟิล์มฟินนิกซ์ใกล้คุณ และช่องทางติดต่อสำนักงานใหญ่ บริษัท ฟินนิกซ์ ฟิล์ม จำกัด">
   <!-- @assets -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; frame-src https://maps.google.com https://www.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; frame-src https://maps.google.com https://www.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <script src="vendor/leaflet.js" defer></script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="journey.css">
   <link rel="stylesheet" href="merge.css">
@@ -46,20 +48,19 @@
     <div class="dl-intro-grid">
       <h1>FINNIX <em>ใกล้คุณ</em></h1>
       <div class="dl-intro-copy">
-        <p>เริ่มจากพื้นที่ที่สะดวก<br>แล้วไปดู ลอง และเลือกด้วยตัวเอง</p>
+        <img class="dl-intro-photo" src="assets/finnix-shopfront.jpg" alt="อาคารสำนักงานใหญ่ FINNIX FILM หลังคาสีแดง พร้อมป้ายโลโก้หน้าอาคาร" width="1600" height="900">
         <a class="dl-text-link" href="#contact">ติดต่อสำนักงานใหญ่ <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
 
   <!-- ค้นหาร้าน + แผนที่ — รายชื่อร้านมาจาก data/dealers.json (app.js ส่วนที่ 7)
-       ข้อมูลสมมติทั้งหมด รอ {{SERVICE_CENTERS}} · แผนที่ Google โหลดเมื่อกด "เปิดแผนที่" เท่านั้น (ไม่ส่ง IP ให้ Google ตั้งแต่เปิดหน้า) -->
+       เฉพาะร้านจริง (v11.15) · v11.17 แผนที่ Leaflet + OpenStreetMap: เปิดมาเห็นทั้งประเทศพร้อมหมุดทุกร้าน กดร้านแล้วเลื่อนไปที่หมุด -->
   <section class="dl-locator" id="dealer">
     <div class="dl-locator-top">
       <h2>ร้านติดตั้งฟิล์ม FINNIX</h2>
-      <p>ค้นหาหรือกดเลือกจังหวัด แล้วดูรายชื่อร้านคู่กับแผนที่</p>
+      <p>ค้นหาพื้นที่ แล้วดูรายชื่อร้าน<span class="nb">คู่กับแผนที่</span></p>
     </div>
-    <p class="dl-demo demo-tag">ตัวอย่างการแสดงผล — รายชื่อร้านทั้งหมดยังเป็นข้อมูลสมมติ · <span class="var" data-var="SERVICE_CENTERS">รอข้อมูล</span>ร้านจริง</p>
     <!-- v8.5 แถวบน: ค้นหา + ตำแหน่ง + ชิปจังหวัด (เต็มความกว้าง) · แถวล่าง: แผนที่ซ้าย + รายชื่อร้านขวา สูงเท่ากัน
          ลำดับในโค้ด = รายชื่อก่อนแผนที่ (มือถือเรียง ค้นหา → รายชื่อ → แผนที่) · จอใหญ่ CSS สลับแผนที่ไปซ้าย -->
     <div class="dl-controls">
@@ -72,7 +73,7 @@
       </form>
       <button class="dl-locate" id="locate" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg> ใช้ตำแหน่งปัจจุบัน</button>
       <p class="dl-status" id="location-status" role="status"></p>
-      <!-- v7.7 ชิปจังหวัด — app.js ส่วนที่ 7 สร้างจากจังหวัดที่มีร้านใน dealers.json -->
+      <!-- v7.7 ชิปจังหวัด — app.js ส่วนที่ 7 สร้างจากจังหวัดที่มีร้านใน dealers.json · ขึ้นเมื่อมีร้านตั้งแต่ 2 จังหวัด -->
       <div class="chip-row dealer-chips" id="dealer-chips" role="group" aria-label="เลือกจังหวัด" hidden></div>
     </div>
     <div class="dl-split">
@@ -84,17 +85,16 @@
       <div class="dl-map-col">
         <div class="dl-map" id="map">
           <svg class="dl-map-art" viewBox="0 0 680 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="dl-blocks" width="125" height="90" patternTransform="rotate(-23)" patternUnits="userSpaceOnUse"><rect width="125" height="90" fill="#e7ebe3"/><rect x="8" y="8" width="46" height="30" rx="3" fill="#d8e0d2"/><rect x="64" y="8" width="53" height="30" rx="3" fill="#dce3d6"/><rect x="8" y="48" width="109" height="34" rx="3" fill="#dbe2d5"/></pattern></defs><rect width="680" height="620" fill="url(#dl-blocks)"/><path d="M490 -40C220 160 680 210 440 380S340 590 520 680" stroke="#bdcfc7" stroke-width="40" fill="none"/><path d="M-80 160L710 500M90-60L460 660M-80 480L730 130" stroke="#cbd3c3" stroke-width="25" fill="none"/><path d="M-80 160L710 500M90-60L460 660M-80 480L730 130" stroke="#f7f8f2" stroke-width="17" fill="none"/><path d="M-80 480L730 130" stroke="#e6d9b8" stroke-width="3" stroke-dasharray="9 6" fill="none"/></svg>
-          <div class="dl-map-title"><b>YOUR AREA</b><span id="map-title">ภาพรวมประเทศไทย</span></div>
+          <div class="dl-map-title"><b>YOUR AREA</b><span id="map-title">สาขาทั่วประเทศ</span><button class="dl-map-all" id="map-all" type="button" hidden>ดูทั้งประเทศ</button></div>
           <div class="dl-map-cover">
             <div class="dl-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
-            <h3 id="map-heading">ทุกการเดินทาง<br>เริ่มใกล้ตัวคุณ</h3>
-            <p id="map-description">เลือกพื้นที่ แล้วเปิดแผนที่เพื่อดูบริเวณที่คุณต้องการ</p>
-            <button class="pill" id="load-map" type="button" hidden>เปิดแผนที่ <span aria-hidden="true">↗</span></button>
+            <h3>ทุกการเดินทาง<br>เริ่มใกล้ตัวคุณ</h3>
+            <p>ดูตำแหน่งร้านได้จากลิงก์ Google Maps ด้านล่าง</p>
           </div>
           <div class="dl-map-live" id="map-live" hidden></div>
         </div>
         <div class="dl-map-bottom">
-          <a id="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Thailand" target="_blank" rel="noopener noreferrer">เปิด Google Maps ↗</a>
+          <a id="map-link" href="https://www.google.com/maps?cid=15060098493955965540" target="_blank" rel="noopener noreferrer">เปิด Google Maps ↗</a>
         </div>
       </div>
     </div>
@@ -119,7 +119,7 @@
   <!-- สำนักงานใหญ่ — ภาพซ้าย ข้อมูลขวา · ค่ามาจาก SITE ใน tools/build.py -->
   <section class="dl-contact" id="contact">
     <figure class="dl-contact-photo">
-      <img src="assets/car.jpg" alt="ภาพประกอบรถยนต์บนถนนในกรุงเทพฯ ยามเย็น" loading="lazy">
+      <img src="assets/finnix-shopfront.jpg" alt="อาคารสำนักงานใหญ่ FINNIX FILM" loading="lazy">
       <figcaption>BEAUTIFULLY REAL.</figcaption>
     </figure>
     <div class="dl-contact-copy">
@@ -129,16 +129,16 @@
       <!-- @gen:hq -->
       <div class="dl-hotline">
         <small>HEAD OFFICE / HOTLINE</small>
-        <a href="tel:0635978497">06-3597-8497 <span aria-hidden="true">↗</span></a>
+        <a href="tel:0922760563">092-276-0563 <span aria-hidden="true">↗</span></a>
       </div>
       <dl>
-        <dt>ที่อยู่</dt><dd><span class="var" data-var="COMPANY_ADDRESS">รอข้อมูล</span></dd>
-        <dt>อีเมล</dt><dd><span class="var" data-var="COMPANY_EMAIL">รอข้อมูล</span></dd>
-        <dt>เวลาทำการ</dt><dd><span class="var" data-var="OFFICE_HOURS">รอข้อมูล</span></dd>
-        <dt>LINE</dt><dd><span class="var" data-var="LINE_OA_ID">รอข้อมูล</span></dd>
-        <dt>Facebook</dt><dd><span class="var" data-var="FACEBOOK_URL">รอข้อมูล</span></dd>
-        <dt>Instagram</dt><dd><span class="var" data-var="INSTAGRAM_URL">รอข้อมูล</span></dd>
-        <dt>เลขทะเบียนนิติบุคคล</dt><dd><span class="var" data-var="COMPANY_REG_NO">รอข้อมูล</span></dd>
+        <dt>ที่อยู่</dt><dd><a href="https://www.google.com/maps?cid=15060098493955965540" target="_blank" rel="noopener noreferrer">1177 ซอย 2 แขวงบางแคเหนือ เขตบางแค กรุงเทพฯ 10160</a></dd>
+        <dt>เวลาทำการ</dt><dd>09:00–18:00 น.</dd>
+        <dt>อีเมล</dt><dd><a href="mailto:finnixfilm@gmail.com">finnixfilm@gmail.com</a></dd>
+        <dt>LINE</dt><dd><a href="https://line.me/R/ti/p/%40finnix-film" target="_blank" rel="noopener noreferrer">@finnix-film</a></dd>
+        <dt>Facebook</dt><dd><a href="https://www.facebook.com/FinnixFilmCenterThailand" target="_blank" rel="noopener noreferrer">FinnixFilmCenterThailand</a></dd>
+        <dt>Instagram</dt><dd><a href="https://www.instagram.com/finnix.film/" target="_blank" rel="noopener noreferrer">@finnix.film</a></dd>
+        <dt>TikTok</dt><dd><a href="https://www.tiktok.com/@finnix_film" target="_blank" rel="noopener noreferrer">@finnix_film</a></dd>
       </dl>
       <!-- @end gen:hq -->
     </div>
@@ -155,7 +155,7 @@
     <a class="home-footer-logo" href="./"><img src="assets/logo-finnix-white.png" alt="FINNIX FILM หน้าแรก" width="720" height="88" loading="lazy"></a>
     <p>ฟิล์มกรองแสงสำหรับรถยนต์<br>ความสบายที่อยู่กับคุณในทุกการเดินทาง</p>
     <p class="home-footer-company">บริษัท ฟินนิกซ์ ฟิล์ม จำกัด</p>
-    <div class="home-footer-social"><span class="foot-icon is-pending" role="img" aria-label="Facebook — ยังไม่มีลิงก์" title="Facebook · รอ {{FACEBOOK_URL}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.1v3h2.5V21z"/></svg></span><span class="foot-icon is-pending" role="img" aria-label="LINE — ยังไม่มีลิงก์" title="LINE · รอ {{LINE_OA_ID}}"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C6.2 2.5 1.5 6.3 1.5 11c0 4.2 3.7 7.7 8.8 8.4.3.1.8.2.9.6.1.3.1.8 0 1.1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6.1-3.6 8.3-6.2 1.5-1.7 2.3-3.4 2.3-5.4 0-4.7-4.7-8.5-10.5-8.5z"/><text x="12" y="13.3" text-anchor="middle">LINE</text></svg></span><a class="foot-icon" href="tel:0635978497" aria-label="โทร 06-3597-8497"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a></div>
+    <div class="home-footer-social"><a class="foot-icon" href="https://www.facebook.com/FinnixFilmCenterThailand" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.1v3h2.5V21z"/></svg></a><a class="foot-icon" href="https://line.me/R/ti/p/%40finnix-film" aria-label="LINE" target="_blank" rel="noopener noreferrer"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C6.2 2.5 1.5 6.3 1.5 11c0 4.2 3.7 7.7 8.8 8.4.3.1.8.2.9.6.1.3.1.8 0 1.1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6.1-3.6 8.3-6.2 1.5-1.7 2.3-3.4 2.3-5.4 0-4.7-4.7-8.5-10.5-8.5z"/><text x="12" y="13.3" text-anchor="middle">LINE</text></svg></a><a class="foot-icon" href="tel:0922760563" aria-label="โทร 092-276-0563"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a></div>
   </div>
   <nav aria-label="รู้จัก FINNIX">
     <h2>รู้จัก FINNIX</h2>
@@ -170,7 +170,7 @@
     <h2>บริการและการติดต่อ</h2>
     <a href="dealers.html">ค้นหาร้าน FINNIX</a>
     <a href="dealers.html#contact">ติดต่อสำนักงานใหญ่</a>
-    <span class="foot-line is-pending" title="LINE · รอ {{LINE_OA_ID}}"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C6.2 2.5 1.5 6.3 1.5 11c0 4.2 3.7 7.7 8.8 8.4.3.1.8.2.9.6.1.3.1.8 0 1.1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6.1-3.6 8.3-6.2 1.5-1.7 2.3-3.4 2.3-5.4 0-4.7-4.7-8.5-10.5-8.5z"/><text x="12" y="13.3" text-anchor="middle">LINE</text></svg>LINE FINNIX <small>(เร็ว ๆ นี้)</small></span>
+    <a class="foot-line" href="https://line.me/R/ti/p/%40finnix-film" target="_blank" rel="noopener noreferrer"><svg class="ico-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C6.2 2.5 1.5 6.3 1.5 11c0 4.2 3.7 7.7 8.8 8.4.3.1.8.2.9.6.1.3.1.8 0 1.1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6.1-3.6 8.3-6.2 1.5-1.7 2.3-3.4 2.3-5.4 0-4.7-4.7-8.5-10.5-8.5z"/><text x="12" y="13.3" text-anchor="middle">LINE</text></svg>LINE FINNIX</a>
     <p>ให้ร้านช่วยแนะนำรุ่นและเฉด<br>ที่เหมาะกับรถของคุณ</p>
   </div>
 </div>

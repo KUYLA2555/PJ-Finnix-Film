@@ -36,16 +36,21 @@ CHECK = '--check' in sys.argv
 SITE = {
     'company': 'บริษัท ฟินนิกซ์ ฟิล์ม จำกัด',
     'copyright_year': 2026,
-    'hotline': '0635978497',              # ใช้ใน tel: (ตัวเลขล้วน)
-    'hotline_display': '06-3597-8497',    # ใช้แสดงบนหน้า
-    'line_url': None,                     # เช่น 'https://lin.ee/xxxx' — ใส่แล้วไอคอน LINE ท้ายเว็บกดได้เอง
-    'line_id': None,                      # {{LINE_OA_ID}}
-    'facebook_url': None,                 # {{FACEBOOK_URL}}
-    'instagram_url': None,                # {{INSTAGRAM_URL}}
-    'address': None,                      # {{COMPANY_ADDRESS}}
-    'email': None,                        # {{COMPANY_EMAIL}}
-    'office_hours': None,                 # {{OFFICE_HOURS}}
-    'reg_no': None,                       # {{COMPANY_REG_NO}}
+    'hotline': '0922760563',              # ใช้ใน tel: (ตัวเลขล้วน)
+    'hotline_display': '092-276-0563',    # ใช้แสดงบนหน้า
+    'line_url': 'https://line.me/R/ti/p/%40finnix-film',   # v11.12 ลิงก์เพิ่มเพื่อน (%40 = @) — None = ไอคอน LINE ท้ายเว็บจาง กดไม่ได้
+    'line_id': '@finnix-film',            # v11.12 · เปลี่ยนแล้วแก้ line_url ให้ตรงกันด้วย
+    'facebook_url': 'https://www.facebook.com/FinnixFilmCenterThailand',   # v11.13
+    'facebook_name': 'FinnixFilmCenterThailand',   # ชื่อที่แสดงที่ /dealers.html
+    # v11.14 ช่องสำนักงานใหญ่ที่ /dealers.html#contact
+    'instagram_url': 'https://www.instagram.com/finnix.film/',
+    'instagram_name': '@finnix.film',
+    'tiktok_url': 'https://www.tiktok.com/@finnix_film',
+    'tiktok_name': '@finnix_film',
+    'address': '1177 ซอย 2 แขวงบางแคเหนือ เขตบางแค กรุงเทพฯ 10160',   # ตามหมุด Google Maps "Finnix wrap Center TH @Bangkhae"
+    'map_url': 'https://www.google.com/maps?cid=15060098493955965540',   # หมุดร้านตรง ๆ (ลิงก์แชร์ที่ได้มาเป็นลิงก์นำทางที่มีจุดเริ่มต้นฝังอยู่)
+    'email': 'finnixfilm@gmail.com',
+    'office_hours': '09:00–18:00 น.',
 }
 
 # เมนูบน — (URL, ชื่อที่แสดง) · ปุ่ม "หาร้านใกล้คุณ" อยู่แยกทางขวาเสมอ
@@ -67,10 +72,11 @@ HOME_FOOT_LOGO = '/assets/logo-finnix-white.png'   # ครอบจาก LOGO 
 # v8.4 meta ความปลอดภัยทุกหน้า (ใส่ใน @assets ก่อน CSS/JS)
 #   CSP — สคริปต์ได้เฉพาะไฟล์ของเว็บเอง (ไม่มี <script> inline) · ฟอนต์ Google Fonts · iframe แผนที่ Google เท่านั้น
 #         style-src ต้องมี 'unsafe-inline' เพราะมี style="" ในหน้า (ตำแหน่งภาพ ฯลฯ) · เพิ่มบริการภายนอกใหม่ต้องเพิ่มที่นี่ ไม่งั้นถูกบล็อก
-#   robots noindex — ไม่ให้ Google เก็บเข้าระบบค้นหา ระหว่างที่ร้าน/ผลงานยังเป็นข้อมูลสมมติ · **เอาออกตอนขึ้นเว็บจริง**
+#   robots noindex — ไม่ให้ Google เก็บเข้าระบบค้นหา ระหว่างที่ข้อมูลยังไม่ครบ · **เอาออกตอนขึ้นเว็บจริง**
 #   v9.5 img-src เพิ่ม blob: — รถ 3D (vendor/model-viewer.min.js) แตกภาพที่ฝังในไฟล์ .glb เป็น blob: URL
+#   v11.17 img-src เพิ่ม tile.openstreetmap.org — ภาพแผนที่ที่ /dealers.html (Leaflet)
 HEAD_META = [
-    '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; style-src \'self\' \'unsafe-inline\' https://fonts.googleapis.com; font-src \'self\' https://fonts.gstatic.com; img-src \'self\' data: blob:; frame-src https://maps.google.com https://www.google.com; connect-src \'self\'; object-src \'none\'; base-uri \'self\'; form-action \'self\'">',
+    '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; style-src \'self\' \'unsafe-inline\' https://fonts.googleapis.com; font-src \'self\' https://fonts.gstatic.com; img-src \'self\' data: blob: https://tile.openstreetmap.org; frame-src https://maps.google.com https://www.google.com; connect-src \'self\'; object-src \'none\'; base-uri \'self\'; form-action \'self\'">',
     '<meta name="referrer" content="strict-origin-when-cross-origin">',
     '<meta name="robots" content="noindex, nofollow">',
     '<link rel="icon" type="image/png" href="/assets/favicon.png">',   # v8.8 นกแดงครอบจาก logo-finnix-web.png
@@ -85,6 +91,14 @@ ASSETS = [
     '<script src="/app.js" defer></script>',
 ]
 
+# ไฟล์ที่โหลดเฉพาะบางหน้า — แทรกก่อน ASSETS (merge.css ทับสไตล์ได้ · app.js ใช้ไลบรารีได้)
+PAGE_ASSETS = {
+    '/dealers.html': [   # v11.17 แผนที่ร้าน (app.js ส่วนที่ 7)
+        '<link rel="stylesheet" href="/vendor/leaflet.css">',
+        '<script src="/vendor/leaflet.js" defer></script>',
+    ],
+}
+
 # ซีรีส์ที่โชว์ที่ /films.html เมื่อไม่ได้เลือกความต้องการ + การ์ดซีรีส์เด่นในส่วน 05 ของหน้าแรก (@gen:featured)
 HERO_FILM = 'ceramic'
 
@@ -94,7 +108,8 @@ HERO_FILM = 'ceramic'
 #   ปุ่ม Clear/40/60/80 สลับภาพนิ่งได้ทันที · ไลบรารี (vendor/ ~1 MB) กับโมเดลโหลดเองเมื่อเลื่อนใกล้ถึงส่วน 04 (v9.8 · เดิมกดปุ่ม)
 #   ปุ่ม "หมุนดูรถ 3D" ใน HTML ซ่อนไว้ — JS เปิดเมื่อโหลดพลาด (เป็น "ลองใหม่") หรือเบราว์เซอร์เปิดโหมดประหยัดเน็ต
 #   glass = ความทึบของกระจกในภาพจำลองตามปุ่ม Clear 40 60 80 ใน index.html (None = กระจกเดิมของโมเดล) — ไม่ใช่ค่า VLT
-#     v10.0 Clear 0.35 (เดิม None = กระจกเดิมของโมเดล สีฟ้าอ่อนทึบ 0.25 ใสจนดูเหมือนไม่มีกระจก) — ผู้สั่งงานสั่งให้เข้มขึ้นแต่ไม่ถึงระดับ 40 (0.55)
+#     v10.0 Clear 0.35 (เดิม None = กระจกเดิมของโมเดล สีฟ้าอ่อนทึบ 0.25 ใสจนดูเหมือนไม่มีกระจก) — ผู้สั่งงานสั่งให้เข้มขึ้นแต่ไม่ถึงระดับ 40
+#     v11.12 ผู้สั่งงานสั่งให้เข้มขึ้นหนึ่งขั้น: 40 = 60 เดิม (0.55 → 0.75) · 60 = 80 เดิม (0.75 → 0.9) · 80 เข้มกว่าเดิม (0.9 → 0.97)
 #   credit = เครดิตตามสัญญาอนุญาตของโมเดล (HTML · แสดงใต้ภาพ) — โมเดล CC BY ต้องมี ไม่งั้น build exit 1
 #   v9.6 โมเดล "Tesla M3 model" โดย wintrez (Sketchfab · CC BY 4.0) — ต้นฉบับอยู่ในคลัง ต้นฉบับรูปบนเว็บ · ไฟล์ในเว็บดัดแปลงแล้ว 2 อย่าง:
 #   เลนส์ไฟหน้า/ท้ายใช้วัสดุ glass ร่วมกับหน้าต่าง (ฟิล์มทาไฟดำไปด้วย) จึงแยกเป็นวัสดุ lampLens ด้วย car-glb-split.py ในคลังเดียวกัน
@@ -104,7 +119,7 @@ CAR_3D = {
     'src': '/assets/3d/car.glb',
     'poster': '/assets/3d/car-{n}.jpg',
     'orbit': '-35deg 75deg 80%',
-    'glass': [0.35, 0.55, 0.75, 0.9],
+    'glass': [0.35, 0.75, 0.9, 0.97],
     'alt': 'รถจำลอง 3 มิติ ลากเพื่อหมุนดูรอบคัน',
     'credit': ('โมเดล 3D "<a href="https://sketchfab.com/3d-models/tesla-m3-model-3a602469d7874d1397efa67182198705">Tesla M3 model</a>" '
                'โดย <a href="https://sketchfab.com/wintrez">wintrez</a> · '
@@ -140,6 +155,15 @@ NEED_MAPPING_CONFIRMED = False
 #   รองลงมา 2 รุ่นยังคำนวณจากตัวเลข · ลบความต้องการออกจากที่นี่ = กลับไปคำนวณทั้งหมด
 NEED_PINNED = {'heat': 'titanium', 'clarity': 'crystalize', 'privacy': 'ceramic', 'balance': 'uv-guard'}
 NEEDS = [('heat', 'กันร้อน'), ('clarity', 'มองชัด'), ('privacy', 'เป็นส่วนตัว'), ('balance', 'สมดุล')]
+# v11.13 หน้าแรกส่วน 05 "FIND YOUR FILM" — รุ่นที่ขึ้นในหน้าต่างของการ์ดแต่ละใบ ตามลำดับที่ผู้สั่งงานสั่ง (17 ธ.ค. 2569)
+#   คีย์ = data-films ของปุ่มใน index.html · ค่า = id รุ่นใน films.json (พิมพ์ผิด build ล้ม) · คนละชุดกับ NEED_PINNED / need_rank ที่ใช้ใน /films.html
+HOME_FILMS = {
+    'city': ['uv-guard', 'ceramic', 'ceramic-plus', 'extra-clear', 'titanium', 'crystalize', 'shield', 'supreme'],
+    'road': ['uv-guard', 'ceramic-plus', 'extra-clear', 'titanium', 'crystalize', 'shield', 'supreme'],
+    'family': ['uv-guard', 'ceramic-plus', 'extra-clear', 'titanium', 'crystalize', 'shield', 'supreme'],
+    'privacy': ['ceramic-black', 'uv-guard', 'ceramic', 'ceramic-plus', 'extra-clear', 'shield', 'supreme'],
+    'balanced': ['ceramic-plus', 'extra-clear', 'titanium', 'supreme'],
+}
 # v9.9 ภาพใหญ่ที่ /films.html (#film-hero) เปลี่ยนตามปุ่มความต้องการ — ภาพที่ผู้สั่งงานส่งมา assets/Page/ รูป 1–4 ตามลำดับปุ่ม (ต้นฉบับ PNG อยู่ในคลัง)
 #   (ภาพ, alt, ตำแหน่งแนวนอนบนมือถือ ≤760 — จอแคบเห็นแค่ราวหนึ่งในสามของภาพ) · ภาพประกอบบรรยากาศ ไม่ใช่ผลงานติดตั้งจริง
 #   ไม่ได้เลือกความต้องการ = ภาพที่เขียนไว้ใน films.html (รูป 1) · app.js ส่วนที่ 4 สลับ
@@ -156,8 +180,6 @@ LOGO_SERIES = '/assets/series/logo-{id}.png'
 # v9.4 ฉบับพื้นมืด (ดำ → ขาว · สีแบรนด์คงเดิม) สำหรับกระจกดำบนการ์ด /films.html — สร้างจากไฟล์ข้างบนด้วย python tools/logo_white.py
 #   เปลี่ยนโลโก้ซีรีส์แล้วต้องรันสคริปต์นั้นใหม่ก่อน build · ไม่มีไฟล์ = ชื่อตัวหนังสือสีขาว
 LOGO_SERIES_WHITE = '/assets/series/logo-{id}-white.png'
-# ปกโบรชัวร์ตาม id ซีรีส์ (v9.1 เดิมตาม codePrefix — CERAMIC PLUS ใช้รหัส CM ซ้ำกับ CERAMIC) · ซีรีส์ที่ไม่มีในนี้ขึ้นกล่อง "รอข้อมูล" แทนปก
-COVER = {'titanium': 'cover-SY.jpg', 'ceramic': 'cover-CM.jpg', 'crystalize': 'cover-CT.jpg', 'extra-clear': 'cover-XT.jpg', 'uv-guard': 'cover-SM.jpg'}
 TECH_TH = {'ceramic': 'เซรามิค',   # v10.7 เดิม 'เซรามิก ไม่มีชั้นโลหะ' — ช่องถัดไป (ชั้นโลหะ) บอกอยู่แล้ว · สะกดตามชื่อซีรีส์
             'metalize-sputtering': 'เคลือบโลหะหลายชั้น (sputtering)'}
 SPEC_FIELDS = [
@@ -268,6 +290,12 @@ def maximum(values):
     return max(values) if values else None
 
 
+def start_price(price):
+    """ราคาเริ่มต้นที่ใช้แสดงนอกหน้ารุ่น = รถเก๋งที่ถูกที่สุด (v11.12 ผู้สั่งงานสั่ง — ราคากระบะเห็นเฉพาะในหน้ารุ่น) · ไม่มีราคาเก๋ง = ถูกที่สุดของทุกประเภท"""
+    sedan = [p['full'] for k, p in price.items() if k.startswith('sedan')]
+    return min(sedan or [p['full'] for p in price.values()])
+
+
 def series_summary(s):
     """สรุปซีรีส์สำหรับ content.js และการ์ด · v9.1 ซีรีส์ที่ยังไม่มีตัวเลข (CERAMIC PLUS) ได้ None ในช่องตัวเลข"""
     v = s['variants']
@@ -302,7 +330,7 @@ by_id = {s['id']: s for s in summary}
 #   heat    = ซีรีส์ที่ลดความร้อนสูงสุด
 #   clarity = ซีรีส์ที่แสงส่องผ่านสูงสุด
 #   privacy = ซีรีส์ที่รหัสเข้มสุด (VLT ต่ำสุด) ยังลดความร้อนได้มากที่สุด
-#   balance = ซีรีส์เซรามิกไม่มีโลหะที่ราคาเริ่มต้นต่ำสุด
+#   balance = ซีรีส์เซรามิกไม่มีโลหะที่ราคาเริ่มต้น (รถเก๋ง · start_price) ต่ำสุด
 #   v9.1 ซีรีส์ที่ยังไม่มีตัวเลข (CERAMIC PLUS) ไม่ถูกแนะนำ — จัดอันดับไม่ได้
 rated = [s for s in summary if s['heatMax'] is not None and s['vltMax'] is not None]
 
@@ -321,7 +349,7 @@ need_rank = {
     'heat': ranked(lambda s: s['heatMax']),
     'clarity': ranked(lambda s: s['vltMax']),
     'privacy': ranked(privacy_key),
-    'balance': [s['id'] for s in sorted(priced_ceramic, key=lambda s: min(p['full'] for p in s['price'].values()))]
+    'balance': [s['id'] for s in sorted(priced_ceramic, key=lambda s: start_price(s['price']))]
                + [s['id'] for s in rated if s not in priced_ceramic],
 }
 for need, pin in NEED_PINNED.items():   # v11.1 รุ่นที่ล็อกขึ้นก่อน ที่เหลือตามลำดับที่คำนวณ
@@ -338,13 +366,19 @@ need_alternatives = {need: ids[1:3] for need, ids in need_rank.items()}
 content = {
     'series': summary,   # v10.0 เลิกส่ง carTypes — ใช้แค่เครื่องคำนวณราคาที่ /films.html#price ซึ่งเอาออกแล้ว (หน้ารุ่นสร้างตัวเลือกใน HTML เอง)
     'dealers': [
-        # v8.4 ร้านสมมติ (placeholder) ไม่ส่งเบอร์ออกไป — เบอร์ 081000000x ใน dealers.json กดโทรได้จริง จะโทรไปหาคนอื่น
-        {k: (None if k == 'phone' and d.get('placeholder') else d.get(k))
-         for k in ('id', 'name', 'tier', 'address', 'province', 'phone', 'lat', 'lng', 'hours', 'placeholder')}
+        # v11.15 เฉพาะร้านจริง · สำนักงานใหญ่ (hq) ใช้ที่อยู่ เบอร์ เวลา ลิงก์แผนที่จาก SITE ที่เดียว
+        {k: ({**d, 'address': SITE['address'], 'phone': SITE['hotline'], 'hours': SITE['office_hours'],
+              'mapUrl': SITE['map_url']} if d.get('hq') else d).get(k)
+         for k in ('id', 'name', 'address', 'province', 'phone', 'lat', 'lng', 'hours', 'mapUrl')}
         for d in dealers['dealers']
     ],
 }
+for card, ids in HOME_FILMS.items():
+    unknown = [x for x in ids if x not in by_id]
+    if unknown:
+        raise ValueError(f'HOME_FILMS[{card!r}] มีรุ่นที่ไม่มีใน films.json: {unknown}')
 journey = {
+    'homeFilms': HOME_FILMS,
     'heroFilm': HERO_FILM,
     'needToFilm': need_to_film,
     'needAlternatives': need_alternatives,
@@ -411,9 +445,7 @@ def price_section(s):
     กล่องคำนวณต้องใช้ JS → ใส่ hidden แล้ว app.js ส่วนที่ 11 เปิด (ไม่มี JS เห็นแค่ตาราง)"""
     year = meta['priceYear']
     if not s.get('price'):
-        # v9.1 ซีรีส์ที่ยังไม่มีโบรชัวร์เลย (ไม่มีใน COVER) — บอกว่ารอข้อมูล ไม่ใช่ "โบรชัวร์ไม่มีตารางราคา"
-        missing = ('โบรชัวร์ของรุ่นนี้ไม่มีตารางราคา' if s['id'] in COVER
-                   else pending(series_var(s) + "_PRICE"))   # v10.7 หัวส่วนเขียน "ราคา" อยู่แล้ว
+        missing = pending(series_var(s) + "_PRICE")   # v10.7 หัวส่วนเขียน "ราคา" อยู่แล้ว
         return ('<section class="sp-price" id="price">\n'
                 '  <div class="sp-inner">\n'
                 '    <div class="eyebrow"><span></span> PRICE</div>\n'
@@ -489,7 +521,7 @@ def code_number(v):
 
 def series_page(s, number):
     """หน้ารุ่น (v8.2 ดีไซน์ตามไฟล์ต้นแบบ C:/Claude/ceramic.html · เนื้อหาเดิมทั้งหมดจาก films.json)
-    ภาพใหญ่พื้นมืด → ภาพรวม (โลโก้ ปกโบรชัวร์ ค่าหลัก 6 ช่อง) → ความเข้มและสเปก → ราคา → รถที่ติดซีรีส์นี้ (v10.6 · ไม่มีผลงานไม่ขึ้น) → ทางเลือกอื่น
+    ภาพใหญ่พื้นมืด → ภาพรวม (โลโก้ ค่าหลัก 6 ช่อง · v11.13 ไม่มีปกโบรชัวร์แล้ว) → ความเข้มและสเปก → ราคา → รถที่ติดซีรีส์นี้ (v10.6 · ไม่มีผลงานไม่ขึ้น) → ทางเลือกอื่น
     v9.1 ซีรีส์ที่ยังไม่มีโบรชัวร์ (CERAMIC PLUS) — ช่องที่ไม่มีค่าขึ้น "รอข้อมูล" · ไม่มี tagline ก็ไม่มีหัวรอง"""
     sm = by_id[s['id']]
     vp = series_var(s)
@@ -534,13 +566,6 @@ def series_page(s, number):
     spec_title = f'ค่าสเปกทั้ง {len(variants)} รหัส' if variants else 'ค่าสเปก'
     photo, pos = SERIES_PHOTO[s['id']]
     description = f'{name_th} — {s["tagline"]}' if s.get('tagline') else f'{name_th} — ฟิล์มกรองแสงรถยนต์ FINNIX FILM'
-    if s['id'] in COVER:
-        cover = (f'      <figure class="cover">\n'
-                 f'        <img src="/assets/Brochure/{COVER[s["id"]]}" alt="ปกโบรชัวร์ {e(name_th)}" loading="lazy" width="880" height="1245">\n'
-                 f'        <figcaption>ปกโบรชัวร์ต้นฉบับของบริษัท</figcaption>\n'
-                 f'      </figure>')
-    else:
-        cover = f'      <p class="cover-pending">โบรชัวร์ของรุ่นนี้{pending(vp + "_BROCHURE")}</p>'
     # v11.1 ตัวเลขทุกรุ่นมาจากตารางสเปกรวม (Spec.png) ไม่ใช่โบรชัวร์แล้ว · รุ่นที่ยังไม่มีตัวเลข = "รอข้อมูล"
     if any(v['heatReject'] is not None for v in variants):
         source = 'ค่าสเปกจากตารางสเปกของบริษัท'
@@ -587,13 +612,12 @@ def series_page(s, number):
     </div>
   </section>
 
-  <!-- ภาพรวม — โลโก้ + ปกโบรชัวร์ซ้าย · ค่าหลัก 6 ช่องขวา (ช่วงค่าจาก films.json) -->
+  <!-- ภาพรวม — โลโก้ + รหัสซ้าย · ค่าหลัก 6 ช่องขวา (ช่วงค่าจาก films.json) -->
   <section class="sp-overview" id="overview">
     <div class="sp-overview-brand">
       <div class="{code_class}"><span></span> {code_label}</div>
       <p class="sp-logo">{series_logo(s["id"], name_en)}</p>
       <p class="sp-codes">{codes}</p>
-{cover}
     </div>
     <dl class="sp-facts">
       <div><dt>เทคโนโลยี</dt><dd>{var(e(tech_label(s)))}</dd></div>
@@ -645,7 +669,7 @@ def series_page(s, number):
 #  3. บล็อกที่ใช้ซ้ำทุกหน้า
 # ============================================================================
 def assets_block(url):
-    return '\n'.join(HEAD_META + ASSETS)
+    return '\n'.join(HEAD_META + PAGE_ASSETS.get(url, []) + ASSETS)
 
 
 def header_block(url):
@@ -899,12 +923,12 @@ def series_card(x, i):
     src, pos = SERIES_CARD.get(x['id'], SERIES_PHOTO[x['id']])
     logo = f'<span class="card-logo" aria-hidden="true">{series_logo(x["id"], x["name"], white=True)}</span>'
     missing = pending(series_var(x) + '_SPEC')   # v9.1 รุ่นที่ยังไม่มีตัวเลข
-    # v11.3 ผู้สั่งงานสั่ง: ทุกใบใช้ "ราคาเต็มคัน เริ่มต้นที่ X บาท" · X = ราคาต่ำสุดของรุ่น (v11.10 เก๋งเล็ก · PRIME กระบะ) · ยังไม่ยืนยันราคา = รอข้อมูล (data-var PRICE_<รุ่น>)
+    # v11.3 ผู้สั่งงานสั่ง: ทุกใบใช้ "ราคาเต็มคัน เริ่มต้นที่ X บาท" · v11.12 X = ราคารถเก๋ง (start_price) จึงเขียนว่า "รถเก๋ง" กำกับ เพราะในหน้ารุ่นมีกระบะที่ถูกกว่า · ยังไม่ยืนยันราคา = รอข้อมูล (data-var PRICE_<รุ่น>)
     if x['price'] and x['priceOnCard']:
-        amount = f'<b>{min(p["full"] for p in x["price"].values()):,}</b> บาท'
+        amount = f'<b>{start_price(x["price"]):,}</b> บาท'
     else:
         amount = pending('PRICE_' + series_var(x))
-    price = f'<span class="nb">ราคาเต็มคัน</span> <span class="nb">เริ่มต้นที่ {amount}</span>'
+    price = f'<span class="nb">ราคาเต็มคันรถเก๋ง</span> <span class="nb">เริ่มต้นที่ {amount}</span>'
     name_th = e(x['th']) if x['th'] else f'ชื่อไทย{pending(series_var(x) + "_NAME_TH")}'   # v11.3 SUPREME
     return (f'    <article class="series-card" data-id="{x["id"]}">\n'
             f'      <a class="card-button" href="/films/{x["id"]}.html">\n'
@@ -917,16 +941,24 @@ def series_card(x, i):
             f'    </article>')
 
 
+def contact_link(href, text, var_name):
+    """ลิงก์ช่องทางติดต่อ (v11.14) · ไม่มีลิงก์ = ข้อความ · ไม่มีทั้งสอง = รอข้อมูล"""
+    if not (href and text):
+        return value_or_var(text, var_name)
+    external = ' target="_blank" rel="noopener noreferrer"' if href.startswith('http') else ''
+    return f'<a href="{e(href)}"{external}>{e(text)}</a>'
+
+
 def gen_hq():
     """/dealers.html — ข้อมูลสำนักงานใหญ่ (ค่ามาจาก SITE ด้านบน) · v8.3 Hotline ตัวใหญ่ตามต้นแบบ dealers.html แล้วตามด้วยรายการเดิม"""
     rows = [
-        ('ที่อยู่', value_or_var(SITE['address'], 'COMPANY_ADDRESS')),
-        ('อีเมล', value_or_var(SITE['email'], 'COMPANY_EMAIL')),
+        ('ที่อยู่', contact_link(SITE['map_url'], SITE['address'], 'COMPANY_ADDRESS')),
         ('เวลาทำการ', value_or_var(SITE['office_hours'], 'OFFICE_HOURS')),
-        ('LINE', value_or_var(SITE['line_id'], 'LINE_OA_ID')),
-        ('Facebook', value_or_var(SITE['facebook_url'], 'FACEBOOK_URL')),
-        ('Instagram', value_or_var(SITE['instagram_url'], 'INSTAGRAM_URL')),
-        ('เลขทะเบียนนิติบุคคล', value_or_var(SITE['reg_no'], 'COMPANY_REG_NO')),
+        ('อีเมล', contact_link(SITE['email'] and f'mailto:{SITE["email"]}', SITE['email'], 'COMPANY_EMAIL')),
+        ('LINE', contact_link(SITE['line_url'], SITE['line_id'], 'LINE_OA_ID')),
+        ('Facebook', contact_link(SITE['facebook_url'], SITE['facebook_name'], 'FACEBOOK_URL')),
+        ('Instagram', contact_link(SITE['instagram_url'], SITE['instagram_name'], 'INSTAGRAM_URL')),
+        ('TikTok', contact_link(SITE['tiktok_url'], SITE['tiktok_name'], 'TIKTOK_URL')),   # v11.14 แทนเลขทะเบียนนิติบุคคล
     ]
     items = '\n'.join(f'  <dt>{k}</dt><dd>{v}</dd>' for k, v in rows)
     return (f'<div class="dl-hotline">\n'
