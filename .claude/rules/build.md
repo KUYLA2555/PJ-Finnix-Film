@@ -24,8 +24,8 @@ paths:
 - ในโค้ดเขียนลิงก์ `/films.html` ได้ แต่ attribute อื่นที่เป็น path (`poster` · `srcset` · `data-*` · `url()` ใน `style=""`) ไม่ถูกแปลง ต้องเขียน relative เอง · path ใน `content.js` ไม่มี `/` นำหน้า · **ลิงก์ที่ JS สร้างต้องต่อจาก `ROOT` ใน `app.js`**
 - ลิงก์ใน `NAV` `HOME_FOOT` ลงท้าย `.html` (ต่อ `#ส่วน` ได้) — เมนูไฮไลต์ด้วยการเทียบ URL ตรงตัว
 - **ซีรีส์ ≠ รุ่น (v10.9)** — บนหน้าเว็บ "ซีรีส์" คือกลุ่ม (`films.json` `"groups"`: CERAMIC = EXTRA CLEAR · CERAMIC PLUS · CERAMIC · UV GUARD · METALIZE (v11.3 เดิม TITANIUM) = TITANIUM · CRYSTALIZE · PRIME = CERAMIC BLACK · SHIELD · SUPREME) ส่วน 9 ตัวข้างในเรียกว่า **"รุ่น"** · ในโค้ดคีย์ `series` / `SERIES` / `series_page()` ยังหมายถึงรุ่น (ชื่อเดิม ไม่ได้เปลี่ยน) · ลำดับใน `groups` = ลำดับการ์ดและเลขหน้ารุ่น · รุ่นที่ไม่อยู่ในกลุ่มเดียว build ล้ม (`ValueError`)
-- **ตัวเลขและราคาทุกตัวบนเว็บมาจาก `data/films.json`** · เบอร์ · LINE · Facebook · ข้อมูลบริษัทอยู่ที่ `SITE` ที่เดียว (`None` = "รอข้อมูล" · ใส่ `line_url` / `facebook_url` แล้วไอคอนท้ายเว็บกดได้เอง)
-- **ค่าตั้งไหนอยู่ที่ไหน** (`SITE` `NAV` `HOME_FOOT` `ASSETS` `SERIES_CARD` `SERIES_PHOTO` `NEED_PHOTO` `COVER` `CAR_3D` …) ดูตาราง "แก้อะไร แล้วทำอะไร" ใน `tools/README.md` — เพิ่มค่าตั้งใหม่ใน `build.py` ต้องเพิ่มแถวที่นั่นด้วย
+- **ตัวเลขและราคาทุกตัวบนเว็บมาจาก `data/films.json`** · เบอร์ · LINE · Facebook · ข้อมูลบริษัทอยู่ที่ `SITE` ที่เดียว (`None` = "รอข้อมูล" · ใส่ `line_url` / `facebook_url` แล้วไอคอนท้ายเว็บกดได้เอง · LINE ใส่แล้ว v11.12 — เปลี่ยน `line_id` ต้องแก้ `line_url` ด้วย)
+- **ค่าตั้งไหนอยู่ที่ไหน** (`SITE` `NAV` `HOME_FOOT` `ASSETS` `SERIES_CARD` `SERIES_PHOTO` `NEED_PHOTO` `HOME_FILMS` `CAR_3D` …) ดูตาราง "แก้อะไร แล้วทำอะไร" ใน `tools/README.md` — เพิ่มค่าตั้งใหม่ใน `build.py` ต้องเพิ่มแถวที่นั่นด้วย
 
 ## รันคำสั่ง
 

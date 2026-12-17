@@ -30,10 +30,12 @@ python tools/format_css.py --check style.css   # ตรวจอย่างเ�
 | รถ 3D หน้าแรกส่วน 04 (โมเดล · มุมกล้อง · ความทึบกระจก · เครดิต) | `CAR_3D` → `gen_try_scene()` (`@gen:try-scene`) · ไม่มีไฟล์ครบ = ภาพเมืองเดิม · มีโมเดลแต่ `credit` ว่าง = build exit 1 |
 | ยืนยันการแนะนำซีรีส์ตามความต้องการ | `NEED_MAPPING_CONFIRMED` · ลำดับการแนะนำอยู่ที่ `need_rank` |
 | รุ่นอันดับ 1 ของแต่ละความต้องการ (v11.1) | `NEED_PINNED` — ล็อกตามข้อความ `feature` · รองลงมายังคำนวณ · รุ่นที่ล็อกต้องมีตัวเลข ไม่งั้น build ล้ม |
+| รุ่นในหน้าต่างของการ์ด FIND YOUR FILM หน้าแรก (v11.13) | `HOME_FILMS` — id รุ่นตามลำดับที่แสดง · คีย์ตรงกับ `data-films` ใน `index.html` |
 | หน้ารุ่น `films/<id>.html` | เทมเพลต `series_page()` — **ห้ามแก้ไฟล์ HTML ของหน้ารุ่นตรง ๆ** จะถูกเขียนทับ |
 | header / footer | `header_block()` · `footer_block()` (= `home_footer_block()` ทุกหน้า) |
 | ส่วนท้ายทุกหน้า "หาร้าน + เพื่อนร่วมทาง" | `find_family_block()` (v10.0 · `@find-family` ท้าย `<main>` · เลข 06 เฉพาะหน้าแรก) · หน้าที่ไม่เอา = `NO_FIND_FAMILY` (ตอนนี้ `/dealers.html` · หน้านั้นต้องไม่มีเครื่องหมาย) |
 | บล็อก `@gen:ชื่อ` | ฟังก์ชัน `gen_ชื่อ()` — รายชื่อทั้งหมดอยู่ที่ `GEN` |
+| CSS/JS ที่โหลดเฉพาะบางหน้า | `PAGE_ASSETS` (v11.17 · ตอนนี้มี Leaflet ที่ `/dealers.html`) |
 | เพิ่มหน้าใหม่ | คัดลอกหน้าที่มีอยู่ (มีเครื่องหมาย `@assets` `@header` `@footer` `@find-family` ครบ — อย่าคัดลอก `/dealers.html` ที่ไม่มี `@find-family`) แล้ว build |
 
 คู่มือภาษาไทยแบบทีละขั้นสำหรับคนที่ไม่ใช่ dev อยู่ที่ `docs/HOW-TO-EDIT.md`
