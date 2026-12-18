@@ -641,6 +641,17 @@ window.FINNIX = {
    "mapUrl": "https://www.google.com/maps?cid=3843012237353436830"
   },
   {
+   "id": "tt-pattaya",
+   "name": "TT Auto Xenon พัทยา",
+   "address": "120/14-15 หมู่ 6 ถนนสุขุมวิท นาเกลือ อำเภอบางละมุง ชลบุรี 20150",
+   "province": "ชลบุรี",
+   "phone": "081-444-1123",
+   "lat": 12.9546509,
+   "lng": 100.9075101,
+   "hours": "ทุกวัน 09:00–19:00 น.",
+   "mapUrl": "https://www.google.com/maps?cid=17778819642239192319"
+  },
+  {
    "id": "fnx-phrapradaeng",
    "name": "Finnix พระประแดง",
    "address": "39 หมู่ 13 ถ.วงแหวนอุตสาหกรรม เทศบาลเมืองลัดหลวง อำเภอพระประแดง สมุทรปราการ 10130",
@@ -678,10 +689,10 @@ window.FINNIX = {
    "name": "Radio Auto Film สุพรรณบุรี",
    "address": "F4WJ+FH6 7 ตำบลสนามชัย อำเภอเมืองสุพรรณบุรี สุพรรณบุรี 72000",
    "province": "สุพรรณบุรี",
-   "phone": null,
+   "phone": "097-039-3377",
    "lat": 14.4961625,
    "lng": 100.1313906,
-   "hours": "ทุกวัน 08:00–17:00 น.",
+   "hours": "อ.–อา. 08:00–17:00 น. (ปิดวันจันทร์)",
    "mapUrl": "https://www.google.com/maps?cid=9771048142338283393"
   },
   {
@@ -727,6 +738,17 @@ window.FINNIX = {
    "lng": 98.9805032,
    "hours": "จ.–ส. 09:00–18:00 น. (ปิดวันอาทิตย์)",
    "mapUrl": "https://www.google.com/maps?cid=9188986833920550785"
+  },
+  {
+   "id": "xteam-korat",
+   "name": "X-Team โคราช",
+   "address": "9 ถ.มิตรภาพ ตำบลบ้านใหม่ อำเภอเมืองนครราชสีมา นครราชสีมา 30000",
+   "province": "นครราชสีมา",
+   "phone": "093-608-0570",
+   "lat": 14.9560302,
+   "lng": 102.0355193,
+   "hours": "ทุกวัน 08:30–17:30 น.",
+   "mapUrl": "https://www.google.com/maps?cid=4649698941490381944"
   },
   {
    "id": "rich-surat",
