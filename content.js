@@ -594,7 +594,8 @@ window.FINNIX = {
    "lat": 13.7142231,
    "lng": 100.4052747,
    "hours": "09:00–18:00 น.",
-   "mapUrl": "https://www.google.com/maps?cid=15060098493955965540"
+   "mapUrl": "https://www.google.com/maps?cid=15060098493955965540",
+   "partner": null
   },
   {
    "id": "xteam-srinakarin",
@@ -605,7 +606,8 @@ window.FINNIX = {
    "lat": 13.6532311,
    "lng": 100.6414882,
    "hours": "ทุกวัน 09:00–18:00 น.",
-   "mapUrl": "https://www.google.com/maps?cid=8131982211859994008"
+   "mapUrl": "https://www.google.com/maps?cid=8131982211859994008",
+   "partner": true
   },
   {
    "id": "fnx-ramintra",
@@ -616,7 +618,8 @@ window.FINNIX = {
    "lat": 13.8625244,
    "lng": 100.6178154,
    "hours": "ทุกวัน 09:00–18:00 น.",
-   "mapUrl": "https://www.google.com/maps?cid=14158001024485888739"
+   "mapUrl": "https://www.google.com/maps?cid=14158001024485888739",
+   "partner": null
   },
   {
    "id": "fnx-minburi",
@@ -627,7 +630,8 @@ window.FINNIX = {
    "lat": 13.8183423,
    "lng": 100.7235032,
    "hours": "พฤ.–อ. 09:00–18:00 น. (ปิดวันพุธ)",
-   "mapUrl": "https://www.google.com/maps?cid=7386465381141686985"
+   "mapUrl": "https://www.google.com/maps?cid=7386465381141686985",
+   "partner": null
   },
   {
    "id": "fnx-rangsit",
@@ -638,7 +642,8 @@ window.FINNIX = {
    "lat": 14.0065557,
    "lng": 100.5215397,
    "hours": "ทุกวัน 09:00–18:00 น.",
-   "mapUrl": "https://www.google.com/maps?cid=3843012237353436830"
+   "mapUrl": "https://www.google.com/maps?cid=3843012237353436830",
+   "partner": null
   },
   {
    "id": "tt-pattaya",
@@ -649,7 +654,8 @@ window.FINNIX = {
    "lat": 12.9546509,
    "lng": 100.9075101,
    "hours": "ทุกวัน 09:00–19:00 น.",
-   "mapUrl": "https://www.google.com/maps?cid=17778819642239192319"
+   "mapUrl": "https://www.google.com/maps?cid=17778819642239192319",
+   "partner": true
   },
   {
    "id": "fnx-phrapradaeng",
@@ -660,7 +666,8 @@ window.FINNIX = {
    "lat": 13.6646329,
    "lng": 100.5237939,
    "hours": "พฤ.–อ. 09:00–18:00 น. (ปิดวันพุธ)",
-   "mapUrl": "https://www.google.com/maps?cid=8008880426021462565"
+   "mapUrl": "https://www.google.com/maps?cid=8008880426021462565",
+   "partner": null
   },
   {
    "id": "fnx-chonburi",
@@ -671,7 +678,8 @@ window.FINNIX = {
    "lat": 13.3104679,
    "lng": 100.9543816,
    "hours": "ทุกวัน 09:00–18:00 น.",
-   "mapUrl": "https://www.google.com/maps?cid=10443519950179198916"
+   "mapUrl": "https://www.google.com/maps?cid=10443519950179198916",
+   "partner": null
   },
   {
    "id": "fnx-rayong",
@@ -682,7 +690,8 @@ window.FINNIX = {
    "lat": 12.6965258,
    "lng": 101.2769088,
    "hours": "ทุกวัน 08:30–18:00 น.",
-   "mapUrl": "https://www.google.com/maps?cid=2556802491969477142"
+   "mapUrl": "https://www.google.com/maps?cid=2556802491969477142",
+   "partner": null
   },
   {
    "id": "radio-suphan",
@@ -693,7 +702,8 @@ window.FINNIX = {
    "lat": 14.4961625,
    "lng": 100.1313906,
    "hours": "อ.–อา. 08:00–17:00 น. (ปิดวันจันทร์)",
-   "mapUrl": "https://www.google.com/maps?cid=9771048142338283393"
+   "mapUrl": "https://www.google.com/maps?cid=9771048142338283393",
+   "partner": true
   },
   {
    "id": "xteam-pluakdaeng",
@@ -704,7 +714,8 @@ window.FINNIX = {
    "lat": 12.9673615,
    "lng": 101.2007231,
    "hours": "จ.–ส. 09:00–18:00 น. (ปิดวันอาทิตย์)",
-   "mapUrl": "https://www.google.com/maps?cid=2176988558759866032"
+   "mapUrl": "https://www.google.com/maps?cid=2176988558759866032",
+   "partner": true
   },
   {
    "id": "fnx-nakhonpathom",
@@ -715,7 +726,8 @@ window.FINNIX = {
    "lat": 13.8094168,
    "lng": 100.0336279,
    "hours": "จ.–ส. 09:00–17:00 น. (ปิดวันอาทิตย์)",
-   "mapUrl": "https://www.google.com/maps?cid=7435749935362144925"
+   "mapUrl": "https://www.google.com/maps?cid=7435749935362144925",
+   "partner": null
   },
   {
    "id": "fnx-samutsakhon",
@@ -726,7 +738,8 @@ window.FINNIX = {
    "lat": 13.6527785,
    "lng": 100.2731262,
    "hours": "จ.–ส. 09:00–18:00 น. (ปิดวันอาทิตย์)",
-   "mapUrl": "https://www.google.com/maps?cid=1740217443699925133"
+   "mapUrl": "https://www.google.com/maps?cid=1740217443699925133",
+   "partner": null
   },
   {
    "id": "fnx-chiangmai",
@@ -737,7 +750,8 @@ window.FINNIX = {
    "lat": 18.7677618,
    "lng": 98.9805032,
    "hours": "จ.–ส. 09:00–18:00 น. (ปิดวันอาทิตย์)",
-   "mapUrl": "https://www.google.com/maps?cid=9188986833920550785"
+   "mapUrl": "https://www.google.com/maps?cid=9188986833920550785",
+   "partner": null
   },
   {
    "id": "xteam-korat",
@@ -748,7 +762,8 @@ window.FINNIX = {
    "lat": 14.9560302,
    "lng": 102.0355193,
    "hours": "ทุกวัน 08:30–17:30 น.",
-   "mapUrl": "https://www.google.com/maps?cid=4649698941490381944"
+   "mapUrl": "https://www.google.com/maps?cid=4649698941490381944",
+   "partner": true
   },
   {
    "id": "rich-surat",
@@ -758,8 +773,9 @@ window.FINNIX = {
    "phone": "094-989-6546",
    "lat": 9.1115815,
    "lng": 99.3369148,
-   "hours": null,
-   "mapUrl": "https://www.google.com/maps?cid=17641224103586240624"
+   "hours": "ราว 08:30–18:00 น. · โทรเช็กเวลาก่อนเข้า",
+   "mapUrl": "https://www.google.com/maps?cid=17641224103586240624",
+   "partner": true
   },
   {
    "id": "fnx-khonkaen",
@@ -770,7 +786,8 @@ window.FINNIX = {
    "lat": 16.4278875,
    "lng": 102.8601406,
    "hours": "ทุกวัน 09:00–18:00 น.",
-   "mapUrl": "https://www.google.com/maps?cid=14847276059660609863"
+   "mapUrl": "https://www.google.com/maps?cid=14847276059660609863",
+   "partner": null
   },
   {
    "id": "drich-nonthaburi",
@@ -781,7 +798,8 @@ window.FINNIX = {
    "lat": 13.8585486,
    "lng": 100.512212,
    "hours": "ทุกวัน 09:00–18:00 น.",
-   "mapUrl": "https://www.google.com/maps?cid=4198722349911952075"
+   "mapUrl": "https://www.google.com/maps?cid=4198722349911952075",
+   "partner": true
   },
   {
    "id": "drich-bangyai",
@@ -792,7 +810,8 @@ window.FINNIX = {
    "lat": 13.9078311,
    "lng": 100.4085659,
    "hours": "ทุกวัน 09:00–18:00 น.",
-   "mapUrl": "https://www.google.com/maps?cid=1491928623297393665"
+   "mapUrl": "https://www.google.com/maps?cid=1491928623297393665",
+   "partner": true
   }
  ]
 };

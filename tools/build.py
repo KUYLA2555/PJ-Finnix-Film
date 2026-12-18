@@ -369,7 +369,7 @@ content = {
         # v11.15 เฉพาะร้านจริง · สำนักงานใหญ่ (hq) ใช้ที่อยู่ เบอร์ เวลา ลิงก์แผนที่จาก SITE ที่เดียว
         {k: ({**d, 'address': SITE['address'], 'phone': SITE['hotline'], 'hours': SITE['office_hours'],
               'mapUrl': SITE['map_url']} if d.get('hq') else d).get(k)
-         for k in ('id', 'name', 'address', 'province', 'phone', 'lat', 'lng', 'hours', 'mapUrl')}
+         for k in ('id', 'name', 'address', 'province', 'phone', 'lat', 'lng', 'hours', 'mapUrl', 'partner')}   # v11.20 partner = ร้านพันธมิตร
         for d in dealers['dealers']
     ],
 }

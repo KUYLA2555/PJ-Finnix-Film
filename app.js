@@ -394,6 +394,7 @@ if ($("#ff-form")) {
       v11.15 ร้านจริงเท่านั้น
       v11.17 แผนที่ Leaflet (vendor/leaflet.js) + ภาพแผนที่ OpenStreetMap — เปิดมาเห็นทั้งประเทศพร้อมหมุดทุกร้าน
       v11.18–11.19 ร้าน 19 แห่งจาก PDF ผู้สั่งงาน — ร้านที่ไม่มี lat/lng ไม่มีหมุด แต่การ์ดมีปุ่ม "เปิด Google Maps" (mapUrl)
+      v11.20 แยกร้านพันธมิตร (partner:true) — ป้ายบนการ์ด + หมุดสีเข้ม + คำอธิบายสีหมุดใต้แผนที่ (#map-legend) · สาขา FINNIX หมุดแดง
       กดร้าน/หมุด = เลื่อนไปที่หมุด · "ดูทั้งประเทศ" = กลับ · ไม่มี JS หรือโหลด Leaflet ไม่ได้ = ใช้ลิงก์ "เปิด Google Maps" แทน
    -------------------------------------------------------------------------- */
 if ($("#dealer-count")) {
@@ -423,20 +424,22 @@ if ($("#dealer-count")) {
     // ล้อเมาส์ซูมได้หลังคลิกแผนที่แล้วเท่านั้น — ไม่งั้นเลื่อนหน้าผ่านแล้วติดแผนที่
     map.on("focus", () => map.scrollWheelZoom.enable());
     map.on("blur", () => map.scrollWheelZoom.disable());
-    const icon = L.divIcon({
-      className: "dl-marker",
+    const markerIcon = (partner) => L.divIcon({
+      className: partner ? "dl-marker is-partner" : "dl-marker",   // v11.20 ร้านพันธมิตรหมุดสีเข้ม
       iconSize: [32, 42],
       iconAnchor: [16, 41],
       html: '<svg viewBox="0 0 32 42" aria-hidden="true"><path d="M16 1C7.7 1 1 7.6 1 15.8 1 27 16 41 16 41s15-14 15-25.2C31 7.6 24.3 1 16 1Z"/><circle cx="16" cy="16" r="5.5"/></svg>',
     });
+    const icons = { finnix: markerIcon(false), partner: markerIcon(true) };
     map.fitBounds(THAILAND, { animate: false });
     data.dealers.filter((d) => d.lat && d.lng).forEach((d) => {
-      const pin = L.marker([d.lat, d.lng], { icon }).addTo(map);
-      pin.getElement().setAttribute("aria-label", d.name);
+      const pin = L.marker([d.lat, d.lng], { icon: d.partner ? icons.partner : icons.finnix }).addTo(map);
+      pin.getElement().setAttribute("aria-label", d.name + (d.partner ? " (ร้านพันธมิตร)" : " (สาขา FINNIX)"));
       pin.on("click", () => showOnMap(d));
       pins.set(d.id, pin);
     });
     $("#map-all").addEventListener("click", () => showArea());
+    $("#map-legend").hidden = !data.dealers.some((d) => d.partner);   // v11.20 คำอธิบายสีหมุด — มีเมื่อมีหมุดและมีร้านพันธมิตร
   }
 
   // เน้นร้านที่เลือกทั้งในรายชื่อและบนหมุด · d = null คือไม่ได้เลือกร้านไหน
@@ -496,6 +499,10 @@ if ($("#dealer-count")) {
     const province = document.createElement("span");
     province.className = "dealer-province";
     province.textContent = d.province;
+    // v11.20 ป้ายประเภทร้าน — สาขา FINNIX / ร้านพันธมิตร
+    const kind = document.createElement("span");
+    kind.className = d.partner ? "dealer-kind is-partner" : "dealer-kind";
+    kind.textContent = d.partner ? "ร้านพันธมิตร" : "สาขา FINNIX";
     const title = document.createElement("h3");
     const hasPin = pins.has(d.id);
     card.dataset.id = d.id;
@@ -533,7 +540,7 @@ if ($("#dealer-count")) {
       route.rel = "noopener noreferrer";
       actions.append(route);
     }
-    card.append(province, title, address, actions);
+    card.append(province, kind, title, address, actions);
     return card;
   };
 

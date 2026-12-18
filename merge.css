@@ -2445,6 +2445,9 @@ dialog h3 {
 .dl-marker.is-shown svg {
   transform: scale(1.2);
 }
+.dl-marker.is-partner svg {   /* v11.20 ร้านพันธมิตร — หมุดสีเข้ม (สาขา FINNIX หมุดแดง) */
+  fill: var(--ink);
+}
 .dl-marker:focus-visible {
   outline: 3px solid var(--red);
   outline-offset: 2px;
@@ -2481,10 +2484,49 @@ dialog h3 {
   margin-top: 13px;
 }
 .dl-map-bottom a {
+  margin-left: auto;   /* v11.20 คำอธิบายสีหมุดอยู่ซ้าย ลิงก์ชิดขวาเหมือนเดิม */
   font-size: 13px;
   white-space: nowrap;
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+/* v11.20 คำอธิบายสีหมุด + ป้ายประเภทร้านบนการ์ด */
+.dl-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 auto 0 0;   /* ชิดซ้ายเสมอ — ลิงก์ Google Maps ขึ้น/ซ่อนแล้วไม่กระโดด */
+  font-size: 12px;
+  color: var(--muted);
+}
+.dl-legend[hidden] {
+  display: none;
+}
+.dl-key::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--red);
+  vertical-align: -1px;
+}
+.dl-key.is-partner::before {
+  background: var(--ink);
+}
+.dealer-kind {
+  margin-left: 10px;
+  padding: 2px 9px;
+  border: 1px solid var(--red-ink);
+  border-radius: 30px;
+  font-size: 12px;
+  color: var(--red-ink);
+}
+.dealer-kind.is-partner {
+  border-color: var(--line);
+  color: var(--muted);
 }
 
 /* ก่อนไปร้าน 3 ข้อ */
