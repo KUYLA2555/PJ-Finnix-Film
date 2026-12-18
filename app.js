@@ -393,6 +393,7 @@ if ($("#ff-form")) {
       v8.4 แสดงทุกร้านในกล่องเลื่อนขึ้นลง (เลิกปุ่ม "แสดงเพิ่ม" ตามคำสั่ง)
       v11.15 ร้านจริงเท่านั้น
       v11.17 แผนที่ Leaflet (vendor/leaflet.js) + ภาพแผนที่ OpenStreetMap — เปิดมาเห็นทั้งประเทศพร้อมหมุดทุกร้าน
+      v11.18 ร้าน 17 แห่งจาก PDF ผู้สั่งงาน — ร้านที่ไม่มี lat/lng ไม่มีหมุด แต่การ์ดมีปุ่ม "เปิด Google Maps" (mapUrl)
       กดร้าน/หมุด = เลื่อนไปที่หมุด · "ดูทั้งประเทศ" = กลับ · ไม่มี JS หรือโหลด Leaflet ไม่ได้ = ใช้ลิงก์ "เปิด Google Maps" แทน
    -------------------------------------------------------------------------- */
 if ($("#dealer-count")) {
@@ -519,6 +520,12 @@ if ($("#dealer-count")) {
         pickDealer(d);
       });
       actions.append(onMap);
+    } else if (d.mapUrl) {
+      // v11.18 ร้านที่ยังไม่มีพิกัด (ไม่มีหมุด) — เปิดค้นชื่อหมุดบน Google Maps แทน
+      const open = action("เปิด Google Maps ↗", d.mapUrl);
+      open.target = "_blank";
+      open.rel = "noopener noreferrer";
+      actions.append(open);
     }
     if (d.lat && d.lng) {
       const route = action("เส้นทาง", `https://www.google.com/maps/dir/?api=1&destination=${d.lat},${d.lng}`);
